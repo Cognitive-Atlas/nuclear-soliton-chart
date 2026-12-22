@@ -1,0 +1,6 @@
+# Enforce LF line endings across all OSes so SHA-256 checksums in MANIFEST_SHA256.json
+# match identically on Linux, macOS, and Windows.
+* text=auto eol=lf
+*.npz binary
+*.png binary
+*.pdf binary

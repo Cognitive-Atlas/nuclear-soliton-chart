@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+title: "nuclear-soliton-chart: Zero-Nuclear-Fit Reference Solvers and 3-Tier Benchmark Dataset from Topological Chiral Solitons"
+message: "If you use these open solvers, locked kernels, or 58-nucleus benchmark datasets, please cite this repository and the companion HAL preprints."
+type: dataset
+version: "1.1.0"
+date-released: "2026-12-22"
+repository-code: "https://github.com/Cognitive-Atlas/nuclear-soliton-chart"
+license: MIT
+authors:
+  - family-names: "Déchery"
+    given-names: "Fabien"
+    orcid: "https://orcid.org/0009-0004-3609-4683"
+    affiliation: "Cognitive Atlas (Independent Research Lab)"
+keywords:
+  - nuclear structure
+  - topological solitons
+  - chiral quark-soliton model
+  - relativistic Hartree-Fock-Bogoliubov
+  - Dirac-Brueckner-Hartree-Fock
+  - charge-exchange RPA
+  - time-dependent Hartree-Fock
+  - superheavy nuclei
+  - zero-fit ab initio nuclear physics
+references:
+  - type: article
+    title: "Multi-Baryon Emergence from Topological Solitons: From Atiyah-Hitchin Moduli to NN Scattering and Few-Body Binding"
+    authors:
+      - family-names: "Déchery"
+        given-names: "Fabien"
+    year: 2026
+    url: "https://hal.science/hal-05900993"
+  - type: article
+    title: "Nuclear Shell Structure from Topological Solitons: Relativistic Mean-Field Folding, Spin-Orbit Emergence, and Magic Closures"
+    authors:
+      - family-names: "Déchery"
+        given-names: "Fabien"
+    year: 2026
+    url: "https://hal.science/hal-05900994"
+  - type: article
+    title: "From Yang-Mills Vacuum Topology to the Unified Atom: Two Regimes of Self-Trapping, Magnetized Chiral Generations, and Relativistic Scale Decoupling"
+    authors:
+      - family-names: "Déchery"
+        given-names: "Fabien"
+    year: 2026
+    url: "https://hal.science/hal-05897175"

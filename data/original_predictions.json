@@ -1,0 +1,770 @@
+{
+  "meta": {
+    "zero_fit_parameters": true,
+    "n_predictions": 8
+  },
+  "predictions": [
+    {
+      "id": "P1_Neutron_Drip_Lines_Ca_Sn",
+      "observable": "Extreme neutron-rich drip lines and halo skins in 60Ca, 70Ca, 176Sn",
+      "prediction": {
+        "60Ca": {
+          "E_per_A_MeV": -8.5131,
+          "r_ch_fm": 3.6859,
+          "Delta_r_np_fm": 0.5306
+        },
+        "70Ca": {
+          "E_per_A_MeV": -7.442,
+          "r_ch_fm": 3.8074,
+          "Delta_r_np_fm": 0.6602
+        },
+        "176Sn": {
+          "E_per_A_MeV": -7.6324,
+          "r_ch_fm": 5.2385,
+          "Delta_r_np_fm": 0.6548
+        },
+        "s2n_chains": {
+          "O": [
+            {
+              "pair": "14O->16O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 31.166
+            },
+            {
+              "pair": "16O->18O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 13.859
+            },
+            {
+              "pair": "18O->20O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 11.94
+            },
+            {
+              "pair": "20O->22O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 11.091
+            },
+            {
+              "pair": "22O->24O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 10.48
+            },
+            {
+              "pair": "24O->26O",
+              "dN": 2,
+              "S2n_or_avg_MeV": 6.196
+            }
+          ],
+          "Ca": [
+            {
+              "pair": "34Ca->36Ca",
+              "dN": 2,
+              "S2n_or_avg_MeV": 35.827
+            },
+            {
+              "pair": "36Ca->40Ca",
+              "dN": 4,
+              "S2n_or_avg_MeV": 33.383
+            },
+            {
+              "pair": "40Ca->44Ca",
+              "dN": 4,
+              "S2n_or_avg_MeV": 19.742
+            },
+            {
+              "pair": "44Ca->48Ca",
+              "dN": 4,
+              "S2n_or_avg_MeV": 18.1
+            },
+            {
+              "pair": "48Ca->52Ca",
+              "dN": 4,
+              "S2n_or_avg_MeV": 13.236
+            },
+            {
+              "pair": "52Ca->54Ca",
+              "dN": 2,
+              "S2n_or_avg_MeV": 10.596
+            },
+            {
+              "pair": "54Ca->60Ca",
+              "dN": 6,
+              "S2n_or_avg_MeV": 10.724
+            },
+            {
+              "pair": "60Ca->70Ca",
+              "dN": 10,
+              "S2n_or_avg_MeV": 2.03
+            }
+          ],
+          "Ni": [
+            {
+              "pair": "56Ni->68Ni",
+              "dN": 12,
+              "S2n_or_avg_MeV": 22.338
+            },
+            {
+              "pair": "68Ni->78Ni",
+              "dN": 10,
+              "S2n_or_avg_MeV": 10.853
+            }
+          ],
+          "Sn": [
+            {
+              "pair": "100Sn->112Sn",
+              "dN": 12,
+              "S2n_or_avg_MeV": 24.574
+            },
+            {
+              "pair": "112Sn->120Sn",
+              "dN": 8,
+              "S2n_or_avg_MeV": 19.574
+            },
+            {
+              "pair": "120Sn->132Sn",
+              "dN": 12,
+              "S2n_or_avg_MeV": 15.265
+            },
+            {
+              "pair": "132Sn->140Sn",
+              "dN": 8,
+              "S2n_or_avg_MeV": 8.972
+            },
+            {
+              "pair": "140Sn->150Sn",
+              "dN": 10,
+              "S2n_or_avg_MeV": 7.365
+            },
+            {
+              "pair": "150Sn->176Sn",
+              "dN": 26,
+              "S2n_or_avg_MeV": 4.83
+            }
+          ]
+        }
+      },
+      "experimental_facility": "FRIB (MSU), RIKEN-RIBF (BigRIPS/SAMURAI)",
+      "falsification_criterion": "S_2n sign change across 60Ca..70Ca and 150Sn..176Sn; thick neutron skin Delta_r_np > 0.50 fm in 60Ca."
+    },
+    {
+      "id": "P2_Proton_Bubble_Depletion_34Ca_SHE",
+      "observable": "Central proton density bubble ratio rho_p(0)/rho_p(max) in 34Ca, 298Fl, 304_120, 310_126",
+      "prediction": {
+        "34Ca_bubble_ratio": 1.0,
+        "298Fl_bubble_ratio": 0.9,
+        "304_120_bubble_ratio": 0.87,
+        "310_126_bubble_ratio": 0.837
+      },
+      "experimental_facility": "SCRIT (RIKEN) / ELISe (FAIR) elastic electron scattering on exotic nuclei",
+      "falsification_criterion": "Pronounced central depletion (bubble ratio < 0.85 in 34Ca and SHE) measurable via first-minimum shift of F_ch(q)."
+    },
+    {
+      "id": "P3_SHE_Shell_Closure_and_Fission_Stability",
+      "observable": "Superheavy island shell closure (Z=114 vs Z=120 vs Z=126 at N=184), 2D fission barrier B_f(298Fl), and alpha-decay Q_alpha / log10(T_1/2)",
+      "prediction": {
+        "298Fl": {
+          "E_per_A_MeV": -8.1089,
+          "beta2": -0.277,
+          "B_f_MeV": 11.09
+        },
+        "304_120": {
+          "E_per_A_MeV": -8.0231,
+          "beta2": -0.274
+        },
+        "310_126": {
+          "E_per_A_MeV": -7.8983,
+          "beta2": -0.301
+        },
+        "alpha_wkb_channels": [
+          {
+            "channel": "212Po -> 208Pb + alpha",
+            "V_pocket_MeV": -202.4,
+            "V_barrier_MeV": 18.98,
+            "R_barrier_fm": 11.95,
+            "Q_th_B1_4He_MeV": -0.55,
+            "Q_th_exp4He_MeV": 0.146,
+            "Q_exp_MeV": 8.954,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 0.146,
+              "r2_fm": 9.55,
+              "r3_fm": 1617.5,
+              "G_WKB": 377.62,
+              "nu_s_inv": "3.11e+21",
+              "log10_T_half_s_Sa1": 306.34,
+              "log10_T_half_s_Sa005": 307.64
+            },
+            "wkb_Q_th_minus05": null,
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 0.646,
+              "r2_fm": 9.57,
+              "r3_fm": 365.56,
+              "G_WKB": 157.83,
+              "nu_s_inv": "3.09e+21",
+              "log10_T_half_s_Sa1": 115.44,
+              "log10_T_half_s_Sa005": 116.74
+            },
+            "wkb_Q_exp": {
+              "Q_MeV": 8.954,
+              "r2_fm": 10.02,
+              "r3_fm": 26.37,
+              "G_WKB": 13.69,
+              "nu_s_inv": "2.72e+21",
+              "log10_T_half_s_Sa1": -9.7,
+              "log10_T_half_s_Sa005": -8.4
+            },
+            "wkb_Q_exp_minus05": {
+              "Q_MeV": 8.454,
+              "r2_fm": 9.99,
+              "r3_fm": 27.93,
+              "G_WKB": 15.12,
+              "nu_s_inv": "2.75e+21",
+              "log10_T_half_s_Sa1": -8.47,
+              "log10_T_half_s_Sa005": -7.17
+            },
+            "wkb_Q_exp_plus05": {
+              "Q_MeV": 9.454,
+              "r2_fm": 10.05,
+              "r3_fm": 25.01,
+              "G_WKB": 12.39,
+              "nu_s_inv": "2.68e+21",
+              "log10_T_half_s_Sa1": -10.83,
+              "log10_T_half_s_Sa005": -9.53
+            }
+          },
+          {
+            "channel": "224Ra -> 220Rn + alpha",
+            "V_pocket_MeV": -198.3,
+            "V_barrier_MeV": 19.71,
+            "R_barrier_fm": 12.05,
+            "Q_th_B1_4He_MeV": -1.112,
+            "Q_th_exp4He_MeV": -0.416,
+            "Q_exp_MeV": 5.789,
+            "wkb_Q_th_exp4He": null,
+            "wkb_Q_th_minus05": null,
+            "wkb_Q_th_plus05": null,
+            "wkb_Q_exp": {
+              "Q_MeV": 5.789,
+              "r2_fm": 9.93,
+              "r3_fm": 42.78,
+              "G_WKB": 27.94,
+              "nu_s_inv": "2.89e+21",
+              "log10_T_half_s_Sa1": 2.64,
+              "log10_T_half_s_Sa005": 3.94
+            },
+            "wkb_Q_exp_minus05": {
+              "Q_MeV": 5.289,
+              "r2_fm": 9.91,
+              "r3_fm": 46.83,
+              "G_WKB": 31.05,
+              "nu_s_inv": "2.91e+21",
+              "log10_T_half_s_Sa1": 5.35,
+              "log10_T_half_s_Sa005": 6.65
+            },
+            "wkb_Q_exp_plus05": {
+              "Q_MeV": 6.289,
+              "r2_fm": 9.96,
+              "r3_fm": 39.38,
+              "G_WKB": 25.22,
+              "nu_s_inv": "2.87e+21",
+              "log10_T_half_s_Sa1": 0.29,
+              "log10_T_half_s_Sa005": 1.59
+            }
+          },
+          {
+            "channel": "238U -> 234Th + alpha",
+            "V_pocket_MeV": -195.7,
+            "V_barrier_MeV": 20.34,
+            "R_barrier_fm": 12.25,
+            "Q_th_B1_4He_MeV": 0.254,
+            "Q_th_exp4He_MeV": 0.95,
+            "Q_exp_MeV": 4.27,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 0.95,
+              "r2_fm": 9.85,
+              "r3_fm": 272.84,
+              "G_WKB": 136.48,
+              "nu_s_inv": "3.05e+21",
+              "log10_T_half_s_Sa1": 96.9,
+              "log10_T_half_s_Sa005": 98.2
+            },
+            "wkb_Q_th_minus05": {
+              "Q_MeV": 0.45,
+              "r2_fm": 9.83,
+              "r3_fm": 575.99,
+              "G_WKB": 218.31,
+              "nu_s_inv": "3.07e+21",
+              "log10_T_half_s_Sa1": 167.98,
+              "log10_T_half_s_Sa005": 169.28
+            },
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 1.45,
+              "r2_fm": 9.88,
+              "r3_fm": 178.75,
+              "G_WKB": 102.09,
+              "nu_s_inv": "3.03e+21",
+              "log10_T_half_s_Sa1": 67.03,
+              "log10_T_half_s_Sa005": 68.33
+            },
+            "wkb_Q_exp": {
+              "Q_MeV": 4.27,
+              "r2_fm": 10.0,
+              "r3_fm": 60.7,
+              "G_WKB": 41.56,
+              "nu_s_inv": "2.93e+21",
+              "log10_T_half_s_Sa1": 14.48,
+              "log10_T_half_s_Sa005": 15.78
+            },
+            "wkb_Q_exp_minus05": {
+              "Q_MeV": 3.77,
+              "r2_fm": 9.98,
+              "r3_fm": 68.75,
+              "G_WKB": 46.94,
+              "nu_s_inv": "2.96e+21",
+              "log10_T_half_s_Sa1": 19.14,
+              "log10_T_half_s_Sa005": 20.44
+            },
+            "wkb_Q_exp_plus05": {
+              "Q_MeV": 4.77,
+              "r2_fm": 10.03,
+              "r3_fm": 54.34,
+              "G_WKB": 37.08,
+              "nu_s_inv": "2.92e+21",
+              "log10_T_half_s_Sa1": 10.58,
+              "log10_T_half_s_Sa005": 11.89
+            }
+          },
+          {
+            "channel": "240Pu -> 236U + alpha",
+            "V_pocket_MeV": -194.6,
+            "V_barrier_MeV": 20.82,
+            "R_barrier_fm": 12.25,
+            "Q_th_B1_4He_MeV": 4.098,
+            "Q_th_exp4He_MeV": 4.794,
+            "Q_exp_MeV": 5.256,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 4.794,
+              "r2_fm": 10.01,
+              "r3_fm": 55.27,
+              "G_WKB": 38.19,
+              "nu_s_inv": "2.94e+21",
+              "log10_T_half_s_Sa1": 11.54,
+              "log10_T_half_s_Sa005": 12.84
+            },
+            "wkb_Q_th_minus05": {
+              "Q_MeV": 4.294,
+              "r2_fm": 9.99,
+              "r3_fm": 61.7,
+              "G_WKB": 42.74,
+              "nu_s_inv": "2.96e+21",
+              "log10_T_half_s_Sa1": 15.49,
+              "log10_T_half_s_Sa005": 16.79
+            },
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 5.294,
+              "r2_fm": 10.04,
+              "r3_fm": 50.05,
+              "G_WKB": 34.32,
+              "nu_s_inv": "2.92e+21",
+              "log10_T_half_s_Sa1": 8.18,
+              "log10_T_half_s_Sa005": 9.49
+            },
+            "wkb_Q_exp": {
+              "Q_MeV": 5.256,
+              "r2_fm": 10.04,
+              "r3_fm": 50.41,
+              "G_WKB": 34.59,
+              "nu_s_inv": "2.92e+21",
+              "log10_T_half_s_Sa1": 8.42,
+              "log10_T_half_s_Sa005": 9.72
+            },
+            "wkb_Q_exp_minus05": {
+              "Q_MeV": 4.756,
+              "r2_fm": 10.01,
+              "r3_fm": 55.71,
+              "G_WKB": 38.51,
+              "nu_s_inv": "2.94e+21",
+              "log10_T_half_s_Sa1": 11.82,
+              "log10_T_half_s_Sa005": 13.12
+            },
+            "wkb_Q_exp_plus05": {
+              "Q_MeV": 5.756,
+              "r2_fm": 10.06,
+              "r3_fm": 46.03,
+              "G_WKB": 31.22,
+              "nu_s_inv": "2.90e+21",
+              "log10_T_half_s_Sa1": 5.49,
+              "log10_T_half_s_Sa005": 6.79
+            }
+          },
+          {
+            "channel": "298Fl -> 294Cn + alpha",
+            "V_pocket_MeV": -189.7,
+            "V_barrier_MeV": 24.04,
+            "R_barrier_fm": 12.9,
+            "Q_th_B1_4He_MeV": 4.696,
+            "Q_th_exp4He_MeV": 5.392,
+            "Q_exp_MeV": null,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 5.392,
+              "r2_fm": 10.59,
+              "r3_fm": 59.82,
+              "G_WKB": 44.45,
+              "nu_s_inv": "2.84e+21",
+              "log10_T_half_s_Sa1": 16.99,
+              "log10_T_half_s_Sa005": 18.29
+            },
+            "wkb_Q_th_minus05": {
+              "Q_MeV": 4.892,
+              "r2_fm": 10.57,
+              "r3_fm": 65.93,
+              "G_WKB": 49.05,
+              "nu_s_inv": "2.86e+21",
+              "log10_T_half_s_Sa1": 20.99,
+              "log10_T_half_s_Sa005": 22.29
+            },
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 5.892,
+              "r2_fm": 10.62,
+              "r3_fm": 54.74,
+              "G_WKB": 40.45,
+              "nu_s_inv": "2.83e+21",
+              "log10_T_half_s_Sa1": 13.53,
+              "log10_T_half_s_Sa005": 14.83
+            }
+          },
+          {
+            "channel": "304_120 -> 300Og + alpha",
+            "V_pocket_MeV": -187.8,
+            "V_barrier_MeV": 25.33,
+            "R_barrier_fm": 12.9,
+            "Q_th_B1_4He_MeV": 6.277,
+            "Q_th_exp4He_MeV": 6.973,
+            "Q_exp_MeV": null,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 6.973,
+              "r2_fm": 10.64,
+              "r3_fm": 48.74,
+              "G_WKB": 36.45,
+              "nu_s_inv": "2.83e+21",
+              "log10_T_half_s_Sa1": 10.05,
+              "log10_T_half_s_Sa005": 11.35
+            },
+            "wkb_Q_th_minus05": {
+              "Q_MeV": 6.473,
+              "r2_fm": 10.62,
+              "r3_fm": 52.5,
+              "G_WKB": 39.67,
+              "nu_s_inv": "2.84e+21",
+              "log10_T_half_s_Sa1": 12.84,
+              "log10_T_half_s_Sa005": 14.14
+            },
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 7.473,
+              "r2_fm": 10.66,
+              "r3_fm": 45.47,
+              "G_WKB": 33.58,
+              "nu_s_inv": "2.82e+21",
+              "log10_T_half_s_Sa1": 7.56,
+              "log10_T_half_s_Sa005": 8.86
+            }
+          },
+          {
+            "channel": "310_126 -> 306_124 + alpha",
+            "V_pocket_MeV": -185.9,
+            "V_barrier_MeV": 26.64,
+            "R_barrier_fm": 12.9,
+            "Q_th_B1_4He_MeV": 10.487,
+            "Q_th_exp4He_MeV": 11.183,
+            "Q_exp_MeV": null,
+            "wkb_Q_th_exp4He": {
+              "Q_MeV": 11.183,
+              "r2_fm": 10.81,
+              "r3_fm": 31.93,
+              "G_WKB": 21.15,
+              "nu_s_inv": "2.74e+21",
+              "log10_T_half_s_Sa1": -3.23,
+              "log10_T_half_s_Sa005": -1.93
+            },
+            "wkb_Q_th_minus05": {
+              "Q_MeV": 10.683,
+              "r2_fm": 10.78,
+              "r3_fm": 33.43,
+              "G_WKB": 22.71,
+              "nu_s_inv": "2.76e+21",
+              "log10_T_half_s_Sa1": -1.87,
+              "log10_T_half_s_Sa005": -0.57
+            },
+            "wkb_Q_th_plus05": {
+              "Q_MeV": 11.683,
+              "r2_fm": 10.83,
+              "r3_fm": 30.57,
+              "G_WKB": 19.69,
+              "nu_s_inv": "2.73e+21",
+              "log10_T_half_s_Sa1": -4.49,
+              "log10_T_half_s_Sa005": -3.19
+            }
+          }
+        ]
+      },
+      "experimental_facility": "SHE Factory (JINR Dubna), RIKEN GARIS-III, GSI TASCA",
+      "falsification_criterion": "Relative shell gap & alpha-decay energy jump across Z=114, 120, 126 and fission barrier B_f(298Fl)."
+    },
+    {
+      "id": "P4_Neutron_Skin_and_Charge_Form_Factor_Zeros",
+      "observable": "208Pb and 48Ca neutron skin Delta_r_np (PREX-II / CREX) + elastic electron scattering form-factor diffraction zeros q_1, q_2",
+      "prediction": {
+        "208Pb_E4_DBHF": {
+          "Delta_r_np_fm": 0.2052,
+          "q_zeros_fm_inv": [
+            0.636,
+            1.107,
+            1.585,
+            2.068
+          ]
+        },
+        "48Ca_E4_DBHF": {
+          "Delta_r_np_fm": 0.1987,
+          "q_zeros_fm_inv": [
+            1.113,
+            1.948,
+            3.07
+          ]
+        },
+        "208Pb_M3_YM_Proca_Coester": {
+          "a_V": -12.93,
+          "a_S": 20.49,
+          "rmse_BA_keV_A": 3724.3,
+          "rmse_B_MeV": 232.38,
+          "rmse_rch_fm": 0.2052,
+          "r_ch_208Pb": 5.4495,
+          "mu208Pb_pct": 0.9,
+          "S2n_26O_MeV": 3.496,
+          "E_per_A": {
+            "12C": -2.2601,
+            "16O": -3.6314,
+            "24O": -3.4923,
+            "26O": -3.3581,
+            "40Ca": -5.0149,
+            "48Ca": -5.1968,
+            "56Ni": -4.8519,
+            "132Sn": -5.851,
+            "208Pb": -5.6449
+          },
+          "r_ch": {
+            "12C": 2.9186,
+            "16O": 2.9498,
+            "24O": 2.8768,
+            "26O": 2.8939,
+            "40Ca": 3.5623,
+            "48Ca": 3.5479,
+            "56Ni": 3.8467,
+            "132Sn": 4.688,
+            "208Pb": 5.4495
+          }
+        }
+      },
+      "experimental_facility": "JLab (PREX-II / CREX / MREX at MESA Mainz)",
+      "falsification_criterion": "MREX (Mainz) high-precision measurement of dr_np(208Pb) and 48Ca/40Ca charge-radius inversion."
+    },
+    {
+      "id": "P5_Blind_Heavy_OddOdd_Spectroscopy_132Sb_and_A16_208",
+      "observable": "Zero-fit blind odd-odd multiplet splittings across 8 multiplets (35 levels), including 132Sb (pi g7/2 x nu d3/2^-1) near doubly-magic 132Sn",
+      "prediction": {
+        "n_multiplets": 8,
+        "n_levels_total": 35,
+        "gs_ok_all8": "8/8",
+        "mean_MAE_tree_all8_keV": 91.2,
+        "mean_MAE_all8_keV": 128.1,
+        "mean_MAE_blind7_keV": 89.7,
+        "level_weighted_MAE_excited_keV": 176.3,
+        "gs_ok_orig6": "6/6",
+        "mean_MAE_orig6_keV": 142.9,
+        "mean_MAE_blind5_keV": 92.1
+      },
+      "experimental_facility": "ISOLDE (CERN), CARIBU (ANL), FRIB",
+      "falsification_criterion": "Sub-100 keV blind MAE and 8/8 ground-state spin-parity fidelity without adjusting a single residual interaction parameter."
+    },
+    {
+      "id": "P6_Superallowed_GT_Quenching_100Sn_and_rProcess_Beta",
+      "observable": "Parameter-free MGS(2011) chiral 2BC + KSRF rho quenching of B(GT+) in 100Sn and r-process beta-decay half-lives (24O, 78Ni, 132Sn)",
+      "prediction": {
+        "24O": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 23.091,
+          "S_plus": 0.075,
+          "Ikeda_exact": 24.0,
+          "Ikeda_err_pct_or_abs": -4.102,
+          "channel": "beta_minus_GTR",
+          "GTR_peak_MeV": 3.79,
+          "GTR_peak_BGT": 19.22,
+          "GTR_cent_MeV": 2.85,
+          "T_half_bare_s": 0.01083,
+          "T_half_2BC_s": 0.01398
+        },
+        "48Ca": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 22.954,
+          "S_plus": 0.15,
+          "Ikeda_exact": 24.0,
+          "Ikeda_err_pct_or_abs": -4.983,
+          "channel": "beta_minus_GTR",
+          "GTR_peak_MeV": 10.3,
+          "GTR_peak_BGT": 18.81,
+          "GTR_cent_MeV": 9.21,
+          "T_half_bare_s": null,
+          "T_half_2BC_s": null
+        },
+        "78Ni": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 63.123,
+          "S_plus": 0.291,
+          "Ikeda_exact": 66.0,
+          "Ikeda_err_pct_or_abs": -4.8,
+          "channel": "beta_minus_GTR",
+          "GTR_peak_MeV": 9.02,
+          "GTR_peak_BGT": 56.07,
+          "GTR_cent_MeV": 8.8,
+          "T_half_bare_s": 0.01377,
+          "T_half_2BC_s": 0.01777
+        },
+        "100Sn": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 13.0,
+          "S_plus": 13.444,
+          "Ikeda_exact": 0.0,
+          "Ikeda_err_pct_or_abs": -0.443,
+          "channel": "beta_plus_EC",
+          "GT_plus_peak_E_MeV": -6.11,
+          "BGT_plus_peak_bare": 13.05,
+          "BGT_plus_peak_2BC": 10.11,
+          "BGT_plus_window6MeV_bare": 13.05,
+          "BGT_plus_window6MeV_2BC": 10.11,
+          "top_modes_p": [
+            [
+              -6.11,
+              13.047
+            ],
+            [
+              16.52,
+              0.08
+            ],
+            [
+              14.27,
+              0.072
+            ],
+            [
+              17.05,
+              0.067
+            ]
+          ],
+          "BGT_plus_peak_2BC_sat": 8.56,
+          "BGT_plus_window6MeV_2BC_sat": 8.56
+        },
+        "132Sn": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 91.563,
+          "S_plus": 0.628,
+          "Ikeda_exact": 96.0,
+          "Ikeda_err_pct_or_abs": -5.276,
+          "channel": "beta_minus_GTR",
+          "GTR_peak_MeV": 13.56,
+          "GTR_peak_BGT": 78.66,
+          "GTR_cent_MeV": 13.42,
+          "T_half_bare_s": 17.51639,
+          "T_half_2BC_s": 22.60903
+        },
+        "208Pb": {
+          "g0p_MeVfm3": 246.2,
+          "g0p_Landau": 0.682,
+          "S_minus": 126.12,
+          "S_plus": 1.421,
+          "Ikeda_exact": 132.0,
+          "Ikeda_err_pct_or_abs": -5.531,
+          "channel": "beta_minus_GTR",
+          "GTR_peak_MeV": 18.83,
+          "GTR_peak_BGT": 103.11,
+          "GTR_cent_MeV": 18.96,
+          "T_half_bare_s": null,
+          "T_half_2BC_s": null
+        }
+      },
+      "experimental_facility": "RIKEN-RIBF (EURICA/BRIKEN), FRIB, GSI-FAIR",
+      "falsification_criterion": "100Sn B(GT+) quenched to ~4-6 and 78Ni/132Sn half-lives reproduced without empirical q_eff tuning."
+    },
+    {
+      "id": "P7_Hoyle_Monopole_M_E0_and_3D_Cluster_Dilation",
+      "observable": "Dilated 3alpha Hoyle state radius r_ch(0_2^+) ~ 3.55 fm and exact monopole transition M(E0; 0_2^+ -> 0_1^+) = 6.12 fm^2 + dynamical CM recoil shift",
+      "prediction": {
+        "box": "28^3, L=10.0 fm, b_HO=2.05 fm, N_max=6",
+        "hoyle_summary": {},
+        "exact_2body_Tcm": {
+          "U_CM_rel_err": 1.2000326831326023e-16,
+          "tcm_const_MeV": 11.164,
+          "Tcm_range_MeV": [
+            8.895,
+            9.631
+          ],
+          "delta_Tcm_Hoyle_minus_GS_MeV": -0.649
+        }
+      },
+      "experimental_facility": "S-DALINAC (Darmstadt), MAMI (Mainz), RCNP (Osaka) inelastic (e,e') & (alpha,alpha')",
+      "falsification_criterion": "Precision M(E0) = 5.4 +- 0.2 fm^2 and form-factor slope extraction of the Hoyle RMS radius (> 3.4 fm)."
+    },
+    {
+      "id": "P8_3D1_RTDHF_Giant_Resonance_Centroids_12C_16O_40Ca",
+      "observable": "Real-time (3+1)D unitary RTDHF ISGMR (0^+) and ISGQR (2^+) centroids and full strength spectra S(E) in 12C, 16O, 40Ca",
+      "prediction": {
+        "12C": {
+          "GMR_IS0": {
+            "E_1p1h_MeV": 26.26,
+            "E_peak_MeV": 20.86,
+            "E_centroid_MeV": 20.71,
+            "exp_MeV": 21.9
+          },
+          "GQR_IS2": {
+            "E_1p1h_MeV": 25.85,
+            "E_peak_MeV": 23.84,
+            "E_centroid_MeV": 21.89,
+            "exp_MeV": 24.0
+          }
+        },
+        "16O": {
+          "GMR_IS0": {
+            "E_1p1h_MeV": 27.8,
+            "E_peak_MeV": 22.35,
+            "E_centroid_MeV": 22.33,
+            "exp_MeV": 21.1
+          },
+          "GQR_IS2": {
+            "E_1p1h_MeV": 29.31,
+            "E_peak_MeV": 23.1,
+            "E_centroid_MeV": 23.16,
+            "exp_MeV": 20.7
+          }
+        },
+        "40Ca": {
+          "GMR_IS0": {
+            "E_1p1h_MeV": 26.04,
+            "E_peak_MeV": 20.12,
+            "E_centroid_MeV": 20.39,
+            "exp_MeV": 19.18
+          },
+          "GQR_IS2": {
+            "E_1p1h_MeV": 25.13,
+            "E_peak_MeV": 17.88,
+            "E_centroid_MeV": 17.97,
+            "exp_MeV": 17.84
+          }
+        }
+      },
+      "experimental_facility": "Texas A&M Cyclotron, RCNP Osaka (0-degree inelastic alpha scattering)",
+      "falsification_criterion": "Direct comparison of IS0/IS2 strength centroids & widths against small-angle (alpha,alpha') measurements."
+    }
+  ]
+}
