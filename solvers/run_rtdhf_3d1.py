@@ -28,7 +28,7 @@ def main() -> None:
     p.add_argument("--A", type=int, default=None)
     p.add_argument("--Z", type=int, default=None)
     p.add_argument("--mode", type=str, default="IS0,IS2", help="Comma-separated modes: IS0, IS2")
-    p.add_argument("--kernel", type=str, default="E4_DBHF", choices=available_kernels())
+    p.add_argument("--kernel", type=str, default="V3_PhiSol_unified", choices=available_kernels())
     p.add_argument("--n-steps", type=int, default=320, help="Number of RK2 time steps (dt=0.65 fm/c)")
     p.add_argument("--json-out", type=str, default=None)
     args = p.parse_args()

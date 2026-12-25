@@ -1,0 +1,642 @@
+{
+  "part1_b1_deBroglie": {
+    "rest_clocks": {
+      "nucleon_phys": {
+        "M_eff_MeV": 938.92,
+        "omega_0_MeV_hbar": 938.92,
+        "nu_0_Hz": "2.2703e+23",
+        "tau_0_zs": 0.0044,
+        "omega_ZB_MeV_hbar": 1877.84,
+        "lambda_C_fm": 0.2102
+      },
+      "M0_B1_vac": {
+        "M_eff_MeV": 1051.38,
+        "omega_0_MeV_hbar": 1051.38,
+        "nu_0_Hz": "2.5422e+23",
+        "tau_0_zs": 0.00393,
+        "omega_ZB_MeV_hbar": 2102.76,
+        "lambda_C_fm": 0.1877
+      },
+      "M3_B1_vac": {
+        "M_eff_MeV": 1520.39,
+        "omega_0_MeV_hbar": 1520.39,
+        "nu_0_Hz": "3.6763e+23",
+        "tau_0_zs": 0.00272,
+        "omega_ZB_MeV_hbar": 3040.78,
+        "lambda_C_fm": 0.1298
+      },
+      "M4_B1_vac": {
+        "M_eff_MeV": 1435.21,
+        "omega_0_MeV_hbar": 1435.21,
+        "nu_0_Hz": "3.4703e+23",
+        "tau_0_zs": 0.00288,
+        "omega_ZB_MeV_hbar": 2870.42,
+        "lambda_C_fm": 0.1375
+      },
+      "M3_rho016_scr": {
+        "M_eff_MeV": 1162.79,
+        "omega_0_MeV_hbar": 1162.79,
+        "nu_0_Hz": "2.8116e+23",
+        "tau_0_zs": 0.00356,
+        "omega_ZB_MeV_hbar": 2325.59,
+        "lambda_C_fm": 0.1697
+      }
+    },
+    "lorentz_boost_checks": [
+      {
+        "beta": 0.0,
+        "gamma": 1.0,
+        "omega_lab_fm_inv": 4.75809,
+        "omega_int_fm_inv": 4.75809,
+        "v_group_c": 0.0,
+        "v_phase_c": "inf",
+        "v_phase_x_v_group_err": 0.0,
+        "phase_lock_rel_err": 0.0
+      },
+      {
+        "beta": 0.3,
+        "gamma": 1.04828,
+        "omega_lab_fm_inv": 4.98784,
+        "omega_int_fm_inv": 4.53893,
+        "v_group_c": 0.3,
+        "v_phase_c": 3.33333,
+        "v_phase_x_v_group_err": 0.0,
+        "phase_lock_rel_err": 4.696322292774768e-16
+      },
+      {
+        "beta": 0.6,
+        "gamma": 1.25,
+        "omega_lab_fm_inv": 5.94762,
+        "omega_int_fm_inv": 3.80647,
+        "v_group_c": 0.6,
+        "v_phase_c": 1.66667,
+        "v_phase_x_v_group_err": 1.1102230246251565e-16,
+        "phase_lock_rel_err": 1.8666691406525677e-16
+      },
+      {
+        "beta": 0.8,
+        "gamma": 1.66667,
+        "omega_lab_fm_inv": 7.93015,
+        "omega_int_fm_inv": 2.85486,
+        "v_group_c": 0.8,
+        "v_phase_c": 1.25,
+        "v_phase_x_v_group_err": 0.0,
+        "phase_lock_rel_err": 1.2444460937683786e-16
+      }
+    ],
+    "max_phase_lock_err": 4.696322292774768e-16,
+    "max_vpg_err": 1.1102230246251565e-16
+  },
+  "part2_cavities": {
+    "208Pb": {
+      "nucleus": "208Pb",
+      "A": 208,
+      "Z": 82,
+      "beta2_exact": 0.0,
+      "R_eq_half_fm": 6.6,
+      "R_pol_half_fm": 6.6,
+      "axis_ratio_c_over_a": 1.0,
+      "rho_p_bubble_ratio": 1.0,
+      "E_F_n_MeV": -7.218,
+      "S0_center_MeV": -272.15,
+      "V0_center_MeV": 215.62,
+      "Mstar_center_MeV": 666.75,
+      "omega_int_center_MeV": 666.75,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 8.996,
+          "L_orb_fm": 35.982,
+          "T_orb_fm_c": 154.504,
+          "S_gamma_hbar": 42.1236,
+          "Phi_wave_rad": 638.5502,
+          "Phi_int_rad": 596.4267,
+          "phase_harmony_rel_err": 1.0014693185813806e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 761.74
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 8.996,
+          "L_orb_fm": 35.982,
+          "T_orb_fm_c": 154.504,
+          "S_gamma_hbar": 42.1236,
+          "Phi_wave_rad": 638.5502,
+          "Phi_int_rad": 596.4267,
+          "phase_harmony_rel_err": 1.3352924247752073e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 761.74
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 41.5,
+          "amp": 92.75
+        },
+        {
+          "L_fm": 37.1,
+          "amp": 90.94
+        },
+        {
+          "L_fm": 54.1,
+          "amp": 77.41
+        },
+        {
+          "L_fm": 45.9,
+          "amp": 61.87
+        },
+        {
+          "L_fm": 32.4,
+          "amp": 59.45
+        }
+      ],
+      "max_phase_harmony_err": 1.3352924247752073e-16,
+      "max_vpg_err": 1.1102230246251565e-16
+    },
+    "166Er": {
+      "nucleus": "166Er",
+      "A": 166,
+      "Z": 68,
+      "beta2_exact": 0.3,
+      "R_eq_half_fm": 5.55,
+      "R_pol_half_fm": 7.15,
+      "axis_ratio_c_over_a": 1.288,
+      "rho_p_bubble_ratio": 0.818,
+      "E_F_n_MeV": -8.747,
+      "S0_center_MeV": -259.11,
+      "V0_center_MeV": 203.68,
+      "Mstar_center_MeV": 679.79,
+      "omega_int_center_MeV": 679.79,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 7.696,
+          "L_orb_fm": 30.785,
+          "T_orb_fm_c": 130.262,
+          "S_gamma_hbar": 35.4673,
+          "Phi_wave_rad": 536.2796,
+          "Phi_int_rad": 500.8123,
+          "phase_harmony_rel_err": 1.5899379626383364e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 758.66
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 9.464,
+          "L_orb_fm": 37.857,
+          "T_orb_fm_c": 151.272,
+          "S_gamma_hbar": 44.9543,
+          "Phi_wave_rad": 613.6935,
+          "Phi_int_rad": 568.7392,
+          "phase_harmony_rel_err": 5.789068316991952e-17,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 741.89
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 3,
+          "L_ang_hbar": 8.194,
+          "r_min_fm": 6.216,
+          "r_max_fm": 9.464,
+          "L_orb_fm": 44.85,
+          "T_orb_fm_c": 146.345,
+          "S_gamma_hbar": 54.5661,
+          "Phi_wave_rad": 578.6777,
+          "Phi_int_rad": 524.1116,
+          "phase_harmony_rel_err": 3.1924696753796883e-16,
+          "v_phi_x_v_g_err": 2.220446049250313e-16,
+          "Theta_SO_rad": -2.3169,
+          "Tr_SU2_2cos": 0.8015,
+          "omega_int_avg_MeV": 706.7
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 40.9,
+          "amp": 77.49
+        },
+        {
+          "L_fm": 52.4,
+          "amp": 43.78
+        },
+        {
+          "L_fm": 56.3,
+          "amp": 40.62
+        },
+        {
+          "L_fm": 60.2,
+          "amp": 37.2
+        },
+        {
+          "L_fm": 27.2,
+          "amp": 14.85
+        }
+      ],
+      "max_phase_harmony_err": 3.1924696753796883e-16,
+      "max_vpg_err": 2.220446049250313e-16
+    },
+    "240Pu": {
+      "nucleus": "240Pu",
+      "A": 240,
+      "Z": 94,
+      "beta2_exact": 0.247,
+      "R_eq_half_fm": 6.6,
+      "R_pol_half_fm": 8.27,
+      "axis_ratio_c_over_a": 1.253,
+      "rho_p_bubble_ratio": 0.974,
+      "E_F_n_MeV": -7.669,
+      "S0_center_MeV": -259.03,
+      "V0_center_MeV": 203.87,
+      "Mstar_center_MeV": 679.87,
+      "omega_int_center_MeV": 679.87,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 8.885,
+          "L_orb_fm": 35.541,
+          "T_orb_fm_c": 151.302,
+          "S_gamma_hbar": 41.3501,
+          "Phi_wave_rad": 624.6206,
+          "Phi_int_rad": 583.2705,
+          "phase_harmony_rel_err": 1.0238030047049507e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 760.7
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 10.632,
+          "L_orb_fm": 42.528,
+          "T_orb_fm_c": 167.251,
+          "S_gamma_hbar": 50.8456,
+          "Phi_wave_rad": 678.8702,
+          "Phi_int_rad": 628.0246,
+          "phase_harmony_rel_err": 2.511971331540288e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 740.96
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 3,
+          "L_ang_hbar": 7.984,
+          "r_min_fm": 6.021,
+          "r_max_fm": 10.632,
+          "L_orb_fm": 51.799,
+          "T_orb_fm_c": 173.46,
+          "S_gamma_hbar": 62.4353,
+          "Phi_wave_rad": 688.7408,
+          "Phi_int_rad": 626.3055,
+          "phase_harmony_rel_err": 4.1266192246805976e-17,
+          "v_phi_x_v_g_err": 2.220446049250313e-16,
+          "Theta_SO_rad": -1.2049,
+          "Tr_SU2_2cos": 1.6479,
+          "omega_int_avg_MeV": 712.48
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 36.5,
+          "amp": 76.18
+        },
+        {
+          "L_fm": 39.7,
+          "amp": 71.2
+        },
+        {
+          "L_fm": 32.0,
+          "amp": 62.82
+        },
+        {
+          "L_fm": 54.6,
+          "amp": 39.1
+        },
+        {
+          "L_fm": 16.8,
+          "amp": 27.79
+        }
+      ],
+      "max_phase_harmony_err": 2.511971331540288e-16,
+      "max_vpg_err": 2.220446049250313e-16
+    },
+    "240Pu_SD_2to1": {
+      "nucleus": "240Pu_SD_2to1",
+      "A": 240,
+      "Z": 94,
+      "beta2_exact": 0.645,
+      "R_eq_half_fm": 5.55,
+      "R_pol_half_fm": 10.02,
+      "axis_ratio_c_over_a": 1.805,
+      "rho_p_bubble_ratio": 0.755,
+      "E_F_n_MeV": -7.453,
+      "S0_center_MeV": -239.35,
+      "V0_center_MeV": 186.34,
+      "Mstar_center_MeV": 699.55,
+      "omega_int_center_MeV": 699.55,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 7.738,
+          "L_orb_fm": 30.951,
+          "T_orb_fm_c": 141.827,
+          "S_gamma_hbar": 35.1664,
+          "Phi_wave_rad": 596.4156,
+          "Phi_int_rad": 561.2491,
+          "phase_harmony_rel_err": 3.5740654009494835e-17,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 780.88
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 12.19,
+          "L_orb_fm": 48.761,
+          "T_orb_fm_c": 186.576,
+          "S_gamma_hbar": 58.9021,
+          "Phi_wave_rad": 753.3165,
+          "Phi_int_rad": 694.4145,
+          "phase_harmony_rel_err": 2.82965800958044e-17,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 734.43
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 3,
+          "L_ang_hbar": 8.459,
+          "r_min_fm": 6.48,
+          "r_max_fm": 12.19,
+          "L_orb_fm": 60.13,
+          "T_orb_fm_c": 198.664,
+          "S_gamma_hbar": 73.1333,
+          "Phi_wave_rad": 782.6491,
+          "Phi_int_rad": 709.5158,
+          "phase_harmony_rel_err": 1.9973115045475354e-16,
+          "v_phi_x_v_g_err": 2.220446049250313e-16,
+          "Theta_SO_rad": -0.6591,
+          "Tr_SU2_2cos": 1.8924,
+          "omega_int_avg_MeV": 704.74
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 41.0,
+          "amp": 41.58
+        },
+        {
+          "L_fm": 36.4,
+          "amp": 39.02
+        },
+        {
+          "L_fm": 27.4,
+          "amp": 38.9
+        },
+        {
+          "L_fm": 32.5,
+          "amp": 38.9
+        },
+        {
+          "L_fm": 52.8,
+          "amp": 32.98
+        },
+        {
+          "L_fm": 15.4,
+          "amp": 30.51
+        }
+      ],
+      "max_phase_harmony_err": 1.9973115045475354e-16,
+      "max_vpg_err": 2.220446049250313e-16
+    },
+    "298Fl": {
+      "nucleus": "298Fl",
+      "A": 298,
+      "Z": 114,
+      "beta2_exact": -0.151,
+      "R_eq_half_fm": 8.27,
+      "R_pol_half_fm": 7.15,
+      "axis_ratio_c_over_a": 0.864,
+      "rho_p_bubble_ratio": 0.862,
+      "E_F_n_MeV": -6.757,
+      "S0_center_MeV": -249.13,
+      "V0_center_MeV": 195.98,
+      "Mstar_center_MeV": 689.77,
+      "omega_int_center_MeV": 689.77,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 10.461,
+          "L_orb_fm": 41.842,
+          "T_orb_fm_c": 171.975,
+          "S_gamma_hbar": 49.4235,
+          "Phi_wave_rad": 708.1031,
+          "Phi_int_rad": 658.6796,
+          "phase_harmony_rel_err": 3.010336004571467e-17,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 755.78
+        },
+        {
+          "slice": "equatorial",
+          "polygon_p": 3,
+          "L_ang_hbar": 8.309,
+          "r_min_fm": 6.247,
+          "r_max_fm": 10.461,
+          "L_orb_fm": 49.831,
+          "T_orb_fm_c": 167.858,
+          "S_gamma_hbar": 60.1099,
+          "Phi_wave_rad": 674.452,
+          "Phi_int_rad": 614.3421,
+          "phase_harmony_rel_err": 3.160533622678684e-17,
+          "v_phi_x_v_g_err": 2.220446049250313e-16,
+          "Theta_SO_rad": -1.4954,
+          "Tr_SU2_2cos": 1.4665,
+          "omega_int_avg_MeV": 722.19
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 9.26,
+          "L_orb_fm": 37.041,
+          "T_orb_fm_c": 159.221,
+          "S_gamma_hbar": 43.0101,
+          "Phi_wave_rad": 661.6497,
+          "Phi_int_rad": 618.6396,
+          "phase_harmony_rel_err": 1.8256226859541429e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 766.7
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 34.2,
+          "amp": 64.62
+        },
+        {
+          "L_fm": 30.9,
+          "amp": 60.55
+        },
+        {
+          "L_fm": 38.1,
+          "amp": 53.74
+        },
+        {
+          "L_fm": 52.7,
+          "amp": 36.98
+        },
+        {
+          "L_fm": 46.5,
+          "amp": 28.2
+        },
+        {
+          "L_fm": 60.0,
+          "amp": 23.73
+        }
+      ],
+      "max_phase_harmony_err": 1.8256226859541429e-16,
+      "max_vpg_err": 2.220446049250313e-16
+    },
+    "310_126": {
+      "nucleus": "310_126",
+      "A": 310,
+      "Z": 126,
+      "beta2_exact": -0.169,
+      "R_eq_half_fm": 8.27,
+      "R_pol_half_fm": 6.6,
+      "axis_ratio_c_over_a": 0.798,
+      "rho_p_bubble_ratio": 0.808,
+      "E_F_n_MeV": -8.699,
+      "S0_center_MeV": -247.03,
+      "V0_center_MeV": 193.41,
+      "Mstar_center_MeV": 691.87,
+      "omega_int_center_MeV": 691.87,
+      "orbits": [
+        {
+          "slice": "equatorial",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 10.401,
+          "L_orb_fm": 41.606,
+          "T_orb_fm_c": 166.56,
+          "S_gamma_hbar": 48.9997,
+          "Phi_wave_rad": 679.3111,
+          "Phi_int_rad": 630.3114,
+          "phase_harmony_rel_err": 4.18390182009752e-17,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 746.74
+        },
+        {
+          "slice": "equatorial",
+          "polygon_p": 3,
+          "L_ang_hbar": 8.029,
+          "r_min_fm": 6.11,
+          "r_max_fm": 10.401,
+          "L_orb_fm": 50.405,
+          "T_orb_fm_c": 171.134,
+          "S_gamma_hbar": 60.1759,
+          "Phi_wave_rad": 684.2427,
+          "Phi_int_rad": 624.0668,
+          "phase_harmony_rel_err": 1.0384367070240897e-16,
+          "v_phi_x_v_g_err": 2.220446049250313e-16,
+          "Theta_SO_rad": -1.271,
+          "Tr_SU2_2cos": 1.6096,
+          "omega_int_avg_MeV": 719.58
+        },
+        {
+          "slice": "meridional",
+          "polygon_p": 2,
+          "L_ang_hbar": 0.0,
+          "r_min_fm": 0.0,
+          "r_max_fm": 9.023,
+          "L_orb_fm": 36.092,
+          "T_orb_fm_c": 152.588,
+          "S_gamma_hbar": 41.8891,
+          "Phi_wave_rad": 628.4582,
+          "Phi_int_rad": 586.5691,
+          "phase_harmony_rel_err": 1.0175512720012905e-16,
+          "v_phi_x_v_g_err": 1.1102230246251565e-16,
+          "Theta_SO_rad": 0.0,
+          "Tr_SU2_2cos": 2.0,
+          "omega_int_avg_MeV": 758.55
+        }
+      ],
+      "fourier_top_peaks": [
+        {
+          "L_fm": 33.2,
+          "amp": 57.57
+        },
+        {
+          "L_fm": 29.9,
+          "amp": 57.27
+        },
+        {
+          "L_fm": 37.4,
+          "amp": 45.72
+        },
+        {
+          "L_fm": 51.1,
+          "amp": 39.15
+        },
+        {
+          "L_fm": 45.3,
+          "amp": 28.65
+        },
+        {
+          "L_fm": 58.0,
+          "amp": 20.84
+        }
+      ],
+      "max_phase_harmony_err": 1.0384367070240897e-16,
+      "max_vpg_err": 2.220446049250313e-16
+    }
+  },
+  "global_max_harmony_err": 3.1924696753796883e-16,
+  "global_max_vpg_err": 2.220446049250313e-16,
+  "runtime_s": 30.5
+}

@@ -26,6 +26,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 KERNEL_DIR = REPO_ROOT / "data" / "kernels"
 
 KERNEL_FILES = {
+    "V3_PhiSol_unified": "V3_PhiSol_unified_kernel.npz",
     "E4_DBHF": "E4_DBHF_kernel.npz",
     "SC1_v5": "SC1_v5_kernel.npz",
     "M3_YM_Proca": "M3_YM_Proca_kernel.npz",
@@ -81,8 +82,8 @@ def available_kernels() -> List[str]:
     return [k for k, fn in KERNEL_FILES.items() if (KERNEL_DIR / fn).exists()]
 
 
-def load_kernel(name: str = "E4_DBHF") -> Dict[str, Any]:
-    """Load a self-contained locked zero-nuclear-fit kernel by name (`E4_DBHF`, `SC1_v5`, `M3_YM_Proca`)."""
+def load_kernel(name: str = "V3_PhiSol_unified") -> Dict[str, Any]:
+    """Load a self-contained locked zero-nuclear-fit kernel (`V3_PhiSol_unified` canonical v3.0, or archival `E4_DBHF`, `SC1_v5`, `M3_YM_Proca`)."""
     if name not in KERNEL_FILES:
         raise ValueError(f"Unknown kernel '{name}'. Choose from: {list(KERNEL_FILES.keys())}")
     path = KERNEL_DIR / KERNEL_FILES[name]
@@ -135,6 +136,11 @@ def load_kernel(name: str = "E4_DBHF") -> Dict[str, Any]:
         "C_np_fn": lambda rq, rqp, rs=rhos_so, cp=cnp_tot: np.interp(np.clip(rq + rqp, 0.0, 0.16), rs, cp),
         "alpha_T_Lsigma": float(z["alpha_T_Lsigma"][0]),
         "beta_T_Lsigma": float(z["beta_T_Lsigma"][0]),
+        "f_3n_so": float(z["f_3n_so"][0]) if "f_3n_so" in z else (41.07 / (41.07 + 28.84)),
+        "gA_bare": float(z["gA_bare"][0]) if "gA_bare" in z else 1.2754,
+        "dND_MeV": float(z["dND_MeV"][0]) if "dND_MeV" in z else 283.6,
+        "g_rho": float(z["g_rho"][0]) if "g_rho" in z else G_RHO_KSRF,
+        "kappa_v_rho": float(z["kappa_v_rho"][0]) if "kappa_v_rho" in z else 2.448,
         "eos_meta": {
             "rho_sat": float(z["rho_sat"][0]),
             "E_sat": float(z["E_sat"][0]),

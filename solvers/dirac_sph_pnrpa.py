@@ -297,7 +297,7 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
     _, _, _, sp_n, e_so_n, e_tn_n, _ = fill_species(S_0, Vn, W_so_n, W_tn_n, N_n)
     _, _, _, sp_p, e_so_p, e_tn_p, _ = fill_species(S_0, Vp, W_so_p, W_tn_p, Z)
 
-    f_3n = 41.07 / (41.07 + 28.84)
+    f_3n = float(kern.get("f_3n_so", 41.07 / (41.07 + 28.84)))
     e_so_sub = (2.0 / 3.0) * f_3n * (e_so_n + e_so_p) + 0.5 * (1.0 - f_3n) * (e_so_n + e_so_p) + 0.5 * (e_tn_n + e_tn_p)
     e_2b = 0.5 * float(np.sum(w4 * (r0 * V_0 + rs * S_0 + r1 * solv.fold_1d(r1, Kt_t)))) + float(np.sum(w4 * tr0 * (r1 ** 2)))
     e_re = float(np.sum(w4 * r0 * U_re))
@@ -326,10 +326,14 @@ def run_pnrpa(
     kern: Dict[str, Any], A: int, Z: int,
     occ_n: List[Tuple[int, int]], occ_p: List[Tuple[int, int]],
     Q_beta_exp: Optional[float] = None, beta_plus: bool = False,
-    gA_bare: float = 1.2754, kappa_v_rho: float = 2.448, rho_2bc: float = 0.11,
+    gA_bare: Optional[float] = None, kappa_v_rho: Optional[float] = None, rho_2bc: float = 0.11,
 ) -> Dict[str, Any]:
-    """Exact 4-component Dirac charge-exchange pn-RPA with KSRF rho-exchange and MGS(2011) chiral 2BC."""
-    q2_info = chiral_2bc_quenching_mgs2011(rho_2bc, gA_bare)
+    """Exact 4-component Dirac charge-exchange pn-RPA with emergent rho-exchange and MGS(2011) chiral 2BC."""
+    gA_use = float(kern.get("gA_bare", 1.2754)) if gA_bare is None else float(gA_bare)
+    kv_use = float(kern.get("kappa_v_rho", 2.448)) if kappa_v_rho is None else float(kappa_v_rho)
+    dND_use = float(kern.get("dND_MeV", 283.6))
+    grho_use = float(kern.get("g_rho", G_RHO_KSRF))
+    q2_info = chiral_2bc_quenching_mgs2011(rho_2bc, gA_use, dND_use)
     q_2bc = q2_info["q_2BC"]
     sph = solve_spherical_nucleus(kern, A, Z, return_fields=True)
     fl = sph["_fields"]
@@ -351,15 +355,15 @@ def run_pnrpa(
     Vst_ph_q = 4.0 * math.pi * np.trapezoid((r_dd ** 2) * Vst_ph_r[None, :] * spherical_jn(0, np.outer(q_g, r_dd)), r_dd, axis=1)
     VTt_q = -4.0 * math.pi * np.trapezoid((r_dd ** 2) * kern["VTt_dd"][None, :] * spherical_jn(2, np.outer(q_g, r_dd)), r_dd, axis=1)
 
-    if kappa_v_rho > 0.0:
+    if kv_use > 0.0:
         q2 = (q_g * HBARC) ** 2
-        c_rho = ((G_RHO_KSRF * (1.0 + kappa_v_rho)) ** 2) / (4.0 * (M_N ** 2)) * (HBARC ** 3)
+        c_rho = ((grho_use * (1.0 + kv_use)) ** 2) / (4.0 * (M_N ** 2)) * (HBARC ** 3)
         corr_r = (M_RHO ** 2) / (M_RHO ** 2 + M_OMEGA ** 2)
         Vst_ph_q = Vst_ph_q + (2.0 / 3.0) * c_rho * corr_r * ((M_RHO ** 2) / (q2 + M_RHO ** 2))
         VTt_q = VTt_q + (1.0 / 3.0) * c_rho * (q2 / (q2 + M_RHO ** 2)) * ((1.0 / (1.0 + q2 / (980.0 ** 2))) ** 4)
 
     g0p_MeVfm3 = float(Vst_ph_q[0])
-    g0p_landau = g0p_MeVfm3 / (((gA_bare / (2.0 * F_PI)) ** 2) * (HBARC ** 3))
+    g0p_landau = g0p_MeVfm3 / (((gA_use / (2.0 * F_PI)) ** 2) * (HBARC ** 3))
 
     occ_n_s, occ_p_s = set(occ_n), set(occ_p)
     st_n, st_p = [], []
@@ -468,7 +472,7 @@ def run_pnrpa(
             q_eff = Q_beta_exp - (e_i - e_gs_d)
             if q_eff <= 0.05:
                 continue
-            lam_bare += (math.log(2.0) / K_OVER_GV2) * (gA_bare ** 2) * fermi_phase_space_f0(1.0 + q_eff / M_E_MEV, Z + 1) * b_i
+            lam_bare += (math.log(2.0) / K_OVER_GV2) * (gA_use ** 2) * fermi_phase_space_f0(1.0 + q_eff / M_E_MEV, Z + 1) * b_i
         if lam_bare > 0.0:
             thalf_bare = math.log(2.0) / lam_bare
             thalf_2bc = thalf_bare / (q_2bc ** 2)

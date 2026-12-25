@@ -27,7 +27,7 @@ from solvers.dirac_sph_pnrpa import PRESET_PNRPA_NUCLEI, chiral_2bc_quenching_mg
 def main() -> None:
     p = argparse.ArgumentParser(description="Zero-fit charge-exchange pn-RPA (GTR & beta decay).")
     p.add_argument("--nucleus", type=str, default="208Pb", choices=list(PRESET_PNRPA_NUCLEI.keys()) + ["all"])
-    p.add_argument("--kernel", type=str, default="E4_DBHF", choices=available_kernels())
+    p.add_argument("--kernel", type=str, default="V3_PhiSol_unified", choices=available_kernels())
     p.add_argument("--rho-2bc", type=float, default=0.11, help="Reference nuclear density [fm^-3] for MGS(2011) 2BC quenching")
     p.add_argument("--json-out", type=str, default=None)
     args = p.parse_args()

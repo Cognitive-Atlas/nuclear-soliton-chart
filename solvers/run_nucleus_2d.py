@@ -28,7 +28,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description="Compute any even-even nucleus (Z, N) in exact 2D axial Dirac-HFB.")
     p.add_argument("--Z", type=int, required=True, help="Proton number Z (even)")
     p.add_argument("--N", type=int, required=True, help="Neutron number N (even)")
-    p.add_argument("--kernel", type=str, default="E4_DBHF", choices=available_kernels(), help="Locked zero-fit kernel")
+    p.add_argument("--kernel", type=str, default="V3_PhiSol_unified", choices=available_kernels(), help="Locked zero-fit kernel")
     p.add_argument("--seeds", type=str, default="0.0,0.30,-0.30", help="Comma-separated initial beta_2 seeds")
     p.add_argument("--N-sh", type=int, default=None, help="HO major-shell cutoff (default: 12 for A<=78, 14 for A>=90)")
     p.add_argument("--no-bcs", action="store_true", help="Disable emergent GMB-BCS pairing")

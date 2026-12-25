@@ -1,0 +1,2774 @@
+{
+  "meta": {
+    "kernel": "V3B_Q3b_NativeAllK",
+    "propagator_mode": "QMC_KG_n0_noDv",
+    "exp_source": "IAEA LiveChart (ENSDF)",
+    "beta2_normalization": "R_eq^2 = (5/3)<r^2>",
+    "runtime_s": 488.5
+  },
+  "summary": {
+    "n_total": 24,
+    "n_jp_measured": 24,
+    "n_jp_exact_match": 6
+  },
+  "nuclei": [
+    {
+      "nucleus": "2H",
+      "A": 2,
+      "Z": 1,
+      "N": 1,
+      "type": "odd_odd",
+      "E_tot_MeV": -13.029,
+      "E_per_A_MeV": -6.5147,
+      "r_ch_fm": 2.8296,
+      "beta2": 0.0,
+      "Q20_p_fm2": 0.0,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0,
+      "I_IB_blocked_MeVinv": 0.0,
+      "I_IB_tot_MeVinv": 0.0,
+      "I_rig_MeVinv": 0.2385,
+      "th_gK": 0.878,
+      "th_gR_IB": 0.5,
+      "th_mu_muN": 0.878,
+      "th_Qs_eb": -0.019,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "1+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000232,
+      "exp_gs_jp": "1+",
+      "exp_gs_mu_muN": 0.857438231,
+      "exp_gs_Qs_eb": 0.0028578,
+      "exp_gs_rch_fm": 2.1421,
+      "exp_gs_BA_keV_A": 1112.2831,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1+",
+          "mu_muN": 0.857438231,
+          "Qs_eb": 0.0028578,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "1-May-2003"
+    },
+    {
+      "nucleus": "6Li",
+      "A": 6,
+      "Z": 3,
+      "N": 3,
+      "type": "odd_odd",
+      "E_tot_MeV": -38.629,
+      "E_per_A_MeV": -6.4382,
+      "r_ch_fm": 2.4042,
+      "beta2": -0.233,
+      "Q20_p_fm2": -4.6,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "3+",
+      "th_K": 3.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0015,
+      "I_IB_blocked_MeVinv": 1.2017,
+      "I_IB_tot_MeVinv": 1.2032,
+      "I_rig_MeVinv": 0.4591,
+      "th_gK": 0.625,
+      "th_gR_IB": 0.505,
+      "th_mu_muN": 1.784,
+      "th_Qs_eb": -0.019,
+      "th_BE2_Kp2_to_K_Wu": 0.27,
+      "th_band_keV": {
+        "3": 0.0,
+        "4": 3324.53,
+        "5": 7480.2,
+        "6": 12466.99,
+        "7": 18284.92
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "3+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000235,
+      "exp_gs_jp": "1+",
+      "exp_gs_mu_muN": 0.822043,
+      "exp_gs_Qs_eb": -0.000806,
+      "exp_gs_rch_fm": 2.589,
+      "exp_gs_BA_keV_A": 5332.3312,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1+",
+          "mu_muN": 0.822043,
+          "Qs_eb": -0.000806,
+          "t_half_s": null
+        },
+        {
+          "idx": 1,
+          "E_keV": 2186.0,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.9009904794641073e-20
+        },
+        {
+          "idx": 2,
+          "E_keV": 3562.88,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.56387457404129e-17
+        },
+        {
+          "idx": 3,
+          "E_keV": 4312.0,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.5095208851645054e-22
+        },
+        {
+          "idx": 4,
+          "E_keV": 5366.0,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 8.433229483759441e-22
+        },
+        {
+          "idx": 5,
+          "E_keV": 5650.0,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.041584767142571e-22
+        },
+        {
+          "idx": 6,
+          "E_keV": 15800.0,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.5631332307381218e-23
+        },
+        {
+          "idx": 7,
+          "E_keV": 17985.0,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.5147334497721968e-22
+        }
+      ],
+      "ensdf_cutoff": "23-Aug-2001"
+    },
+    {
+      "nucleus": "10B",
+      "A": 10,
+      "Z": 5,
+      "N": 5,
+      "type": "odd_odd",
+      "E_tot_MeV": -71.511,
+      "E_per_A_MeV": -7.1511,
+      "r_ch_fm": 2.5746,
+      "beta2": 0.414,
+      "Q20_p_fm2": 15.7,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "3+",
+      "th_K": 3.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.3202,
+      "I_IB_blocked_MeVinv": 0.2874,
+      "I_IB_tot_MeVinv": 0.6076,
+      "I_rig_MeVinv": 1.0875,
+      "th_gK": 0.623,
+      "th_gR_IB": 0.505,
+      "th_mu_muN": 1.78,
+      "th_Qs_eb": 0.065,
+      "th_BE2_Kp2_to_K_Wu": 1.63,
+      "th_band_keV": {
+        "3": 0.0,
+        "4": 6583.18,
+        "5": 14812.16,
+        "6": 24686.93,
+        "7": 36207.5
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "3+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000239,
+      "exp_gs_jp": "3+",
+      "exp_gs_mu_muN": 1.8004636,
+      "exp_gs_Qs_eb": 0.0846,
+      "exp_gs_rch_fm": 2.4277,
+      "exp_gs_BA_keV_A": 6475.0835,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "3+",
+          "mu_muN": 1.8004636,
+          "Qs_eb": 0.0846,
+          "t_half_s": null
+        },
+        {
+          "idx": 1,
+          "E_keV": 718.38,
+          "jp": "1+",
+          "mu_muN": 0.63,
+          "Qs_eb": null,
+          "t_half_s": 7.07e-10
+        },
+        {
+          "idx": 2,
+          "E_keV": 1740.05,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.9e-15
+        },
+        {
+          "idx": 3,
+          "E_keV": 2154.27,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.48e-12
+        },
+        {
+          "idx": 4,
+          "E_keV": 3587.13,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.02e-13
+        },
+        {
+          "idx": 5,
+          "E_keV": 4774.0,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.849201475274176e-17
+        },
+        {
+          "idx": 6,
+          "E_keV": 5110.3,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.665007311568361e-19
+        },
+        {
+          "idx": 7,
+          "E_keV": 5163.9,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.5488140506781325e-16
+        }
+      ],
+      "ensdf_cutoff": "31-Mar-2004"
+    },
+    {
+      "nucleus": "14N",
+      "A": 14,
+      "Z": 7,
+      "N": 7,
+      "type": "odd_odd",
+      "E_tot_MeV": -114.255,
+      "E_per_A_MeV": -8.1611,
+      "r_ch_fm": 2.6242,
+      "beta2": -0.076,
+      "Q20_p_fm2": -4.2,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0017,
+      "I_IB_blocked_MeVinv": 0.0411,
+      "I_IB_tot_MeVinv": 0.0428,
+      "I_rig_MeVinv": 1.3696,
+      "th_gK": 0.391,
+      "th_gR_IB": 0.5,
+      "th_mu_muN": 0.0,
+      "th_Qs_eb": -0.004,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "1+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.001216,
+      "exp_gs_jp": "1+",
+      "exp_gs_mu_muN": 0.403573,
+      "exp_gs_Qs_eb": 0.02044,
+      "exp_gs_rch_fm": 2.5582,
+      "exp_gs_BA_keV_A": 7475.6148,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1+",
+          "mu_muN": 0.403573,
+          "Qs_eb": 0.02044,
+          "t_half_s": null
+        },
+        {
+          "idx": 1,
+          "E_keV": 2312.798,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6.8e-14
+        },
+        {
+          "idx": 2,
+          "E_keV": 3948.1,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.8e-15
+        },
+        {
+          "idx": 3,
+          "E_keV": 4915.1,
+          "jp": "0-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.3e-15
+        },
+        {
+          "idx": 4,
+          "E_keV": 5105.89,
+          "jp": "2-",
+          "mu_muN": 1.32,
+          "Qs_eb": null,
+          "t_half_s": 4.35e-12
+        },
+        {
+          "idx": 5,
+          "E_keV": 5691.44,
+          "jp": "1-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.1e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 5834.25,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 8.3e-12
+        },
+        {
+          "idx": 7,
+          "E_keV": 6203.5,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.11e-13
+        }
+      ],
+      "ensdf_cutoff": "1-JUL-1990"
+    },
+    {
+      "nucleus": "18F",
+      "A": 18,
+      "Z": 9,
+      "N": 9,
+      "type": "odd_odd",
+      "E_tot_MeV": -149.048,
+      "E_per_A_MeV": -8.2804,
+      "r_ch_fm": 2.8021,
+      "beta2": 0.041,
+      "Q20_p_fm2": 3.4,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "5+",
+      "th_K": 5.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0025,
+      "I_IB_blocked_MeVinv": 28.3985,
+      "I_IB_tot_MeVinv": 28.401,
+      "I_rig_MeVinv": 2.103,
+      "th_gK": 0.344,
+      "th_gR_IB": 0.501,
+      "th_mu_muN": 1.719,
+      "th_Qs_eb": -0.054,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "5+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000215,
+      "exp_gs_jp": "1+",
+      "exp_gs_mu_muN": 2.68,
+      "exp_gs_Qs_eb": 0.071,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 7631.6383,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6586.2
+        },
+        {
+          "idx": 1,
+          "E_keV": 937.2,
+          "jp": "3+",
+          "mu_muN": 1.6,
+          "Qs_eb": null,
+          "t_half_s": 4.69e-11
+        },
+        {
+          "idx": 2,
+          "E_keV": 1041.55,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.77e-15
+        },
+        {
+          "idx": 3,
+          "E_keV": 1080.54,
+          "jp": "0-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.91e-11
+        },
+        {
+          "idx": 4,
+          "E_keV": 1121.36,
+          "jp": "5+",
+          "mu_muN": 2.68,
+          "Qs_eb": 0.071,
+          "t_half_s": 1.62e-07
+        },
+        {
+          "idx": 5,
+          "E_keV": 1700.81,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6.62e-13
+        },
+        {
+          "idx": 6,
+          "E_keV": 2100.61,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.5e-12
+        },
+        {
+          "idx": 7,
+          "E_keV": 2523.35,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.08e-13
+        }
+      ],
+      "ensdf_cutoff": "31-OCT-1994"
+    },
+    {
+      "nucleus": "22Na",
+      "A": 22,
+      "Z": 11,
+      "N": 11,
+      "type": "odd_odd",
+      "E_tot_MeV": -184.692,
+      "E_per_A_MeV": -8.3951,
+      "r_ch_fm": 3.0365,
+      "beta2": 0.453,
+      "Q20_p_fm2": 54.3,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "3+",
+      "th_K": 3.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.7882,
+      "I_IB_blocked_MeVinv": 1.3278,
+      "I_IB_tot_MeVinv": 2.1161,
+      "I_rig_MeVinv": 3.4475,
+      "th_gK": 0.56,
+      "th_gR_IB": 0.505,
+      "th_mu_muN": 1.64,
+      "th_Qs_eb": 0.226,
+      "th_BE2_Kp2_to_K_Wu": 6.79,
+      "th_band_keV": {
+        "3": 0.0,
+        "4": 1890.29,
+        "5": 4253.15,
+        "6": 7088.58,
+        "7": 10396.59
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "3+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000229,
+      "exp_gs_jp": "3+",
+      "exp_gs_mu_muN": 1.746,
+      "exp_gs_Qs_eb": 0.18,
+      "exp_gs_rch_fm": 2.9852,
+      "exp_gs_BA_keV_A": 7915.6624,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "3+",
+          "mu_muN": 1.746,
+          "Qs_eb": 0.18,
+          "t_half_s": 82104810.00069347
+        },
+        {
+          "idx": 1,
+          "E_keV": 583.05,
+          "jp": "1+",
+          "mu_muN": 0.535,
+          "Qs_eb": null,
+          "t_half_s": 2.43e-07
+        },
+        {
+          "idx": 2,
+          "E_keV": 657.0,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.96e-11
+        },
+        {
+          "idx": 3,
+          "E_keV": 890.89,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-11
+        },
+        {
+          "idx": 4,
+          "E_keV": 1528.1,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.42e-12
+        },
+        {
+          "idx": 5,
+          "E_keV": 1936.9,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.3e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 1951.8,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 8e-15
+        },
+        {
+          "idx": 7,
+          "E_keV": 1983.5,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.47e-12
+        }
+      ],
+      "ensdf_cutoff": "1-Apr-2015"
+    },
+    {
+      "nucleus": "24Na",
+      "A": 24,
+      "Z": 11,
+      "N": 13,
+      "type": "odd_odd",
+      "E_tot_MeV": -203.748,
+      "E_per_A_MeV": -8.4895,
+      "r_ch_fm": 3.0495,
+      "beta2": 0.457,
+      "Q20_p_fm2": 55.9,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 1.4604,
+      "I_IB_blocked_MeVinv": 0.9501,
+      "I_IB_tot_MeVinv": 2.4105,
+      "I_rig_MeVinv": 3.9758,
+      "th_gK": 2.562,
+      "th_gR_IB": 0.432,
+      "th_mu_muN": 0.0,
+      "th_Qs_eb": 0.056,
+      "th_BE2_Kp2_to_K_Wu": 12.95,
+      "th_band_keV": {
+        "1": 0.0,
+        "2": 829.71,
+        "3": 2074.28,
+        "4": 3733.71,
+        "5": 5808.0
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "2+",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "1+",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.000226,
+      "exp_gs_jp": "4+",
+      "exp_gs_mu_muN": 1.6903,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": 2.9735,
+      "exp_gs_BA_keV_A": 8063.4882,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "4+",
+          "mu_muN": 1.6903,
+          "Qs_eb": null,
+          "t_half_s": 53841.6
+        },
+        {
+          "idx": 1,
+          "E_keV": 472.207,
+          "jp": "1+",
+          "mu_muN": -1.931,
+          "Qs_eb": null,
+          "t_half_s": 0.02018
+        },
+        {
+          "idx": 2,
+          "E_keV": 563.199,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.5e-11
+        },
+        {
+          "idx": 3,
+          "E_keV": 1341.438,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5e-14
+        },
+        {
+          "idx": 4,
+          "E_keV": 1344.648,
+          "jp": "3(+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.6e-14
+        },
+        {
+          "idx": 5,
+          "E_keV": 1346.635,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.4e-12
+        },
+        {
+          "idx": 6,
+          "E_keV": 1513.7,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.7e-14
+        },
+        {
+          "idx": 7,
+          "E_keV": 1846.026,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.71e-13
+        }
+      ],
+      "ensdf_cutoff": "31-Mar-2022"
+    },
+    {
+      "nucleus": "26Al",
+      "A": 26,
+      "Z": 13,
+      "N": 13,
+      "type": "odd_odd",
+      "E_tot_MeV": -221.009,
+      "E_per_A_MeV": -8.5003,
+      "r_ch_fm": 3.1962,
+      "beta2": 0.472,
+      "Q20_p_fm2": 74.4,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 1.9172,
+      "I_IB_blocked_MeVinv": 0.4442,
+      "I_IB_tot_MeVinv": 2.3615,
+      "I_rig_MeVinv": 4.5666,
+      "th_gK": 0.491,
+      "th_gR_IB": 0.506,
+      "th_mu_muN": 0.0,
+      "th_Qs_eb": 0.074,
+      "th_BE2_Kp2_to_K_Wu": 20.63,
+      "th_band_keV": {
+        "1": 0.0,
+        "2": 846.94,
+        "3": 2117.34,
+        "4": 3811.22,
+        "5": 5928.56
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "1+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.00025,
+      "exp_gs_jp": "5+",
+      "exp_gs_mu_muN": 2.803,
+      "exp_gs_Qs_eb": 0.26,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8149.7653,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "5+",
+          "mu_muN": 2.803,
+          "Qs_eb": 0.26,
+          "t_half_s": 22626315923782.465
+        },
+        {
+          "idx": 1,
+          "E_keV": 228.305,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6.346
+        },
+        {
+          "idx": 2,
+          "E_keV": 416.852,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.2e-09
+        },
+        {
+          "idx": 3,
+          "E_keV": 1057.739,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.5e-14
+        },
+        {
+          "idx": 4,
+          "E_keV": 1759.034,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.8e-12
+        },
+        {
+          "idx": 5,
+          "E_keV": 1850.62,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.2e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 2068.86,
+          "jp": "(4+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.1e-13
+        },
+        {
+          "idx": 7,
+          "E_keV": 2069.47,
+          "jp": "(2+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.4e-14
+        }
+      ],
+      "ensdf_cutoff": "1-Feb-2016"
+    },
+    {
+      "nucleus": "28Al",
+      "A": 28,
+      "Z": 13,
+      "N": 15,
+      "type": "odd_odd",
+      "E_tot_MeV": -241.531,
+      "E_per_A_MeV": -8.6261,
+      "r_ch_fm": 3.1846,
+      "beta2": 0.417,
+      "Q20_p_fm2": 68.9,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "2+",
+      "th_K": 2.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 2.0601,
+      "I_IB_blocked_MeVinv": 0.4353,
+      "I_IB_tot_MeVinv": 2.4954,
+      "I_rig_MeVinv": 4.9545,
+      "th_gK": -0.691,
+      "th_gR_IB": 0.488,
+      "th_mu_muN": -0.595,
+      "th_Qs_eb": 0.197,
+      "th_BE2_Kp2_to_K_Wu": 11.14,
+      "th_band_keV": {
+        "2": 0.0,
+        "3": 1202.21,
+        "4": 2805.15,
+        "5": 4808.82,
+        "6": 7213.23
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "3+",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "2+",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.000241,
+      "exp_gs_jp": "3+",
+      "exp_gs_mu_muN": 3.241,
+      "exp_gs_Qs_eb": 0.172,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8309.8969,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "3+",
+          "mu_muN": 3.241,
+          "Qs_eb": 0.172,
+          "t_half_s": 134.7
+        },
+        {
+          "idx": 1,
+          "E_keV": 30.638,
+          "jp": "2+",
+          "mu_muN": 4.0,
+          "Qs_eb": null,
+          "t_half_s": 2.07e-09
+        },
+        {
+          "idx": 2,
+          "E_keV": 972.35,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.3e-11
+        },
+        {
+          "idx": 3,
+          "E_keV": 1013.637,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.03e-13
+        },
+        {
+          "idx": 4,
+          "E_keV": 1372.917,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.23e-13
+        },
+        {
+          "idx": 5,
+          "E_keV": 1620.3,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 9.2e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 1622.907,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6.3e-14
+        },
+        {
+          "idx": 7,
+          "E_keV": 2138.91,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 8e-15
+        }
+      ],
+      "ensdf_cutoff": "1-Apr-2013"
+    },
+    {
+      "nucleus": "34Cl",
+      "A": 34,
+      "Z": 17,
+      "N": 17,
+      "type": "odd_odd",
+      "E_tot_MeV": -294.271,
+      "E_per_A_MeV": -8.655,
+      "r_ch_fm": 3.3007,
+      "beta2": 0.171,
+      "Q20_p_fm2": 37.7,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "3+",
+      "th_K": 3.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.8745,
+      "I_IB_blocked_MeVinv": 0.6296,
+      "I_IB_tot_MeVinv": 1.5041,
+      "I_rig_MeVinv": 5.8591,
+      "th_gK": 0.433,
+      "th_gR_IB": 0.511,
+      "th_mu_muN": 1.358,
+      "th_Qs_eb": 0.157,
+      "th_BE2_Kp2_to_K_Wu": 1.83,
+      "th_band_keV": {
+        "3": 0.0,
+        "4": 2659.42,
+        "5": 5983.7,
+        "6": 9972.84,
+        "7": 14626.83
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "3+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000244,
+      "exp_gs_jp": "0+",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8398.9706,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.5266
+        },
+        {
+          "idx": 1,
+          "E_keV": 146.36,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1919.4
+        },
+        {
+          "idx": 2,
+          "E_keV": 461.0,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.2e-12
+        },
+        {
+          "idx": 3,
+          "E_keV": 665.56,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 9.2e-12
+        },
+        {
+          "idx": 4,
+          "E_keV": 1230.26,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.36e-11
+        },
+        {
+          "idx": 5,
+          "E_keV": 1887.14,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.2e-12
+        },
+        {
+          "idx": 6,
+          "E_keV": 1923.3,
+          "jp": "+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 2158.05,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.31e-14
+        }
+      ],
+      "ensdf_cutoff": "28-May-2012"
+    },
+    {
+      "nucleus": "38K",
+      "A": 38,
+      "Z": 19,
+      "N": 19,
+      "type": "odd_odd",
+      "E_tot_MeV": -337.662,
+      "E_per_A_MeV": -8.8858,
+      "r_ch_fm": 3.3849,
+      "beta2": -0.085,
+      "Q20_p_fm2": -22.1,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0113,
+      "I_IB_blocked_MeVinv": 0.5471,
+      "I_IB_tot_MeVinv": 0.5584,
+      "I_rig_MeVinv": 6.3697,
+      "th_gK": 0.698,
+      "th_gR_IB": 0.51,
+      "th_mu_muN": 0.0,
+      "th_Qs_eb": -0.022,
+      "th_BE2_Kp2_to_K_Wu": 1.1,
+      "th_band_keV": {
+        "1": 0.0,
+        "2": 3581.72,
+        "3": 8954.3,
+        "4": 16117.75,
+        "5": 25072.05
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "1+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000245,
+      "exp_gs_jp": "3+",
+      "exp_gs_mu_muN": 1.371,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": 3.4264,
+      "exp_gs_BA_keV_A": 8438.0593,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "3+",
+          "mu_muN": 1.371,
+          "Qs_eb": null,
+          "t_half_s": 459.06
+        },
+        {
+          "idx": 1,
+          "E_keV": 130.22,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 0.9244
+        },
+        {
+          "idx": 2,
+          "E_keV": 458.53,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 7e-12
+        },
+        {
+          "idx": 3,
+          "E_keV": 1697.65,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.8e-14
+        },
+        {
+          "idx": 4,
+          "E_keV": 2401.12,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.2e-14
+        },
+        {
+          "idx": 5,
+          "E_keV": 2613.01,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6e-12
+        },
+        {
+          "idx": 6,
+          "E_keV": 2646.19,
+          "jp": "(4)-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 9.8e-10
+        },
+        {
+          "idx": 7,
+          "E_keV": 2827.4,
+          "jp": "1-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.2e-13
+        }
+      ],
+      "ensdf_cutoff": "30-Sep-2017"
+    },
+    {
+      "nucleus": "40K",
+      "A": 40,
+      "Z": 19,
+      "N": 21,
+      "type": "odd_odd",
+      "E_tot_MeV": -359.416,
+      "E_per_A_MeV": -8.9854,
+      "r_ch_fm": 3.391,
+      "beta2": -0.013,
+      "Q20_p_fm2": -3.8,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "4-",
+      "th_K": 4.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.002,
+      "I_IB_blocked_MeVinv": 26.6222,
+      "I_IB_tot_MeVinv": 26.6242,
+      "I_rig_MeVinv": 7.0488,
+      "th_gK": 0.34,
+      "th_gR_IB": 0.002,
+      "th_mu_muN": 1.36,
+      "th_Qs_eb": -0.076,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "4-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "3-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000244,
+      "exp_gs_jp": "4-",
+      "exp_gs_mu_muN": -1.29797,
+      "exp_gs_Qs_eb": -0.75,
+      "exp_gs_rch_fm": 3.4381,
+      "exp_gs_BA_keV_A": 8538.0907,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "4-",
+          "mu_muN": -1.29797,
+          "Qs_eb": -0.75,
+          "t_half_s": 3.938304361629082e+16
+        },
+        {
+          "idx": 1,
+          "E_keV": 29.83,
+          "jp": "3-",
+          "mu_muN": -1.29,
+          "Qs_eb": null,
+          "t_half_s": 4.25e-09
+        },
+        {
+          "idx": 2,
+          "E_keV": 800.143,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.6e-13
+        },
+        {
+          "idx": 3,
+          "E_keV": 891.394,
+          "jp": "5-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 8.3e-13
+        },
+        {
+          "idx": 4,
+          "E_keV": 1643.638,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.36e-07
+        },
+        {
+          "idx": 5,
+          "E_keV": 1959.071,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.4e-13
+        },
+        {
+          "idx": 6,
+          "E_keV": 2047.338,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.2e-13
+        },
+        {
+          "idx": 7,
+          "E_keV": 2069.802,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.3e-13
+        }
+      ],
+      "ensdf_cutoff": "30-Sep-2015"
+    },
+    {
+      "nucleus": "42Sc",
+      "A": 42,
+      "Z": 21,
+      "N": 21,
+      "type": "odd_odd",
+      "E_tot_MeV": -371.141,
+      "E_per_A_MeV": -8.8367,
+      "r_ch_fm": 3.4796,
+      "beta2": -0.008,
+      "Q20_p_fm2": -2.3,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "7+",
+      "th_K": 7.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0076,
+      "I_IB_blocked_MeVinv": 33.4506,
+      "I_IB_tot_MeVinv": 33.4582,
+      "I_rig_MeVinv": 7.6451,
+      "th_gK": 0.395,
+      "th_gR_IB": 0.503,
+      "th_mu_muN": 2.764,
+      "th_Qs_eb": -0.094,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "7+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "0+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000232,
+      "exp_gs_jp": "0+",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": 3.5702,
+      "exp_gs_BA_keV_A": 8444.9303,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 0.68079
+        },
+        {
+          "idx": 1,
+          "E_keV": 611.051,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.8e-14
+        },
+        {
+          "idx": 2,
+          "E_keV": 616.28,
+          "jp": "7+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 61.7
+        },
+        {
+          "idx": 3,
+          "E_keV": 1490.97,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.1e-11
+        },
+        {
+          "idx": 4,
+          "E_keV": 1510.36,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.4e-11
+        },
+        {
+          "idx": 5,
+          "E_keV": 1586.32,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.4e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 1704.0,
+          "jp": null,
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 1844.84,
+          "jp": "3(+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.5e-09
+        }
+      ],
+      "ensdf_cutoff": "31-May-2016"
+    },
+    {
+      "nucleus": "48Sc",
+      "A": 48,
+      "Z": 21,
+      "N": 27,
+      "type": "odd_odd",
+      "E_tot_MeV": -427.082,
+      "E_per_A_MeV": -8.8975,
+      "r_ch_fm": 3.5109,
+      "beta2": 0.101,
+      "Q20_p_fm2": 29.9,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "4+",
+      "th_K": 4.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.3045,
+      "I_IB_blocked_MeVinv": 8.0383,
+      "I_IB_tot_MeVinv": 8.3428,
+      "I_rig_MeVinv": 9.7602,
+      "th_gK": -0.257,
+      "th_gR_IB": 0.644,
+      "th_mu_muN": -0.306,
+      "th_Qs_eb": 0.152,
+      "th_BE2_Kp2_to_K_Wu": 0.54,
+      "th_band_keV": {
+        "4": 0.0,
+        "5": 599.32,
+        "6": 1318.5,
+        "7": 2157.55,
+        "8": 3116.46
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "4+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "3+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000518,
+      "exp_gs_jp": "6+",
+      "exp_gs_mu_muN": 3.737,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8656.2097,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "6+",
+          "mu_muN": 3.737,
+          "Qs_eb": null,
+          "t_half_s": 157356.0
+        },
+        {
+          "idx": 1,
+          "E_keV": 130.93,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 252.33,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 3,
+          "E_keV": 388.0,
+          "jp": null,
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 4,
+          "E_keV": 622.61,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 1096.0,
+          "jp": "7+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 1142.66,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 1401.77,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "30-Nov-2021"
+    },
+    {
+      "nucleus": "50V",
+      "A": 50,
+      "Z": 23,
+      "N": 27,
+      "type": "odd_odd",
+      "E_tot_MeV": -444.655,
+      "E_per_A_MeV": -8.8931,
+      "r_ch_fm": 3.6457,
+      "beta2": 0.29,
+      "Q20_p_fm2": 104.8,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 4.3969,
+      "I_IB_blocked_MeVinv": 3.3847,
+      "I_IB_tot_MeVinv": 7.7816,
+      "I_rig_MeVinv": 11.3663,
+      "th_gK": 2.615,
+      "th_gR_IB": 0.425,
+      "th_mu_muN": 0.0,
+      "th_Qs_eb": 0.105,
+      "th_BE2_Kp2_to_K_Wu": 17.12,
+      "th_band_keV": {
+        "1": 0.0,
+        "2": 257.02,
+        "3": 642.54,
+        "4": 1156.57,
+        "5": 1799.11
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "2+",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "1+",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.000337,
+      "exp_gs_jp": "6+",
+      "exp_gs_mu_muN": 3.3442,
+      "exp_gs_Qs_eb": 0.21,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8695.9032,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "6+",
+          "mu_muN": 3.3345,
+          "Qs_eb": 0.21,
+          "t_half_s": 8.36258538326688e+24
+        },
+        {
+          "idx": 1,
+          "E_keV": 226.21,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.7e-12
+        },
+        {
+          "idx": 2,
+          "E_keV": 320.3,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.4e-11
+        },
+        {
+          "idx": 3,
+          "E_keV": 355.8,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3e-09
+        },
+        {
+          "idx": 4,
+          "E_keV": 388.8,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 836.4,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.8e-14
+        },
+        {
+          "idx": 6,
+          "E_keV": 909.8,
+          "jp": "(7)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 4.3e-14
+        },
+        {
+          "idx": 7,
+          "E_keV": 910.1,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 7e-14
+        }
+      ],
+      "ensdf_cutoff": "15-Apr-2019"
+    },
+    {
+      "nucleus": "56Co",
+      "A": 56,
+      "Z": 27,
+      "N": 29,
+      "type": "odd_odd",
+      "E_tot_MeV": -487.493,
+      "E_per_A_MeV": -8.7052,
+      "r_ch_fm": 3.7503,
+      "beta2": 0.115,
+      "Q20_p_fm2": 52.9,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "3+",
+      "th_K": 3.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.3889,
+      "I_IB_blocked_MeVinv": 3.098,
+      "I_IB_tot_MeVinv": 3.4868,
+      "I_rig_MeVinv": 12.5508,
+      "th_gK": 1.99,
+      "th_gR_IB": 0.496,
+      "th_mu_muN": 4.849,
+      "th_Qs_eb": 0.22,
+      "th_BE2_Kp2_to_K_Wu": 1.86,
+      "th_band_keV": {
+        "3": 0.0,
+        "4": 1147.18,
+        "5": 2581.15,
+        "6": 4301.92,
+        "7": 6309.48
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "4+",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "3+",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.000848,
+      "exp_gs_jp": "4+",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": 0.25,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8694.8386,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "4+",
+          "mu_muN": 3.85,
+          "Qs_eb": 0.25,
+          "t_half_s": 6673190.4
+        },
+        {
+          "idx": 1,
+          "E_keV": 158.38,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-10
+        },
+        {
+          "idx": 2,
+          "E_keV": 576.5,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 2.8e-13
+        },
+        {
+          "idx": 3,
+          "E_keV": 829.61,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.7e-12
+        },
+        {
+          "idx": 4,
+          "E_keV": 970.23,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.2e-13
+        },
+        {
+          "idx": 5,
+          "E_keV": 1009.13,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.8e-13
+        },
+        {
+          "idx": 6,
+          "E_keV": 1114.51,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.9e-13
+        },
+        {
+          "idx": 7,
+          "E_keV": 1450.68,
+          "jp": "0+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.58e-09
+        }
+      ],
+      "ensdf_cutoff": "29-Oct-2009"
+    },
+    {
+      "nucleus": "92Nb",
+      "A": 92,
+      "Z": 41,
+      "N": 51,
+      "type": "odd_odd",
+      "E_tot_MeV": -803.312,
+      "E_per_A_MeV": -8.7317,
+      "r_ch_fm": 4.2926,
+      "beta2": 0.046,
+      "Q20_p_fm2": 39.7,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "1+",
+      "th_K": 1.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.1406,
+      "I_IB_blocked_MeVinv": 16.9515,
+      "I_IB_tot_MeVinv": 17.092,
+      "I_rig_MeVinv": 27.3693,
+      "th_gK": 0.854,
+      "th_gR_IB": 0.726,
+      "th_mu_muN": 0.854,
+      "th_Qs_eb": -0.045,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "8+",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "1+",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.000382,
+      "exp_gs_jp": "7+",
+      "exp_gs_mu_muN": 5.13,
+      "exp_gs_Qs_eb": -0.35,
+      "exp_gs_rch_fm": 4.3026,
+      "exp_gs_BA_keV_A": 8662.3731,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "7+",
+          "mu_muN": 5.122,
+          "Qs_eb": -0.35,
+          "t_half_s": 1095025331318342.4
+        },
+        {
+          "idx": 1,
+          "E_keV": 135.5,
+          "jp": "(2)+",
+          "mu_muN": 6.137,
+          "Qs_eb": null,
+          "t_half_s": 876960.0
+        },
+        {
+          "idx": 2,
+          "E_keV": 225.8,
+          "jp": "(2)-",
+          "mu_muN": -1.398,
+          "Qs_eb": null,
+          "t_half_s": 5.9e-06
+        },
+        {
+          "idx": 3,
+          "E_keV": 285.7,
+          "jp": "(3)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.1e-09
+        },
+        {
+          "idx": 4,
+          "E_keV": 357.44,
+          "jp": "(5)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.91e-09
+        },
+        {
+          "idx": 5,
+          "E_keV": 389.8,
+          "jp": "(3)-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-08
+        },
+        {
+          "idx": 6,
+          "E_keV": 480.28,
+          "jp": "(4)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6.2e-10
+        },
+        {
+          "idx": 7,
+          "E_keV": 501.26,
+          "jp": "(6)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3.5e-10
+        }
+      ],
+      "ensdf_cutoff": "15-Sep-2012"
+    },
+    {
+      "nucleus": "134Sb",
+      "A": 134,
+      "Z": 51,
+      "N": 83,
+      "type": "odd_odd",
+      "E_tot_MeV": -1105.462,
+      "E_per_A_MeV": -8.2497,
+      "r_ch_fm": 4.7749,
+      "beta2": 0.034,
+      "Q20_p_fm2": 55.8,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "8-",
+      "th_K": 8.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.1723,
+      "I_IB_blocked_MeVinv": 29.5584,
+      "I_IB_tot_MeVinv": 29.7307,
+      "I_rig_MeVinv": 51.7463,
+      "th_gK": 0.053,
+      "th_gR_IB": 0.351,
+      "th_mu_muN": 0.426,
+      "th_Qs_eb": -0.186,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "8-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "1-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000374,
+      "exp_gs_jp": "(0-)",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8325.9398,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "(0-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 0.78
+        },
+        {
+          "idx": 1,
+          "E_keV": 13.0,
+          "jp": "(1-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 279.0,
+          "jp": "(7-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 10.07
+        },
+        {
+          "idx": 3,
+          "E_keV": 331.1,
+          "jp": "(2-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-09
+        },
+        {
+          "idx": 4,
+          "E_keV": 384.0,
+          "jp": "(3-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 441.0,
+          "jp": "(5-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 555.0,
+          "jp": "(4-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 617.0,
+          "jp": "(6-)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "31-Jan-2011"
+    },
+    {
+      "nucleus": "134I",
+      "A": 134,
+      "Z": 53,
+      "N": 81,
+      "type": "odd_odd",
+      "E_tot_MeV": -1118.285,
+      "E_per_A_MeV": -8.3454,
+      "r_ch_fm": 4.7936,
+      "beta2": 0.051,
+      "Q20_p_fm2": 90.7,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.287,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "4-",
+      "th_K": 4.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.7579,
+      "I_IB_blocked_MeVinv": 83.9411,
+      "I_IB_tot_MeVinv": 84.699,
+      "I_rig_MeVinv": 51.7235,
+      "th_gK": -0.271,
+      "th_gR_IB": 0.959,
+      "th_mu_muN": -0.1,
+      "th_Qs_eb": 0.462,
+      "th_BE2_Kp2_to_K_Wu": 1.27,
+      "th_band_keV": {
+        "4": 0.0,
+        "5": 59.03,
+        "6": 129.87,
+        "7": 212.52,
+        "8": 306.97
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "7-",
+          "type": "GM_Kplus",
+          "favored": false
+        },
+        {
+          "Kpi": "4-",
+          "type": "GM_Kminus",
+          "favored": true
+        }
+      ],
+      "drho": 0.00062,
+      "exp_gs_jp": "(4)+",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 8389.0722,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "(4)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3150.0
+        },
+        {
+          "idx": 1,
+          "E_keV": 44.39,
+          "jp": "(5)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-08
+        },
+        {
+          "idx": 2,
+          "E_keV": 79.461,
+          "jp": "(3)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.62e-09
+        },
+        {
+          "idx": 3,
+          "E_keV": 180.872,
+          "jp": "(2 3)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-10
+        },
+        {
+          "idx": 4,
+          "E_keV": 210.457,
+          "jp": "(2 3)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.5e-10
+        },
+        {
+          "idx": 5,
+          "E_keV": 316.49,
+          "jp": "(8)-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 211.2
+        },
+        {
+          "idx": 6,
+          "E_keV": 645.471,
+          "jp": "(2 3)+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 846.688,
+          "jp": "1+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "31-Jul-2004"
+    },
+    {
+      "nucleus": "208Bi",
+      "A": 208,
+      "Z": 83,
+      "N": 125,
+      "type": "odd_odd",
+      "E_tot_MeV": -1602.982,
+      "E_per_A_MeV": -7.7066,
+      "r_ch_fm": 5.5484,
+      "beta2": -0.015,
+      "Q20_p_fm2": -56.9,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "5+",
+      "th_K": 5.0,
+      "th_par": 1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.0356,
+      "I_IB_blocked_MeVinv": 10.8545,
+      "I_IB_tot_MeVinv": 10.8901,
+      "I_rig_MeVinv": 104.678,
+      "th_gK": 0.64,
+      "th_gR_IB": 0.977,
+      "th_mu_muN": 3.202,
+      "th_Qs_eb": -0.227,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "5+",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "4+",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000295,
+      "exp_gs_jp": "5+",
+      "exp_gs_mu_muN": 4.572,
+      "exp_gs_Qs_eb": -0.7,
+      "exp_gs_rch_fm": 5.5147,
+      "exp_gs_BA_keV_A": 7849.8534,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "5+",
+          "mu_muN": 4.572,
+          "Qs_eb": -0.7,
+          "t_half_s": 11612948758649.855
+        },
+        {
+          "idx": 1,
+          "E_keV": 63.02,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 510.28,
+          "jp": "6+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.18e-10
+        },
+        {
+          "idx": 3,
+          "E_keV": 601.46,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.5e-12
+        },
+        {
+          "idx": 4,
+          "E_keV": 628.33,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 633.14,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 650.57,
+          "jp": "7+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1e-09
+        },
+        {
+          "idx": 7,
+          "E_keV": 886.36,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.8e-13
+        }
+      ],
+      "ensdf_cutoff": "1-Jun-2007"
+    },
+    {
+      "nucleus": "210Bi",
+      "A": 210,
+      "Z": 83,
+      "N": 127,
+      "type": "odd_odd",
+      "E_tot_MeV": -1615.603,
+      "E_per_A_MeV": -7.6933,
+      "r_ch_fm": 5.5642,
+      "beta2": 0.019,
+      "Q20_p_fm2": 67.6,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "10-",
+      "th_K": 10.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.1834,
+      "I_IB_blocked_MeVinv": 72.6477,
+      "I_IB_tot_MeVinv": 72.8311,
+      "I_rig_MeVinv": 107.7443,
+      "th_gK": 0.044,
+      "th_gR_IB": 0.37,
+      "th_mu_muN": 0.441,
+      "th_Qs_eb": -0.263,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "10-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "1-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000402,
+      "exp_gs_jp": "1-",
+      "exp_gs_mu_muN": -0.0443,
+      "exp_gs_Qs_eb": 0.19,
+      "exp_gs_rch_fm": 5.53,
+      "exp_gs_BA_keV_A": 7832.5424,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1-",
+          "mu_muN": -0.0443,
+          "Qs_eb": 0.19,
+          "t_half_s": 433036.8
+        },
+        {
+          "idx": 1,
+          "E_keV": 46.539,
+          "jp": "0-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 3e-09
+        },
+        {
+          "idx": 2,
+          "E_keV": 271.31,
+          "jp": "9-",
+          "mu_muN": 2.72,
+          "Qs_eb": -0.66,
+          "t_half_s": 95933054962759.69
+        },
+        {
+          "idx": 3,
+          "E_keV": 319.73,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 5.2e-12
+        },
+        {
+          "idx": 4,
+          "E_keV": 347.95,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 433.48,
+          "jp": "7-",
+          "mu_muN": 2.11,
+          "Qs_eb": null,
+          "t_half_s": 5.75e-08
+        },
+        {
+          "idx": 6,
+          "E_keV": 439.24,
+          "jp": "5-",
+          "mu_muN": 1.53,
+          "Qs_eb": null,
+          "t_half_s": 3.8e-08
+        },
+        {
+          "idx": 7,
+          "E_keV": 502.84,
+          "jp": "4-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 1.4e-09
+        }
+      ],
+      "ensdf_cutoff": "31-Mar-2014"
+    },
+    {
+      "nucleus": "238Np",
+      "A": 238,
+      "Z": 93,
+      "N": 145,
+      "type": "odd_odd",
+      "E_tot_MeV": -1775.85,
+      "E_per_A_MeV": -7.4616,
+      "r_ch_fm": 5.826,
+      "beta2": -0.019,
+      "Q20_p_fm2": -71.1,
+      "Delta_n_MeV": 0.144,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "8-",
+      "th_K": 8.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 3.6089,
+      "I_IB_blocked_MeVinv": 152.2634,
+      "I_IB_tot_MeVinv": 155.8723,
+      "I_rig_MeVinv": 132.1399,
+      "th_gK": 0.638,
+      "th_gR_IB": 0.047,
+      "th_mu_muN": 5.102,
+      "th_Qs_eb": -0.278,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "8-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "1-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000484,
+      "exp_gs_jp": "2+",
+      "exp_gs_mu_muN": null,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 7566.222,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 181353.6
+        },
+        {
+          "idx": 1,
+          "E_keV": 26.427,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 62.33,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 3,
+          "E_keV": 86.674,
+          "jp": "3+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 4,
+          "E_keV": 106.155,
+          "jp": "5+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 121.645,
+          "jp": "4+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 136.045,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": 6e-09
+        },
+        {
+          "idx": 7,
+          "E_keV": 161.685,
+          "jp": "6+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "1-Jun-2014"
+    },
+    {
+      "nucleus": "242Am",
+      "A": 242,
+      "Z": 95,
+      "N": 147,
+      "type": "odd_odd",
+      "E_tot_MeV": -1790.9,
+      "E_per_A_MeV": -7.4004,
+      "r_ch_fm": 5.8602,
+      "beta2": 0.017,
+      "Q20_p_fm2": 69.0,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.425,
+      "regime_th": "spherical_2qp_non_rotational",
+      "th_Kpi": "8-",
+      "th_K": 8.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 0.3101,
+      "I_IB_blocked_MeVinv": 87.2736,
+      "I_IB_tot_MeVinv": 87.5838,
+      "I_rig_MeVinv": 137.2869,
+      "th_gK": 0.076,
+      "th_gR_IB": 0.888,
+      "th_mu_muN": 0.609,
+      "th_Qs_eb": -0.282,
+      "th_BE2_Kp2_to_K_Wu": null,
+      "th_band_keV": null,
+      "th_competing_bandheads": [
+        {
+          "Kpi": "8-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "1-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000583,
+      "exp_gs_jp": "1-",
+      "exp_gs_mu_muN": 0.3854,
+      "exp_gs_Qs_eb": -2.44,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 7534.9917,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "1-",
+          "mu_muN": 0.3854,
+          "Qs_eb": -2.44,
+          "t_half_s": 57636.0
+        },
+        {
+          "idx": 1,
+          "E_keV": 44.093,
+          "jp": "0-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 48.603,
+          "jp": "5-",
+          "mu_muN": 1.0,
+          "Qs_eb": 6.7,
+          "t_half_s": 4449526562.417472
+        },
+        {
+          "idx": 3,
+          "E_keV": 52.714,
+          "jp": "3-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 4,
+          "E_keV": 75.82,
+          "jp": "2-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 99.285,
+          "jp": "0+ 1+ 2+",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 100.1,
+          "jp": "6-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 114.0,
+          "jp": "6-",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "31-Dec-2021"
+    },
+    {
+      "nucleus": "254Es",
+      "A": 254,
+      "Z": 99,
+      "N": 155,
+      "type": "odd_odd",
+      "E_tot_MeV": -1853.521,
+      "E_per_A_MeV": -7.2973,
+      "r_ch_fm": 6.484,
+      "beta2": 0.615,
+      "Q20_p_fm2": 3294.7,
+      "Delta_n_MeV": 0.0,
+      "Delta_p_MeV": 0.0,
+      "regime_th": "deformed_rotational",
+      "th_Kpi": "5-",
+      "th_K": 5.0,
+      "th_par": -1,
+      "th_a_dec": null,
+      "I_IB_core_MeVinv": 150.4103,
+      "I_IB_blocked_MeVinv": 8.6401,
+      "I_IB_tot_MeVinv": 159.0504,
+      "I_rig_MeVinv": 207.9217,
+      "th_gK": 0.563,
+      "th_gR_IB": 0.341,
+      "th_mu_muN": 2.632,
+      "th_Qs_eb": 19.008,
+      "th_BE2_Kp2_to_K_Wu": 546.41,
+      "th_band_keV": {
+        "5": 0.0,
+        "6": 37.72,
+        "7": 81.74,
+        "8": 132.03,
+        "9": 188.62
+      },
+      "th_competing_bandheads": [
+        {
+          "Kpi": "5-",
+          "type": "GM_Kplus",
+          "favored": true
+        },
+        {
+          "Kpi": "2-",
+          "type": "GM_Kminus",
+          "favored": false
+        }
+      ],
+      "drho": 0.000761,
+      "exp_gs_jp": "(7+)",
+      "exp_gs_mu_muN": 4.4,
+      "exp_gs_Qs_eb": null,
+      "exp_gs_rch_fm": null,
+      "exp_gs_BA_keV_A": 7443.5759,
+      "exp_low_levels": [
+        {
+          "idx": 0,
+          "E_keV": 0.0,
+          "jp": "(7+)",
+          "mu_muN": 4.4,
+          "Qs_eb": null,
+          "t_half_s": 23820480.0
+        },
+        {
+          "idx": 1,
+          "E_keV": 80.1,
+          "jp": "(8+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 2,
+          "E_keV": 84.2,
+          "jp": "2+",
+          "mu_muN": 2.9,
+          "Qs_eb": 3.7,
+          "t_half_s": 141480.0
+        },
+        {
+          "idx": 3,
+          "E_keV": 171.1,
+          "jp": "(9+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 4,
+          "E_keV": 214.7,
+          "jp": null,
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 5,
+          "E_keV": 289.9,
+          "jp": "(7+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 6,
+          "E_keV": 376.8,
+          "jp": "(8+)",
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        },
+        {
+          "idx": 7,
+          "E_keV": 403.8,
+          "jp": null,
+          "mu_muN": null,
+          "Qs_eb": null,
+          "t_half_s": null
+        }
+      ],
+      "ensdf_cutoff": "31-Jan-2019"
+    }
+  ]
+}

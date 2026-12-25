@@ -424,6 +424,8 @@ def solve_nucleus_2d(
     C_nn_fn, C_np_fn = kern["C_nn_fn"], kern["C_np_fn"]
     aT = tensor_fac * float(kern["alpha_T_Lsigma"])
     bT = tensor_fac * float(kern["beta_T_Lsigma"])
+    f_so_3n = float(kern.get("f_3n_so", F_SO_3N))
+    f_so_rt = 1.0 - f_so_3n
     hw_approx = 45.0 * (A ** (-1.0 / 3.0)) - 25.0 * (A ** (-2.0 / 3.0))
     dr = 1.0; it_done = 0
     for it in range(max_it):
@@ -444,10 +446,10 @@ def solve_nucleus_2d(
         Wr_n_t = aT * Jr_n + bT * Jr_p;   Wz_n_t = aT * Jz_n + bT * Jz_p
         Wr_p_t = aT * Jr_p + bT * Jr_n;   Wz_p_t = aT * Jz_p + bT * Jz_n
         sn = solv.solve_bcs_species(S_0, V_0 + V_tau + U_re + U_m, Wr_n_g + Wr_n_t, Wz_n_g + Wz_n_t,
-                                    F_SO_3N * Wr_n_g, F_SO_3N * Wz_n_g, F_SO_RT * Wr_n_g + Wr_n_t, F_SO_RT * Wz_n_g + Wz_n_t,
+                                    f_so_3n * Wr_n_g, f_so_3n * Wz_n_g, f_so_rt * Wr_n_g + Wr_n_t, f_so_rt * Wz_n_g + Wz_n_t,
                                     rho_n, N_n, kern["gmb_kF"], kern["gmb_gap"], use_bcs=use_bcs)
         sp = solv.solve_bcs_species(S_0, V_0 - V_tau + U_re + U_m + Vc, Wr_p_g + Wr_p_t, Wz_p_g + Wz_p_t,
-                                    F_SO_3N * Wr_p_g, F_SO_3N * Wz_p_g, F_SO_RT * Wr_p_g + Wr_p_t, F_SO_RT * Wz_p_g + Wz_p_t,
+                                    f_so_3n * Wr_p_g, f_so_3n * Wz_p_g, f_so_rt * Wr_p_g + Wr_p_t, f_so_rt * Wz_p_g + Wz_p_t,
                                     rho_p, Z, kern["gmb_kF"], kern["gmb_gap"], use_bcs=use_bcs)
         rnn = sn["rv"] * (N_n / max(float(np.sum(w2d * sn["rv"])), 1e-12))
         rpp = sp["rv"] * (Z / max(float(np.sum(w2d * sp["rv"])), 1e-12))
@@ -473,7 +475,7 @@ def solve_nucleus_2d(
     r_p = math.sqrt(max(r2_p, 0.01)); r_n = math.sqrt(max(r2_n, 0.01))
     r_ch = math.sqrt(max(r2_p + 0.840 ** 2 - 0.116 * (N_n / max(Z, 1)), 0.1))
     q20 = float(np.sum(w2d * r0_f * (r[:, None] ** 2) * (2.0 * P2[None, :])))
-    beta2 = math.sqrt(5.0 * math.pi) / (3.0 * A * max(r2_m, 0.1)) * q20
+    beta2 = math.sqrt(5.0 * math.pi) / (3.0 * A * ((5.0 / 3.0) * max(r2_m, 0.1))) * q20
     R_eq = math.sqrt((5.0 / 3.0) * max(r2_m, 0.1))
     q40 = float(np.sum(w2d * r0_f * (r[:, None] ** 4) * P4[None, :]))
     beta4 = (4.0 * math.pi / (3.0 * A * (R_eq ** 4))) * q40
@@ -518,6 +520,7 @@ def solve_fission_2d(
     g_sp, edf_sp, etau_sp = kern["g_sp"], kern["edf_sp"], kern["etau_sp"]
     C_nn_fn, C_np_fn = kern["C_nn_fn"], kern["C_np_fn"]
     aT = tensor_fac * float(kern["alpha_T_Lsigma"]); bT = tensor_fac * float(kern["beta_T_Lsigma"])
+    f_so_3n = float(kern.get("f_3n_so", F_SO_3N)); f_so_rt = 1.0 - f_so_3n
     hw_approx = 45.0 * (A ** (-1.0 / 3.0)) - 25.0 * (A ** (-2.0 / 3.0))
     R0 = 1.25 * (A ** (1.0 / 3.0))
     rows = []
@@ -553,10 +556,10 @@ def solve_fission_2d(
             Wr_n_t = aT * Jr_n + bT * Jr_p;   Wz_n_t = aT * Jz_n + bT * Jz_p
             Wr_p_t = aT * Jr_p + bT * Jr_n;   Wz_p_t = aT * Jz_p + bT * Jz_n
             sn = solv.solve_bcs_species(S_0, V_0 + V_tau + U_re + U_m + V_con, Wr_n_g + Wr_n_t, Wz_n_g + Wz_n_t,
-                                        F_SO_3N * Wr_n_g, F_SO_3N * Wz_n_g, F_SO_RT * Wr_n_g + Wr_n_t, F_SO_RT * Wz_n_g + Wz_n_t,
+                                        f_so_3n * Wr_n_g, f_so_3n * Wz_n_g, f_so_rt * Wr_n_g + Wr_n_t, f_so_rt * Wz_n_g + Wz_n_t,
                                         rho_n, N_n, kern["gmb_kF"], kern["gmb_gap"], use_bcs=True)
             sp = solv.solve_bcs_species(S_0, V_0 - V_tau + U_re + U_m + Vc + V_con, Wr_p_g + Wr_p_t, Wz_p_g + Wz_p_t,
-                                        F_SO_3N * Wr_p_g, F_SO_3N * Wz_p_g, F_SO_RT * Wr_p_g + Wr_p_t, F_SO_RT * Wz_p_g + Wz_p_t,
+                                        f_so_3n * Wr_p_g, f_so_3n * Wz_p_g, f_so_rt * Wr_p_g + Wr_p_t, f_so_rt * Wz_p_g + Wz_p_t,
                                         rho_p, Z, kern["gmb_kF"], kern["gmb_gap"], use_bcs=True)
             rnn = sn["rv"] * (N_n / max(float(np.sum(w2d * sn["rv"])), 1e-12))
             rpp = sp["rv"] * (Z / max(float(np.sum(w2d * sp["rv"])), 1e-12))
@@ -575,7 +578,7 @@ def solve_fission_2d(
         e_so_sub = (2.0 / 3.0) * (sn["e_so_3n"] + sp["e_so_3n"]) + 0.5 * (sn["e_so_2b"] + sp["e_so_2b"])
         etot = sn["sp_sum"] + sp["sp_sum"] - (e_2bv + e_2bs + e_2bt) - e_re - e_rm - e_coul - e_so_sub - lam_q * q_fin - 0.75 * hw_approx + sn["e_pair"] + sp["e_pair"]
         r2_m = float(np.sum(w2d * r0_f * (r[:, None] ** 2))) / A
-        b2_fin = math.sqrt(5.0 * math.pi) / (3.0 * A * max(r2_m, 0.1)) * q_fin
+        b2_fin = math.sqrt(5.0 * math.pi) / (3.0 * A * ((5.0 / 3.0) * max(r2_m, 0.1))) * q_fin
         rows.append({"Q20_target": q_tgt, "Q20": round(q_fin, 1), "beta2": round(b2_fin, 3), "E_tot": round(etot, 3), "drho": round(dr, 5)})
     e_min = min(r_["E_tot"] for r_ in rows)
     for r_ in rows:
