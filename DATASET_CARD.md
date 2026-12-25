@@ -1,6 +1,6 @@
-# Dataset Card — `nuclear-soliton-chart` (Release v3.0 — Unified `V3_PhiSol_unified`)
+# Dataset Card — `nuclear-soliton-chart` (Release v3.1 — Complete 706-ee Chart & BMF Suite on `V3_PhiSol_unified`)
 
-- **Generated**: 2026-12-25
+- **Generated**: 2026-12-26
 - **Author**: Fabien Déchery (Cognitive Atlas, ORCID `0009-0004-3609-4683`)
 - **License**: **CC BY 4.0** (`data/`) · **MIT** (`solvers/`, `scripts/`)
 - **Nuclear Fit Parameters**: **0** (single strong scale $\Lambda_{\mathrm{QCD}}$, native $K_{\max}=14$ $\Phi_{\mathrm{sol}}(362)$ at $g_A = 1.1633$, HLS $g_{\mathrm{BWZ}} = 5.4482$, QMC $d_{\mathrm{QMC}} = 0.118\;\mathrm{fm}$, zero external KSRF/$\chi$EFT imports)
@@ -19,7 +19,9 @@
 7. **`data/tier3_rtdhf_3d1_fission_V3.json`** & **`data/rtdhf_3d1/isovector_pdr_7nuc_V3.json`** — Unitary `(3+1)D` IS-RTDHF ($^{40}\mathrm{Ca}$ ISGQR `17.88` / cent. `17.81 MeV`), 7-nucleus IVD/PDR RTDHF ($^{20}\mathrm{Ne}$ `7.15 MeV` splitting, $^{48}\mathrm{Ca}$ $\alpha_D = 2.397\;\mathrm{fm}^3$ [$N_{\max}=7$: `2.421`, `1.00%`], $^{208}\mathrm{Pb}$ $G=12.99$ / cent. `$13.33\;\mathrm{MeV}$`, PDR `$9.2%$`, unitarity $\le 1.03\times 10^{-11}$), and exact 2D tensor fission ($^{240}\mathrm{Pu}$ `8.72 MeV`, $^{298}\mathrm{Fl}$ `+2.14 MeV`).
 8. **`data/fission_clusters/pu240_octupole_and_12C_hoyle_V3.json`** — Reflection-asymmetric octupole fission ($^{240}\mathrm{Pu}$ `-10.41..-13.76 MeV`) and 10-cfg $^{12}\mathrm{C}$ `3D AMP-GCM` promoting the dilated bent-$3\alpha$ Hoyle state directly to `$0_2^+$` ($r_{\mathrm{ch}}=3.265\;\mathrm{fm}$, $M(E0)=5.21\;\mathrm{fm}^2$). **Explicit exclusion**: $^{20}\mathrm{Ne}$ MR-EDF projection is excluded due to a confirmed spurious non-analytic EDF pole.
 9. **`data/orbits_debroglie/cavities_7nuc_V3.json`** — $\Phi_{\mathrm{sol}}(362)$ rest clocks ($940.98 \to 723.34\;\mathrm{MeV}$), Lorentz lock ($\le 3.73\times 10^{-16}$), and 7 deformed 2D Dirac cavities (`22` orbits $p=2,3$, phase harmony $\le 2.47\times 10^{-16}$).
-10. **`data/original_predictions.json`** — 9 falsifiable experimental predictions (`P1`--`P9`).
+10. **`data/original_predictions.json`** — 10 falsifiable experimental predictions (`P1`--`P10`).
+11. **`data/even_even/chart_706_full_AME2020_V3_PhiSol_unified.{csv,json}`**, **`rotational_spectra_706_V3_vs_ENSDF.csv`** & **`densities_2d_706ee_V3_PhiSol_unified.npz`** — **v3.1 Complete 706 even--even chart (`100%` IAEA/AME2020, `63/63` even-$Z$, `3,530` finite 2D arrays, `0` NaN)**: `RMSE(B/A)=174.9 keV/A` (`n=669` $A\ge 12$; `74.3`--`82.3 keV/A` on $60\le A<220$), `RMSE(B_tot)=14.3 MeV` (`14.0` strictly measured), `RMSE(r_ch)=0.0705 fm` (`n=350`, `0.0389 fm` on $60\le A<140$), `RMSE(S_2n)=2.188 MeV` (`n=608`), `RMSE(S_2p)=2.460 MeV` (`n=581`).
+12. **`data/fission_clusters/{edf_rpa_pvc_7magic,triaxial_3d_fission_gamma,c12_hoyle_euler8_Nmax8}_V3.json`** & **`data/kernels/gen2_4field_Mq_scan_V3.json`** — **v3.1 BMF & ceiling suite**: 7-magic EDF RPA/PVC (`U_EWSR=1.0000`, $^{208}\mathrm{Pb}$ $3_1^-=2.671\;\mathrm{MeV}$, $\nu 1j_{15/2}$ $Z=0.482$, $^{100}\mathrm{Sn}$ $B(\mathrm{GT}^+)\to 8.38/6.93$), 3D parity-blocked triaxial fission (`U_3D_PAR=3.33e-11`, $^{240}\mathrm{Pu}$ $N_{\max}=12$ `+6.25 -> +5.67 MeV`, $^{298}\mathrm{Fl}$ `+2pi` stiff `0.00 MeV`, $^{166}\mathrm{Er}/^{192}\mathrm{Os}$ $\gamma$-paths), alias-free `Euler=8^3` $N_{\max}=8$ Hoyle (`+10.26..10.83 MeV`, `M(E0)=5.43..5.67 fm^2`), and Gen-2 $M_q\in[430,500]\;\mathrm{MeV}$ 4-field uniqueness audit.
 
 ## Archival `v2.0` Pre-Unification Datasets (`data/archival_v2/`)
 All 21 `v2.0` (`E4_DBHF` / `SC1_v5` / `M3_YM_Proca`) pre-unification files remain intact under `data/archival_v2/` alongside `data/kernels/{E4_DBHF,SC1_v5,M3_YM_Proca}_kernel.npz` for exact historical comparison.

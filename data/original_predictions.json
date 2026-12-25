@@ -1,11 +1,11 @@
 {
   "meta": {
-    "release": "v3.0",
+    "release": "v3.1",
     "kernel": "V3_PhiSol_unified (V3B_Q3b_NativeAllK)",
     "zero_fit_parameters": true,
     "zero_external_ksrf_chieft_imports": true,
-    "n_predictions": 9,
-    "propagator_disclosure": "QMC-KG (b_w=0.524 fm, a_S=9.47 MeV, 4/5 Gate); strict_nd4 double convolution (b_w=1.087 fm, a_S=16.10 MeV, 3/5 Gate) documented alongside."
+    "n_predictions": 10,
+    "propagator_disclosure": "QMC-KG (b_w=0.524 fm, true a_S^LDM=14.71 MeV [9.47 MeV CM-shifted proxy], 4/5 Gate); finite-range N-Delta 2pi-box C5_dv16 (a_S^LDM=18.38 MeV, double-humped axially rigid 298Fl barrier); strict_nd4 double convolution (b_w=1.087 fm, a_S^LDM=22.41 MeV, 3/5 Gate)."
   },
   "predictions": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "id": "P3_Fission_aS_Bracket_and_Alpha_WKB",
-      "observable": "Exact 2D/octupole fission barriers (240Pu, 298Fl) confirming the a_S-bracketing theorem and 14 alpha-WKB half-lives",
+      "observable": "Exact 2D/octupole and 3D parity-blocked triaxial fission barriers (238U, 240Pu, 298Fl, 304_120) confirming Eq. (7.1) and 14 alpha-WKB half-lives",
       "facility": "Dubna / RIKEN / GSI",
       "prediction": {
         "240Pu_Bf_MeV": 8.72,
@@ -67,9 +67,17 @@
           "240Pu": 10.72,
           "252Cf": 5.55
         },
-        "252Cf_Qth_MeV": 5.865
+        "252Cf_Qth_MeV": 5.865,
+        "240Pu_3D_Nmax12_BA_ax_MeV": 6.25,
+        "240Pu_3D_Nmax12_BA_triax_MeV": 5.67,
+        "240Pu_3D_Nmax12_dE_triax_MeV": -0.58,
+        "298Fl_2D_C5_2pi_BA_BB_MeV": [
+          4.4,
+          10.6
+        ],
+        "298Fl_3D_C5_2pi_dE_triax_MeV": 0.0
       },
-      "caveat": "Shallow 298Fl barrier (+2.14 MeV) directly reflects QMC-KG a_S = 9.47 MeV (Eq. 7.1)."
+      "caveat": "Bracketed between QMC-KG (a_S^LDM=14.71 MeV, 2D +2.14 MeV) and +2pi-box (a_S^LDM=18.38 MeV, 2D +4.4/+10.6 MeV, 3D axially rigid 0.00 MeV)."
     },
     {
       "id": "P4_208Pb_Radius_Skin_Delta2n_and_Muonic_Atom",
@@ -103,7 +111,7 @@
     },
     {
       "id": "P6_Chiral2BC_GamowTeller_and_BetaDecay",
-      "observable": "Charge-exchange pn-RPA Gamow-Teller peaks and native MGS chiral-2BC quenching across 6 closed-shell nuclei",
+      "observable": "Charge-exchange pn-RPA Gamow-Teller peaks, native MGS chiral-2BC, and EDF-consistent Dyson PVC 2p-2h quenching",
       "facility": "RIKEN (EURICA/BRIKEN) / FRIB / GSI",
       "prediction": {
         "100Sn_BGT_bare": 12.73,
@@ -114,13 +122,16 @@
         "208Pb_GTR_peak_MeV": 16.79,
         "208Pb_GTR_cent_MeV": 16.97,
         "24O_T12_2BC_ms": 17.1,
-        "78Ni_T12_2BC_ms": 44.6
+        "78Ni_T12_2BC_ms": 44.6,
+        "100Sn_ZpZn_PureEDF": 0.8772,
+        "100Sn_BGT_2BC_surf_plus_PVC": 8.38,
+        "100Sn_BGT_2BC_rho0_plus_PVC": 6.93
       },
-      "caveat": "Remaining ~2.2 MeV GTR offset and 100Sn quenching track g'_0 = 0.664 and omitted 2p-2h mixing."
+      "caveat": "Single-phonon PVC (Z_p*Z_n=0.8772 PureEDF, 0.9010 DirRearr) closes 100Sn to 8.38 (surf) / 6.93 (rho0)."
     },
     {
       "id": "P7_12C_Dilated_Hoyle_02plus_Monopole",
-      "observable": "10-configuration 3D AMP-GCM with exact 2-body <T_CM> promoting the dilated bent-3alpha Hoyle state directly to 0_2^+",
+      "observable": "Alias-free Euler=8^3 (L=12.0 fm, N_max=8) 10-configuration 3D AMP-GCM promoting dilated bent-3alpha Hoyle directly to 0_2^+",
       "facility": "S-DALINAC / MAMI / RCNP",
       "prediction": {
         "12C_E_HF_Tcm_MeV": -92.233,
@@ -129,9 +140,25 @@
         "12C_02p_Hoyle_Ex_MeV": 11.65,
         "12C_02p_Hoyle_r_ch_fm": 3.265,
         "12C_M_E0_02p_to_01p_fm2": 5.21,
-        "exp_M_E0_fm2": "5.4 +/- 0.2"
+        "exp_M_E0_fm2": "5.4 +/- 0.2",
+        "12C_Nmax8_Eul8_01p_MeV_eps1e2_1e3": [
+          -99.55,
+          -100.19
+        ],
+        "12C_Nmax8_Eul8_02p_Ex_MeV_eps1e2_1e3": [
+          10.26,
+          10.83
+        ],
+        "12C_Nmax8_Eul8_02p_r_ch_fm": [
+          3.31,
+          3.33
+        ],
+        "12C_Nmax8_Eul8_M_E0_fm2_eps1e3_1e2": [
+          5.43,
+          5.67
+        ]
       },
-      "caveat": "Physical 0_2^+ ordering healed (0.95 sigma on M(E0)); residual +4.0 MeV excitation energy awaits larger-N_max continuum."
+      "caveat": "Euler=8^3 removes 5^3/6^3 angular aliasing from Linear_180; +2.6 MeV above 7.654 MeV awaits 3alpha continuum coupling."
     },
     {
       "id": "P8_Unitary_3D1_RTDHF_IS_IVD_and_PDR",
@@ -170,6 +197,25 @@
         ]
       },
       "caveat": "Low SHE E(2_1^+) tracks QMC-KG prolate deformation (beta2 ~ 0.39-0.44); stiffens under a_S unification."
+    },
+    {
+      "id": "P10_100Sn_Collective_Phonons_208Pb_1j15_and_28_Unmeasured_Nuclei",
+      "observable": "EDF-consistent RPA octupole/quadrupole phonons in 100Sn, 208Pb nu 1j_15/2 PVC fragmentation, and 28 unmeasured drip-line/SHE masses & radii (plus 294Og)",
+      "facility": "RIKEN / FRIB / GSI-FAIR / Dubna",
+      "prediction": {
+        "100Sn_3m_MeV_PureEDF": 6.213,
+        "100Sn_BE3_dn_Wu_PureEDF": 12.87,
+        "100Sn_2p_MeV_PureEDF": 4.233,
+        "100Sn_BE2_dn_Wu_PureEDF": 2.1,
+        "208Pb_3m_MeV_PureEDF": 2.671,
+        "208Pb_nu_1j15_Zqp_PureEDF": 0.482,
+        "208Pb_nu_1j15_Zqp_DirRearr": 0.639,
+        "294Og_E_per_A_MeV": -6.9248,
+        "294Og_r_ch_fm": 6.412,
+        "294Og_beta2": 0.254,
+        "n_unmeasured_drip_and_SHE_nuclei": 28
+      },
+      "caveat": "Complete 706-nucleus (100% IAEA/AME2020) table and 3,530 2D density arrays shipped in data/even_even/chart_706_full_AME2020_V3_PhiSol_unified.{csv,json,npz}."
     }
   ]
 }

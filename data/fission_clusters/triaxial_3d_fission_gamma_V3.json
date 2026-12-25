@@ -1,0 +1,562 @@
+{
+  "unit_U3D_par_err": 3.3310243452433497e-11,
+  "fission_3d": {
+    "240Pu_BCS_GMB": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 2440.4,
+        "beta2": 0.223,
+        "E_tot_MeV": -1763.73,
+        "E_pair_MeV": -5.79,
+        "drho": 0.00148,
+        "iters": 24
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 4815.4,
+          "beta2": 0.414,
+          "E_tot_MeV": -1749.79,
+          "E_pair_MeV": -6.66,
+          "drho": 0.00234,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 13.94
+        },
+        {
+          "gamma_tgt": 10.0,
+          "gamma_deg": 10.9,
+          "q_tot_fm2": 4857.4,
+          "beta2": 0.416,
+          "E_tot_MeV": -1752.94,
+          "E_pair_MeV": -5.96,
+          "drho": 0.0024,
+          "iters": 20,
+          "dE_vs_axial_MeV": -3.15,
+          "B_A_3D_MeV": 10.79
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 16.0,
+          "q_tot_fm2": 4876.8,
+          "beta2": 0.416,
+          "E_tot_MeV": -1753.36,
+          "E_pair_MeV": -5.9,
+          "drho": 0.0024,
+          "iters": 20,
+          "dE_vs_axial_MeV": -3.57,
+          "B_A_3D_MeV": 10.37
+        },
+        {
+          "gamma_tgt": 20.0,
+          "gamma_deg": 21.4,
+          "q_tot_fm2": 4915.0,
+          "beta2": 0.416,
+          "E_tot_MeV": -1752.16,
+          "E_pair_MeV": -6.18,
+          "drho": 0.0026,
+          "iters": 20,
+          "dE_vs_axial_MeV": -2.37,
+          "B_A_3D_MeV": 11.57
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 31.3,
+          "q_tot_fm2": 4985.3,
+          "beta2": 0.417,
+          "E_tot_MeV": -1748.5,
+          "E_pair_MeV": -6.3,
+          "drho": 0.00238,
+          "iters": 20,
+          "dE_vs_axial_MeV": 1.29,
+          "B_A_3D_MeV": 15.23
+        }
+      ],
+      "best_gamma_deg": 16.0,
+      "dE_triax_MeV": -3.57,
+      "B_A_axial_3D_MeV": 13.94,
+      "B_A_triax_3D_MeV": 10.37,
+      "runtime_s": 340.4
+    },
+    "240Pu_T_smear035": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 2423.9,
+        "beta2": 0.222,
+        "E_tot_MeV": -1760.76,
+        "E_pair_MeV": 0.0,
+        "drho": 0.00148,
+        "iters": 24
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 4817.9,
+          "beta2": 0.415,
+          "E_tot_MeV": -1745.51,
+          "E_pair_MeV": 0.0,
+          "drho": 0.00234,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 15.25
+        },
+        {
+          "gamma_tgt": 10.0,
+          "gamma_deg": 10.9,
+          "q_tot_fm2": 4861.3,
+          "beta2": 0.417,
+          "E_tot_MeV": -1749.58,
+          "E_pair_MeV": 0.0,
+          "drho": 0.00241,
+          "iters": 20,
+          "dE_vs_axial_MeV": -4.07,
+          "B_A_3D_MeV": 11.18
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 16.0,
+          "q_tot_fm2": 4881.1,
+          "beta2": 0.416,
+          "E_tot_MeV": -1750.07,
+          "E_pair_MeV": 0.0,
+          "drho": 0.00243,
+          "iters": 20,
+          "dE_vs_axial_MeV": -4.56,
+          "B_A_3D_MeV": 10.69
+        },
+        {
+          "gamma_tgt": 20.0,
+          "gamma_deg": 21.4,
+          "q_tot_fm2": 4916.9,
+          "beta2": 0.416,
+          "E_tot_MeV": -1748.47,
+          "E_pair_MeV": 0.0,
+          "drho": 0.00261,
+          "iters": 20,
+          "dE_vs_axial_MeV": -2.96,
+          "B_A_3D_MeV": 12.29
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 31.4,
+          "q_tot_fm2": 4986.9,
+          "beta2": 0.417,
+          "E_tot_MeV": -1744.78,
+          "E_pair_MeV": 0.0,
+          "drho": 0.00238,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.73,
+          "B_A_3D_MeV": 15.98
+        }
+      ],
+      "best_gamma_deg": 16.0,
+      "dE_triax_MeV": -4.56,
+      "B_A_axial_3D_MeV": 15.25,
+      "B_A_triax_3D_MeV": 10.69,
+      "runtime_s": 331.2
+    },
+    "238U_BCS_GMB": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 2187.4,
+        "beta2": 0.203,
+        "E_tot_MeV": -1754.05,
+        "E_pair_MeV": -4.7,
+        "drho": 0.00147,
+        "iters": 24
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 4615.4,
+          "beta2": 0.404,
+          "E_tot_MeV": -1739.39,
+          "E_pair_MeV": -5.17,
+          "drho": 0.00226,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 14.66
+        },
+        {
+          "gamma_tgt": 12.0,
+          "gamma_deg": 13.0,
+          "q_tot_fm2": 4661.9,
+          "beta2": 0.406,
+          "E_tot_MeV": -1742.68,
+          "E_pair_MeV": -4.65,
+          "drho": 0.00238,
+          "iters": 20,
+          "dE_vs_axial_MeV": -3.29,
+          "B_A_3D_MeV": 11.37
+        },
+        {
+          "gamma_tgt": 20.0,
+          "gamma_deg": 21.3,
+          "q_tot_fm2": 4698.5,
+          "beta2": 0.405,
+          "E_tot_MeV": -1741.95,
+          "E_pair_MeV": -4.96,
+          "drho": 0.00252,
+          "iters": 20,
+          "dE_vs_axial_MeV": -2.56,
+          "B_A_3D_MeV": 12.1
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 31.4,
+          "q_tot_fm2": 4769.7,
+          "beta2": 0.407,
+          "E_tot_MeV": -1738.86,
+          "E_pair_MeV": -5.02,
+          "drho": 0.00238,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.53,
+          "B_A_3D_MeV": 15.19
+        }
+      ],
+      "best_gamma_deg": 13.0,
+      "dE_triax_MeV": -3.29,
+      "B_A_axial_3D_MeV": 14.66,
+      "B_A_triax_3D_MeV": 11.37,
+      "runtime_s": 296.6
+    },
+    "298Fl_V3B_BCS": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 1519.0,
+        "beta2": 0.097,
+        "E_tot_MeV": -2040.91,
+        "E_pair_MeV": -6.07,
+        "drho": 0.00146,
+        "iters": 24
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 5638.6,
+          "beta2": 0.343,
+          "E_tot_MeV": -2030.92,
+          "E_pair_MeV": -6.13,
+          "drho": 0.0022,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 9.99
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 15.8,
+          "q_tot_fm2": 5666.1,
+          "beta2": 0.343,
+          "E_tot_MeV": -2031.07,
+          "E_pair_MeV": -6.0,
+          "drho": 0.00227,
+          "iters": 20,
+          "dE_vs_axial_MeV": -0.15,
+          "B_A_3D_MeV": 9.84
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 30.4,
+          "q_tot_fm2": 5721.6,
+          "beta2": 0.344,
+          "E_tot_MeV": -2032.6,
+          "E_pair_MeV": -5.71,
+          "drho": 0.00254,
+          "iters": 20,
+          "dE_vs_axial_MeV": -1.68,
+          "B_A_3D_MeV": 8.31
+        }
+      ],
+      "best_gamma_deg": 30.4,
+      "dE_triax_MeV": -1.68,
+      "B_A_axial_3D_MeV": 9.99,
+      "B_A_triax_3D_MeV": 8.31,
+      "runtime_s": 322.7
+    },
+    "304_120_V3B_BCS": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 1232.6,
+        "beta2": 0.076,
+        "E_tot_MeV": -2054.96,
+        "E_pair_MeV": -6.32,
+        "drho": 0.00144,
+        "iters": 24
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 5830.1,
+          "beta2": 0.344,
+          "E_tot_MeV": -2044.69,
+          "E_pair_MeV": -6.45,
+          "drho": 0.00211,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 10.27
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 15.6,
+          "q_tot_fm2": 5857.9,
+          "beta2": 0.344,
+          "E_tot_MeV": -2045.08,
+          "E_pair_MeV": -6.13,
+          "drho": 0.00241,
+          "iters": 20,
+          "dE_vs_axial_MeV": -0.39,
+          "B_A_3D_MeV": 9.88
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 30.4,
+          "q_tot_fm2": 5925.0,
+          "beta2": 0.345,
+          "E_tot_MeV": -2045.87,
+          "E_pair_MeV": -5.95,
+          "drho": 0.00259,
+          "iters": 20,
+          "dE_vs_axial_MeV": -1.18,
+          "B_A_3D_MeV": 9.09
+        }
+      ],
+      "best_gamma_deg": 30.4,
+      "dE_triax_MeV": -1.18,
+      "B_A_axial_3D_MeV": 10.27,
+      "B_A_triax_3D_MeV": 9.09,
+      "runtime_s": 440.8
+    },
+    "298Fl_C5dv16_BCS": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 676.9,
+        "beta2": 0.043,
+        "E_tot_MeV": -1931.89,
+        "E_pair_MeV": -6.91,
+        "drho": 0.00039,
+        "iters": 21
+      },
+      "saddle_pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": 0.0,
+          "q_tot_fm2": 5676.3,
+          "beta2": 0.343,
+          "E_tot_MeV": -1920.3,
+          "E_pair_MeV": -6.4,
+          "drho": 0.0013,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.0,
+          "B_A_3D_MeV": 11.59
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 15.2,
+          "q_tot_fm2": 5677.3,
+          "beta2": 0.343,
+          "E_tot_MeV": -1919.83,
+          "E_pair_MeV": -6.26,
+          "drho": 0.00101,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.47,
+          "B_A_3D_MeV": 12.06
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 30.7,
+          "q_tot_fm2": 5778.6,
+          "beta2": 0.345,
+          "E_tot_MeV": -1920.2,
+          "E_pair_MeV": -6.11,
+          "drho": 0.0015,
+          "iters": 20,
+          "dE_vs_axial_MeV": 0.1,
+          "B_A_3D_MeV": 11.69
+        }
+      ],
+      "best_gamma_deg": 0.0,
+      "dE_triax_MeV": 0.0,
+      "B_A_axial_3D_MeV": 11.59,
+      "B_A_triax_3D_MeV": 11.59,
+      "runtime_s": 410.7
+    }
+  },
+  "gamma_softness_3d": {
+    "166Er": {
+      "q_tot_tgt": 1500.0,
+      "pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": -0.0,
+          "q_tot_fm2": 1494.4,
+          "beta2": 0.25,
+          "E_tot_MeV": -1324.21,
+          "E_pair_MeV": -5.99,
+          "drho": 0.00212,
+          "iters": 18,
+          "dE_vs_prolate_MeV": 0.0
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 15.8,
+          "q_tot_fm2": 1510.7,
+          "beta2": 0.252,
+          "E_tot_MeV": -1324.56,
+          "E_pair_MeV": -5.65,
+          "drho": 0.00222,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.35
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 30.4,
+          "q_tot_fm2": 1513.6,
+          "beta2": 0.253,
+          "E_tot_MeV": -1325.02,
+          "E_pair_MeV": -5.7,
+          "drho": 0.00251,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.81
+        },
+        {
+          "gamma_tgt": 45.0,
+          "gamma_deg": 45.5,
+          "q_tot_fm2": 1506.3,
+          "beta2": 0.251,
+          "E_tot_MeV": -1325.66,
+          "E_pair_MeV": -5.89,
+          "drho": 0.00282,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -1.45
+        },
+        {
+          "gamma_tgt": 60.0,
+          "gamma_deg": 60.0,
+          "q_tot_fm2": 1510.5,
+          "beta2": 0.252,
+          "E_tot_MeV": -1325.75,
+          "E_pair_MeV": -5.91,
+          "drho": 0.00285,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -1.54
+        }
+      ],
+      "best_gamma_deg": 60.0,
+      "dE_best_vs_pro_MeV": -1.54,
+      "runtime_s": 254.6
+    },
+    "192Os": {
+      "q_tot_tgt": 1200.0,
+      "pts": [
+        {
+          "gamma_tgt": 0.0,
+          "gamma_deg": -0.0,
+          "q_tot_fm2": 1203.7,
+          "beta2": 0.16,
+          "E_tot_MeV": -1484.32,
+          "E_pair_MeV": -6.66,
+          "drho": 0.00214,
+          "iters": 18,
+          "dE_vs_prolate_MeV": 0.0
+        },
+        {
+          "gamma_tgt": 15.0,
+          "gamma_deg": 15.7,
+          "q_tot_fm2": 1208.6,
+          "beta2": 0.161,
+          "E_tot_MeV": -1484.6,
+          "E_pair_MeV": -6.7,
+          "drho": 0.00224,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.28
+        },
+        {
+          "gamma_tgt": 30.0,
+          "gamma_deg": 30.8,
+          "q_tot_fm2": 1222.2,
+          "beta2": 0.162,
+          "E_tot_MeV": -1484.86,
+          "E_pair_MeV": -6.77,
+          "drho": 0.00229,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.54
+        },
+        {
+          "gamma_tgt": 45.0,
+          "gamma_deg": 45.4,
+          "q_tot_fm2": 1232.2,
+          "beta2": 0.164,
+          "E_tot_MeV": -1484.96,
+          "E_pair_MeV": -6.87,
+          "drho": 0.00239,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.64
+        },
+        {
+          "gamma_tgt": 60.0,
+          "gamma_deg": 60.0,
+          "q_tot_fm2": 1237.1,
+          "beta2": 0.164,
+          "E_tot_MeV": -1485.1,
+          "E_pair_MeV": -6.95,
+          "drho": 0.00244,
+          "iters": 18,
+          "dE_vs_prolate_MeV": -0.78
+        }
+      ],
+      "best_gamma_deg": 60.0,
+      "dE_best_vs_pro_MeV": -0.78,
+      "runtime_s": 237.6
+    }
+  },
+  "convergence_Nmax12": {
+    "240Pu_Nmax12_BCS": {
+      "GS_3D": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": 0.0,
+        "q_tot_fm2": 2928.0,
+        "beta2": 0.261,
+        "E_tot_MeV": -1764.05,
+        "E_pair_MeV": -5.84,
+        "drho": 0.00248,
+        "iters": 18
+      },
+      "saddle_gam0": {
+        "gamma_tgt": 0.0,
+        "gamma_deg": -0.0,
+        "q_tot_fm2": 4767.4,
+        "beta2": 0.406,
+        "E_tot_MeV": -1757.8,
+        "E_pair_MeV": -6.44,
+        "drho": 0.00248,
+        "iters": 16
+      },
+      "saddle_gam20": {
+        "gamma_tgt": 20.0,
+        "gamma_deg": 22.1,
+        "q_tot_fm2": 4881.8,
+        "beta2": 0.41,
+        "E_tot_MeV": -1758.38,
+        "E_pair_MeV": -6.37,
+        "drho": 0.00282,
+        "iters": 16
+      },
+      "dE_triax_N12_MeV": -0.58,
+      "B_A_ax_N12_MeV": 6.25,
+      "B_A_triax_N12_MeV": 5.67,
+      "runtime_s": 572.7
+    }
+  },
+  "runtime_s": 3209.3
+}

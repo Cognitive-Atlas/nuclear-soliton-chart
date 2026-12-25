@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "nuclear-soliton-chart: Single Unified Zero-Fit Microscopic Soliton Reference Solvers and Full Nuclear Chart (Release v3.0)"
+title: "nuclear-soliton-chart: Single Unified Zero-Fit Microscopic Soliton Reference Solvers and Full Nuclear Chart (Release v3.1)"
 message: "If you use these open solvers, the unified V3_PhiSol_unified kernel, or nuclear chart datasets, please cite this repository and the companion HAL preprints."
 type: dataset
-version: "3.0.0"
-date-released: "2026-12-25"
+version: "3.1.0"
+date-released: "2026-12-26"
 repository-code: "https://github.com/Cognitive-Atlas/nuclear-soliton-chart"
 license: MIT
 authors:
