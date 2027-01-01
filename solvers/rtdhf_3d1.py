@@ -5,6 +5,7 @@ Real-Time (3+1)D Unitary Relativistic TDHF Reference Solver (Zero Nuclear Fits)
 Self-contained implementation using only NumPy & SciPy:
   - 3D Cartesian kinetic-balanced 4-component Dirac harmonic-oscillator basis
   - Exact 3D FFT finite-range convolution (no Yukawa proxy) + isolated padded 3D Coulomb
+  - Supports both canonical field-driven `BTIR_280` (`v4`/`v4b`/`v3`) and preserved `V3_PhiSol_unified` / `v2.0` kernels
   - Exact nonlinear Thouless time evolution via 2nd-order unitary RK2 midpoint propagator
     preserving orbital orthonormality ||Z^dag Z - I|| < 1e-10 over T > 200 fm/c
   - Instantaneous isoscalar monopole (IS0, GMR) and quadrupole (IS2, GQR) excitations
@@ -14,7 +15,7 @@ from __future__ import annotations
 
 import math
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 from scipy.linalg import eigh
@@ -144,12 +145,16 @@ def run_rtdhf_3d1(
     if b_ho is None:
         b_ho = 1.95 if A >= 36 else 1.80
 
+    fd = bool(kern.get("field_driven", False))
+    mu_mass = float(kern.get("M_N_sol", M_N)) if fd else M_N
     n_occ = Z
     g_d = make_grid_3d(N_grid, L_half)
     d3 = Dirac3DCartesianKB(g_d, N_max=N_max, b_HO_fm=b_ho)
     k3d = build_3d_fft_kernels(g_d, kern)
-    R = g_d["R"]; dV = g_d["dV_fm3"]; mu_mass = M_N; M = d3.M_orb; inv_2M = HBARC / (2.0 * mu_mass)
-    g_sp, edf_sp = kern["g_sp"], kern["edf_sp"]
+    R = g_d["R"]; dV = g_d["dV_fm3"]; M = d3.M_orb; inv_2M = HBARC / (2.0 * mu_mass)
+    gV_sp, gS_sp, edf_sp = kern["gV_sp"], kern["gS_sp"], kern["edf_sp"]
+    inv_j0V = (1.0 / float(kern["j0V"])) if fd else 0.0
+    inv_j0S = (1.0 / float(kern["j0S"])) if fd else 0.0
 
     Nc = g_d["N"]; Mc = 2 * Nc; dx_c = g_d["dx"]
     idx_c = np.fft.fftfreq(Mc, d=1.0 / Mc)
@@ -160,15 +165,27 @@ def run_rtdhf_3d1(
     coul_pref = E2_MEV_FM * (dx_c ** 3) * (5.0 / 6.0) * ((Z - 1.0) / max(Z, 1))
 
     def fields(rv, rs):
-        rbar = np.maximum(np.fft.ifftn(np.fft.fftn(rv) * k3d["w"]).real, 0.0)
-        rc = np.clip(rbar, 0.0, 0.37)
-        gV = np.maximum(g_sp(rc, 0), 0.0); dgV = g_sp(rc, 1)
-        SV = np.fft.ifftn(np.fft.fftn(gV * rv) * k3d["V"]).real
-        SD = np.fft.ifftn(np.fft.fftn(gV * rs) * k3d["D"]).real
-        SF = np.fft.ifftn(np.fft.fftn(rs) * k3d["F"]).real
-        V_0 = gV * SV; S_0 = gV * SD + SF
-        U_rearr = np.fft.ifftn(np.fft.fftn(dgV * rv * SV + dgV * rs * SD) * k3d["w"]).real
-        U_med = np.fft.ifftn(np.fft.fftn(edf_sp(rc, 1)) * k3d["w"]).real
+        if fd:
+            rV = np.clip(np.maximum(inv_j0V * np.fft.ifftn(np.fft.fftn(rv) * k3d["V"]).real, 0.0), 0.0, 0.37)
+            rS = np.clip(np.maximum(inv_j0S * np.fft.ifftn(np.fft.fftn(rv) * k3d["D"]).real, 0.0), 0.0, 0.37)
+            gV = np.maximum(gV_sp(rV, 0), 0.0); dgV = gV_sp(rV, 1)
+            gS = np.maximum(gS_sp(rS, 0), 0.0); dgS = gS_sp(rS, 1)
+            SV = np.fft.ifftn(np.fft.fftn(gV * rv) * k3d["V"]).real
+            SD = np.fft.ifftn(np.fft.fftn(gS * rs) * k3d["D"]).real
+            SF = np.fft.ifftn(np.fft.fftn(rs) * k3d["F"]).real
+            V_0 = gV * SV; S_0 = gS * SD + SF
+            U_rearr = inv_j0V * np.fft.ifftn(np.fft.fftn(dgV * rv * SV) * k3d["V"]).real + inv_j0S * np.fft.ifftn(np.fft.fftn(dgS * rs * SD) * k3d["D"]).real
+            U_med = inv_j0V * np.fft.ifftn(np.fft.fftn(edf_sp(rV, 1)) * k3d["V"]).real
+        else:
+            rbar = np.maximum(np.fft.ifftn(np.fft.fftn(rv) * k3d["w"]).real, 0.0)
+            rc = np.clip(rbar, 0.0, 0.37)
+            gV = np.maximum(gV_sp(rc, 0), 0.0); dgV = gV_sp(rc, 1)
+            SV = np.fft.ifftn(np.fft.fftn(gV * rv) * k3d["V"]).real
+            SD = np.fft.ifftn(np.fft.fftn(gV * rs) * k3d["D"]).real
+            SF = np.fft.ifftn(np.fft.fftn(rs) * k3d["F"]).real
+            V_0 = gV * SV; S_0 = gV * SD + SF
+            U_rearr = np.fft.ifftn(np.fft.fftn(dgV * rv * SV + dgV * rs * SD) * k3d["w"]).real
+            U_med = np.fft.ifftn(np.fft.fftn(edf_sp(rc, 1)) * k3d["w"]).real
         pad = np.zeros((Mc, Mc, Mc)); pad[:Nc, :Nc, :Nc] = 0.5 * rv
         Vc = 0.5 * coul_pref * np.fft.irfftn(np.fft.rfftn(pad) * G_coul_rfft, s=(Mc, Mc, Mc), axes=(0, 1, 2))[:Nc, :Nc, :Nc]
         return S_0, V_0 + U_rearr + U_med + Vc
@@ -235,12 +252,18 @@ def run_rtdhf_3d1(
         "IS2": ("GQR_IS2", mat_sv(zeros, 2.0 * (g_d["Z"] ** 2) - (g_d["X"] ** 2) - (g_d["Y"] ** 2))),
     }
 
+    if fd:
+        r_ep = float(kern["r_E_p_sol"]); r2_en = float(kern["r2_E_n_sol"])
+        r_ch_val = math.sqrt(max(rrms ** 2 + r_ep ** 2 + r2_en + 0.75 * ((HBARC / mu_mass) ** 2), 0.1))
+    else:
+        r_ch_val = math.sqrt(rrms ** 2 + 0.840 ** 2 - 0.116)
+
     out: Dict[str, Any] = {
         "A": A, "Z": Z, "kernel": kern["name"],
         "grid": f"{N_grid}^3, L={L_half} fm, N_max={N_max}, b_HO={b_ho} fm",
         "dt_fm_c": dt, "n_steps": n_steps, "T_total_fm_c": round(dt * n_steps, 1),
         "scf_rel_diff": round(scf_d, 6), "r_rms_fm": round(rrms, 4),
-        "r_ch_fm": round(math.sqrt(rrms ** 2 + 0.840 ** 2 - 0.116), 4),
+        "r_ch_fm": round(r_ch_val, 4),
         "modes": {},
     }
     for m_in in modes:

@@ -1,6 +1,13 @@
-# Enforce LF line endings across all OSes so SHA-256 checksums in MANIFEST_SHA256.json
-# match identically on Linux, macOS, and Windows.
 * text=auto eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
 *.npz binary
 *.png binary
 *.pdf binary

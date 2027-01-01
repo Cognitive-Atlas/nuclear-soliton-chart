@@ -24,11 +24,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run full SHA-256 manifest + 6-suite live solver verification
+      - name: Run full SHA-256 manifest + 16-suite live solver verification
         run: python scripts/verify_dataset.py
 
-      - name: Run 3-kernel EOS & spherical 208Pb benchmark CLI
+      - name: Run 7-kernel EOS & spherical 208Pb benchmark CLI
         run: python solvers/run_eos_benchmark.py
 
-      - name: Run dataset inspection example
+      - name: Run BTIR_280_v4 dataset inspection example
         run: python scripts/example_load_and_inspect.py

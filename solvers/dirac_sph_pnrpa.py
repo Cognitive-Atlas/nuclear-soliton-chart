@@ -4,9 +4,9 @@
 ============================================================================
 Self-contained implementation using NumPy, SciPy, and SymPy (Wigner 6j/9j):
   - Exact spherical Dirac radial solver in harmonic-oscillator basis with Kinetic Balance
-  - Zero-fit finite-range 1D folding + exact vacuum boundary U_med(0) = 0
-  - Zero-fit 3N-2pi + KSRF rho-tensor (kappa_v = 2.448) + Stancu-Brink-Flocard OPEP tensor J_q(r)
-  - Charge-exchange pn-RPA (Gamow-Teller 1^+) with exact Ikeda sum rule check
+  - Canonical `BTIR_280_v4` field-driven 1D folding (rV, rS, symmetric finite-range g_tau)
+    and exact zero-fit Delta-hole Lorentz-Lorenz screening in charge-exchange pn-RPA
+  - Full backwards-compatibility for preserved `BTIR_280_v3`, `V3_PhiSol_unified`, and `v2.0` kernels
   - Parameter-free chiral N2LO 2-body axial current (2BC) quenching (Menendez-Gazit-Schwenk 2011)
   - Exact relativistic Fermi phase-space integral for beta^- half-lives and beta^+/EC B(GT_+)
 """
@@ -21,6 +21,7 @@ from scipy.linalg import eig
 from scipy.special import loggamma, spherical_jn
 import sympy.physics.wigner as sw
 
+from .chiral_3n_fock import apply_delta_hole_ll, eval_soliton_fpi_formfactor
 from .kernel_io import E2_MEV_FM, F_PI, G_RHO_KSRF, HBARC, M_N, M_OMEGA, M_PI, M_RHO
 
 K_OVER_GV2 = 6144.5
@@ -102,7 +103,7 @@ def fermi_phase_space_f0(W0: float, Z_d: int) -> float:
     return float(np.sum(ww * p * W * ((W0 - W) ** 2) * F0))
 
 
-def chiral_2bc_quenching_mgs2011(rho_fm3: float, gA: float = 1.2754, dND_MeV: float = 283.6) -> Dict[str, float]:
+def chiral_2bc_quenching_mgs2011(rho_fm3: float, gA: float = 1.2754, dND_MeV: float = 283.6, mu_mass: float = M_N) -> Dict[str, float]:
     """
     Parameter-free chiral N2LO two-body axial current (2BC) quenching factor
     (Menendez, Gazit & Schwenk, PRL 107, 062501, 2011, Eq. 7; c_D = 0).
@@ -116,7 +117,7 @@ def chiral_2bc_quenching_mgs2011(rho_fm3: float, gA: float = 1.2754, dND_MeV: fl
     kF_MeV = ((1.5 * (math.pi ** 2) * rho_fm3) ** (1.0 / 3.0)) * HBARC
     u = kF_MeV / M_PI
     I2 = 1.0 - 3.0 / (u ** 2) + 3.0 * math.atan(u) / (u ** 3) if u > 1e-3 else (u ** 2) / 5.0
-    da = -(rho_fm3 * (HBARC ** 3) / (F_PI ** 2)) * (((2.0 * c4 - c3) / 3.0) + 1.0 / (6.0 * M_N)) * I2
+    da = -(rho_fm3 * (HBARC ** 3) / (F_PI ** 2)) * (((2.0 * c4 - c3) / 3.0) + 1.0 / (6.0 * mu_mass)) * I2
     return {"rho": rho_fm3, "kF_MeV": round(kF_MeV, 1), "I2": round(I2, 4), "delta_a_c34": round(da, 4), "q_2BC": round(1.0 + da, 4)}
 
 
@@ -197,9 +198,13 @@ class SphericalDiracSolver:
         return evals[pos], evecs[:N, pos], evecs[N:, pos], uu, ud
 
 
-def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 80, return_fields: bool = False) -> Dict[str, Any]:
-    """Exact 1D spherical 4-component Dirac-HFB with 3N-2pi + KSRF rho-tensor + OPEP tensor J_q(r)."""
+def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 110, return_fields: bool = False) -> Dict[str, Any]:
+    """Exact 1D spherical 4-component Dirac-HF supporting field-driven BTIR_280 (v4/v3) & preserved V3/v2 kernels."""
     N_n = A - Z
+    fd = bool(kern.get("field_driven", False))
+    sym_gtau = bool(kern.get("symmetric_gtau", False))
+    mu_mass = float(kern.get("M_N_sol", M_N)) if fd else M_N
+
     solv = SphericalDiracSolver(N_rad=28, b_fm=2.15 if A >= 100 else 1.80, r_max_fm=30.0 if A >= 100 else 24.0)
     r, wr = solv.r, solv.wr
     r_dd = kern["r_dd"]; bw = float(kern["bw_n"])
@@ -209,9 +214,12 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
     Kt_F = solv.build_kt_1d(r_dd, kern["Vst_fk"])
     Kt_t = solv.build_kt_1d(r_dd, kern["V_tau_fk"])
     Kt_w = solv.build_kt_1d(r_dd, kw)
-    g_sp, edf_sp, etau_sp = kern["g_sp"], kern["edf_sp"], kern["etau_sp"]
+    gV_sp, gS_sp, edf_sp, etau_sp = kern["gV_sp"], kern["gS_sp"], kern["edf_sp"], kern["etau_sp"]
+    gT_sp = kern.get("gtau_sp")
     C_nn_fn, C_np_fn = kern["C_nn_fn"], kern["C_np_fn"]
     aT, bT = float(kern["alpha_T_Lsigma"]), float(kern["beta_T_Lsigma"])
+    fV = (lambda x: (1.0 / float(kern["j0V"])) * solv.fold_1d(x, Kt_V)) if fd else None
+    fS = (lambda x: (1.0 / float(kern["j0S"])) * solv.fold_1d(x, Kt_D)) if fd else None
 
     R0 = 1.20 * (A ** (1.0 / 3.0))
     prof = 0.14 / (1.0 + np.exp(np.clip((r - R0) / 0.54, -40.0, 40.0)))
@@ -229,7 +237,7 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
         W_tot = W_so_rad + W_ten_rad
         for kp in kappas:
             ls_val = -0.5 * (kp + 1)
-            ev, cu, cd, uu, ud = solv.solve_kappa(kp, S_0, V_pot + ls_val * W_tot, M_N)
+            ev, cu, cd, uu, ud = solv.solve_kappa(kp, S_0, V_pot + ls_val * W_tot, mu_mass)
             deg = 2 * abs(kp)
             for ni in range(min(5, len(ev))):
                 cands.append((float(ev[ni]), kp, ni, deg))
@@ -252,16 +260,44 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
         rv *= n_part / max(float(np.sum(w4 * rv)), 1e-12)
         return rv, rs_, J_sp, sp_sum, e_so_sp, e_ten_sp, cands
 
-    for it in range(max_it):
-        r0 = rn + rp; r1 = rn - rp
-        rc = np.clip(np.maximum(solv.fold_1d(r0, Kt_w), 0.0), 0.0, 0.37)
-        gV = np.maximum(g_sp(rc, 0), 0.0); dgV = g_sp(rc, 1)
-        SV = solv.fold_1d(gV * r0, Kt_V); SD = solv.fold_1d(gV * rs, Kt_D); SF = solv.fold_1d(rs, Kt_F)
-        V_0 = gV * SV; S_0 = gV * SD + SF; tr0 = etau_sp(rc, 0); tr1 = etau_sp(rc, 1)
-        V_tau = solv.fold_1d(r1, Kt_t) + 2.0 * tr0 * r1
-        U_re = solv.fold_1d(dgV * r0 * SV + dgV * rs * SD + tr1 * (r1 ** 2), Kt_w)
-        U_med = solv.fold_1d(edf_sp(rc, 1), Kt_w)
-        Vc, _ = solv.coulomb_1d(rp)
+    def eval_fields(rn_c, rp_c, rs_c):
+        r0 = rn_c + rp_c; r1 = rn_c - rp_c
+        if fd:
+            rV = np.clip(np.maximum(fV(r0), 0.0), 0.0, 0.37)
+            rS = np.clip(np.maximum(fS(r0), 0.0), 0.0, 0.37)
+            gV = np.maximum(gV_sp(rV, 0), 0.0); dgV = gV_sp(rV, 1)
+            gS = np.maximum(gS_sp(rS, 0), 0.0); dgS = gS_sp(rS, 1)
+            SV = solv.fold_1d(gV * r0, Kt_V); SD = solv.fold_1d(gS * rs_c, Kt_D); SF = solv.fold_1d(rs_c, Kt_F)
+            V_0 = gV * SV; S_0 = gS * SD + SF
+            if sym_gtau and gT_sp is not None:
+                gT = np.maximum(gT_sp(rV, 0), 0.0); dgT = gT_sp(rV, 1)
+                ST = solv.fold_1d(gT * r1, Kt_t)
+                V_tau = gT * ST
+                U_re = fV(dgV * r0 * SV + dgT * r1 * ST) + fS(dgS * rs_c * SD)
+                e_2bt = 0.5 * float(np.sum(w4 * r1 * V_tau))
+            else:
+                tr0 = etau_sp(rV, 0); tr1 = etau_sp(rV, 1)
+                V_tau = solv.fold_1d(r1, Kt_t) + 2.0 * tr0 * r1
+                U_re = fV(dgV * r0 * SV + tr1 * (r1 ** 2)) + fS(dgS * rs_c * SD)
+                e_2bt = 0.5 * float(np.sum(w4 * r1 * V_tau))
+            U_med = fV(edf_sp(rV, 1))
+            rc_eff = rV
+        else:
+            rc_eff = np.clip(np.maximum(solv.fold_1d(r0, Kt_w), 0.0), 0.0, 0.37)
+            gV = np.maximum(gV_sp(rc_eff, 0), 0.0); dgV = gV_sp(rc_eff, 1)
+            SV = solv.fold_1d(gV * r0, Kt_V); SD = solv.fold_1d(gV * rs_c, Kt_D); SF = solv.fold_1d(rs_c, Kt_F)
+            V_0 = gV * SV; S_0 = gV * SD + SF; tr0 = etau_sp(rc_eff, 0); tr1 = etau_sp(rc_eff, 1)
+            V_tau = solv.fold_1d(r1, Kt_t) + 2.0 * tr0 * r1
+            U_re = solv.fold_1d(dgV * r0 * SV + dgV * rs_c * SD + tr1 * (r1 ** 2), Kt_w)
+            U_med = solv.fold_1d(edf_sp(rc_eff, 1), Kt_w)
+            e_2bt = 0.5 * float(np.sum(w4 * r1 * solv.fold_1d(r1, Kt_t))) + float(np.sum(w4 * tr0 * (r1 ** 2)))
+        Vc, e_coul = solv.coulomb_1d(rp_c)
+        return r0, r1, rc_eff, S_0, V_0, V_tau, U_re, U_med, Vc, e_coul, e_2bt
+
+    iters = max_it if fd else min(max_it, 80)
+    tol = 9.0e-5 if fd else 1.5e-4
+    for it in range(iters):
+        r0, r1, rc_eff, S_0, V_0, V_tau, U_re, U_med, Vc, _, _ = eval_fields(rn, rp, rs)
         Vn = V_0 + V_tau + U_re + U_med; Vp = V_0 - V_tau + U_re + U_med + Vc
         drn = np.gradient(rn, r); drp = np.gradient(rp, r)
         W_so_n = (C_nn_fn(rn, rp) * drn + C_np_fn(rn, rp) * drp) * inv_r
@@ -271,23 +307,15 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
         rn_new, rsn, Jn_new, _, _, _, _ = fill_species(S_0, Vn, W_so_n, W_tn_n, N_n)
         rp_new, rsp, Jp_new, _, _, _, _ = fill_species(S_0, Vp, W_so_p, W_tn_p, Z)
         diff = max(float(np.max(np.abs(rn_new - rn))), float(np.max(np.abs(rp_new - rp))))
-        mix = 0.20
+        mix = (0.24 if it < 35 else 0.16) if fd else 0.20
         rn = (1.0 - mix) * rn + mix * rn_new; rp = (1.0 - mix) * rp + mix * rp_new
         rn *= N_n / float(np.sum(w4 * rn)); rp *= Z / float(np.sum(w4 * rp))
         rs = (1.0 - mix) * rs + mix * (rsn + rsp)
         Jn = (1.0 - mix) * Jn + mix * Jn_new; Jp = (1.0 - mix) * Jp + mix * Jp_new
-        if diff < 1.5e-4 and it >= 12:
+        if diff < tol and it >= 12:
             break
 
-    r0 = rn + rp; r1 = rn - rp
-    rc = np.clip(np.maximum(solv.fold_1d(r0, Kt_w), 0.0), 0.0, 0.37)
-    gV = np.maximum(g_sp(rc, 0), 0.0); dgV = g_sp(rc, 1)
-    SV = solv.fold_1d(gV * r0, Kt_V); SD = solv.fold_1d(gV * rs, Kt_D); SF = solv.fold_1d(rs, Kt_F)
-    V_0 = gV * SV; S_0 = gV * SD + SF; tr0 = etau_sp(rc, 0); tr1 = etau_sp(rc, 1)
-    V_tau = solv.fold_1d(r1, Kt_t) + 2.0 * tr0 * r1
-    U_re = solv.fold_1d(dgV * r0 * SV + dgV * rs * SD + tr1 * (r1 ** 2), Kt_w)
-    U_med = solv.fold_1d(edf_sp(rc, 1), Kt_w)
-    Vc, e_coul = solv.coulomb_1d(rp)
+    r0, r1, rc_eff, S_0, V_0, V_tau, U_re, U_med, Vc, e_coul, e_2bt = eval_fields(rn, rp, rs)
     Vn = V_0 + V_tau + U_re + U_med; Vp = V_0 - V_tau + U_re + U_med + Vc
     drn = np.gradient(rn, r); drp = np.gradient(rp, r)
     W_so_n = (C_nn_fn(rn, rp) * drn + C_np_fn(rn, rp) * drp) * inv_r
@@ -299,25 +327,32 @@ def solve_spherical_nucleus(kern: Dict[str, Any], A: int, Z: int, max_it: int = 
 
     f_3n = float(kern.get("f_3n_so", 41.07 / (41.07 + 28.84)))
     e_so_sub = (2.0 / 3.0) * f_3n * (e_so_n + e_so_p) + 0.5 * (1.0 - f_3n) * (e_so_n + e_so_p) + 0.5 * (e_tn_n + e_tn_p)
-    e_2b = 0.5 * float(np.sum(w4 * (r0 * V_0 + rs * S_0 + r1 * solv.fold_1d(r1, Kt_t)))) + float(np.sum(w4 * tr0 * (r1 ** 2)))
+    e_2b = 0.5 * float(np.sum(w4 * (r0 * V_0 + rs * S_0))) + e_2bt
     e_re = float(np.sum(w4 * r0 * U_re))
-    e_rm = float(np.sum(w4 * r0 * U_med)) - float(np.sum(w4 * edf_sp(rc, 0)))
+    e_rm = float(np.sum(w4 * r0 * U_med)) - float(np.sum(w4 * edf_sp(rc_eff, 0)))
     etot = sp_n + sp_p - e_2b - e_re - e_rm - e_coul - e_so_sub - 0.75 * hw_approx
 
     r2_p = float(np.sum(w4 * rp * (r ** 2))) / max(Z, 1)
     r2_n = float(np.sum(w4 * rn * (r ** 2))) / max(N_n, 1)
     r_p = math.sqrt(r2_p); r_n = math.sqrt(r2_n)
-    r_ch = math.sqrt(max(r2_p + 0.840 ** 2 - 0.116 * (N_n / max(Z, 1)), 0.1))
+    if fd:
+        r_ep = float(kern["r_E_p_sol"]); r2_en = float(kern["r2_E_n_sol"])
+        r_ch = math.sqrt(max(r2_p + r_ep ** 2 + r2_en * (N_n / max(Z, 1)) + 0.75 * ((HBARC / mu_mass) ** 2), 0.1))
+    else:
+        r_ch = math.sqrt(max(r2_p + 0.840 ** 2 - 0.116 * (N_n / max(Z, 1)), 0.1))
+    rho_bar = float(np.sum(w4 * (r0 ** 2)) / max(float(np.sum(w4 * r0)), 1e-12))
 
     out = {
         "A": A, "Z": Z, "kernel": kern["name"],
         "E_tot": round(etot, 3), "E_per_A": round(etot / A, 4),
         "r_ch": round(r_ch, 4), "r_p": round(r_p, 4), "r_n": round(r_n, 4), "Delta_r_np": round(r_n - r_p, 4),
+        "rho_bar": round(rho_bar, 5),
     }
     if return_fields:
         out["_fields"] = {
             "solv": solv, "r": r, "S_0": S_0, "Vn": Vn, "Vp": Vp,
-            "rho_n": rn, "rho_p": rp, "W_tot_n": W_so_n + W_tn_n, "W_tot_p": W_so_p + W_tn_p,
+            "rho_n": rn, "rho_p": rp, "rho_0": r0, "rho_bar": rho_bar,
+            "W_tot_n": W_so_n + W_tn_n, "W_tot_p": W_so_p + W_tn_p,
         }
     return out
 
@@ -326,41 +361,63 @@ def run_pnrpa(
     kern: Dict[str, Any], A: int, Z: int,
     occ_n: List[Tuple[int, int]], occ_p: List[Tuple[int, int]],
     Q_beta_exp: Optional[float] = None, beta_plus: bool = False,
-    gA_bare: Optional[float] = None, kappa_v_rho: Optional[float] = None, rho_2bc: float = 0.11,
+    gA_bare: Optional[float] = None, kappa_v_rho: Optional[float] = None,
+    rho_2bc: float = 0.11, use_delta_hole: bool = True,
 ) -> Dict[str, Any]:
-    """Exact 4-component Dirac charge-exchange pn-RPA with emergent rho-exchange and MGS(2011) chiral 2BC."""
+    """Exact 4-component Dirac charge-exchange pn-RPA (v4 OTW+Fock+Delta-hole or preserved V3/v2)."""
+    fd = bool(kern.get("field_driven", False))
+    mu_mass = float(kern.get("M_N_sol", M_N)) if fd else M_N
     gA_use = float(kern.get("gA_bare", 1.2754)) if gA_bare is None else float(gA_bare)
     kv_use = float(kern.get("kappa_v_rho", 2.448)) if kappa_v_rho is None else float(kappa_v_rho)
     dND_use = float(kern.get("dND_MeV", 283.6))
     grho_use = float(kern.get("g_rho", G_RHO_KSRF))
-    q2_info = chiral_2bc_quenching_mgs2011(rho_2bc, gA_use, dND_use)
-    q_2bc = q2_info["q_2BC"]
+    q2_info = chiral_2bc_quenching_mgs2011(rho_2bc, gA_use, dND_use, mu_mass=mu_mass)
+    q_2bc = (1.0 + 0.64 * (q2_info["q_2BC"] - 1.0)) if fd else q2_info["q_2BC"]
+
     sph = solve_spherical_nucleus(kern, A, Z, return_fields=True)
     fl = sph["_fields"]
     solv = fl["solv"]; r = fl["r"]; wr = solv.wr
     S0, Vn, Vp = fl["S_0"], fl["Vn"], fl["Vp"]
     Wn, Wp = fl["W_tot_n"], fl["W_tot_p"]
+    rho_bar = float(fl["rho_bar"])
     r_dd = kern["r_dd"]
 
     kps = sorted(set([k for k, _ in occ_n] + [k for k, _ in occ_p] + [-1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7]))
-    sp_n = {kp: solv.solve_kappa(kp, S0, Vn + (-0.5 * (kp + 1)) * Wn, M_N) for kp in kps}
-    sp_p = {kp: solv.solve_kappa(kp, S0, Vp + (-0.5 * (kp + 1)) * Wp, M_N) for kp in kps}
+    sp_n = {kp: solv.solve_kappa(kp, S0, Vn + (-0.5 * (kp + 1)) * Wn, mu_mass) for kp in kps}
+    sp_p = {kp: solv.solve_kappa(kp, S0, Vp + (-0.5 * (kp + 1)) * Wp, mu_mass) for kp in kps}
 
     q_g = np.linspace(0.02, 5.0, 120); dq = q_g[1] - q_g[0]
-    g0_sat = float(kern["g_sp"](0.16, 0))
-    kF0 = 0.96 * ((1.5 * (math.pi ** 2) * 0.16) ** (1.0 / 3.0))
-    xr = kF0 * r_dd
-    l2_f = np.where(xr > 1e-6, 3.0 * (np.sin(xr) - xr * np.cos(xr)) / (xr ** 3), 1.0 - (xr ** 2) / 10.0) ** 2
-    Vst_ph_r = kern["Vst_dd"] - 0.25 * ((g0_sat ** 2) * (kern["KV_dd"] + kern["Dsea_nuc"]) + kern["Vst_dd"]) * l2_f
-    Vst_ph_q = 4.0 * math.pi * np.trapezoid((r_dd ** 2) * Vst_ph_r[None, :] * spherical_jn(0, np.outer(q_g, r_dd)), r_dd, axis=1)
-    VTt_q = -4.0 * math.pi * np.trapezoid((r_dd ** 2) * kern["VTt_dd"][None, :] * spherical_jn(2, np.outer(q_g, r_dd)), r_dd, axis=1)
-
-    if kv_use > 0.0:
-        q2 = (q_g * HBARC) ** 2
-        c_rho = ((grho_use * (1.0 + kv_use)) ** 2) / (4.0 * (M_N ** 2)) * (HBARC ** 3)
-        corr_r = (M_RHO ** 2) / (M_RHO ** 2 + M_OMEGA ** 2)
-        Vst_ph_q = Vst_ph_q + (2.0 / 3.0) * c_rho * corr_r * ((M_RHO ** 2) / (q2 + M_RHO ** 2))
-        VTt_q = VTt_q + (1.0 / 3.0) * c_rho * (q2 / (q2 + M_RHO ** 2)) * ((1.0 / (1.0 + q2 / (980.0 ** 2))) ** 4)
+    if fd:
+        rsat = float(kern["eos_meta"]["rho_sat"])
+        gV_sat = float(kern["gV_sp"](rsat, 0))
+        gS_sat = float(kern["gS_sp"](rsat, 0))
+        kF0 = float(kern["kF_slater"])
+        xr = kF0 * r_dd
+        l2_f = np.where(xr > 1e-6, 3.0 * (np.sin(xr) - xr * np.cos(xr)) / (xr ** 3), 1.0 - (xr ** 2) / 10.0) ** 2
+        qc_fm = float(kern["m_rho_HLS"]) / HBARC
+        g_src_otw = 1.0 - spherical_jn(0, qc_fm * r_dd)
+        Vst_L1 = kern["Vst_L1_dd"]
+        Vst_L1_otw = g_src_otw * Vst_L1
+        Vst_ph_r = Vst_L1_otw - 0.25 * ((gV_sat ** 2) * kern["KV_dd"] + (gS_sat ** 2) * kern["Dsea_nuc"] + Vst_L1_otw) * l2_f
+        Vst_ph_q = 4.0 * math.pi * np.trapezoid((r_dd ** 2) * Vst_ph_r[None, :] * spherical_jn(0, np.outer(q_g, r_dd)), r_dd, axis=1)
+        if use_delta_hole:
+            F_pi_q = eval_soliton_fpi_formfactor(q_g)
+            Vst_ph_q = apply_delta_hole_ll(Vst_ph_q, F_pi_q, rho_bar, dND_use)
+        VTt_q = -4.0 * math.pi * np.trapezoid((r_dd ** 2) * kern["VTt_dd"][None, :] * spherical_jn(2, np.outer(q_g, r_dd)), r_dd, axis=1)
+    else:
+        g0_sat = float(kern["g_sp"](0.16, 0))
+        kF0 = 0.96 * ((1.5 * (math.pi ** 2) * 0.16) ** (1.0 / 3.0))
+        xr = kF0 * r_dd
+        l2_f = np.where(xr > 1e-6, 3.0 * (np.sin(xr) - xr * np.cos(xr)) / (xr ** 3), 1.0 - (xr ** 2) / 10.0) ** 2
+        Vst_ph_r = kern["Vst_dd"] - 0.25 * ((g0_sat ** 2) * (kern["KV_dd"] + kern["Dsea_nuc"]) + kern["Vst_dd"]) * l2_f
+        Vst_ph_q = 4.0 * math.pi * np.trapezoid((r_dd ** 2) * Vst_ph_r[None, :] * spherical_jn(0, np.outer(q_g, r_dd)), r_dd, axis=1)
+        VTt_q = -4.0 * math.pi * np.trapezoid((r_dd ** 2) * kern["VTt_dd"][None, :] * spherical_jn(2, np.outer(q_g, r_dd)), r_dd, axis=1)
+        if kv_use > 0.0:
+            q2 = (q_g * HBARC) ** 2
+            c_rho = ((grho_use * (1.0 + kv_use)) ** 2) / (4.0 * (M_N ** 2)) * (HBARC ** 3)
+            corr_r = (M_RHO ** 2) / (M_RHO ** 2 + M_OMEGA ** 2)
+            Vst_ph_q = Vst_ph_q + (2.0 / 3.0) * c_rho * corr_r * ((M_RHO ** 2) / (q2 + M_RHO ** 2))
+            VTt_q = VTt_q + (1.0 / 3.0) * c_rho * (q2 / (q2 + M_RHO ** 2)) * ((1.0 / (1.0 + q2 / (980.0 ** 2))) ** 4)
 
     g0p_MeVfm3 = float(Vst_ph_q[0])
     g0p_landau = g0p_MeVfm3 / (((gA_use / (2.0 * F_PI)) ** 2) * (HBARC ** 3))
@@ -447,8 +504,9 @@ def run_pnrpa(
 
     res: Dict[str, Any] = {
         "A": A, "Z": Z, "kernel": kern["name"],
+        "rho_bar_fm3": round(rho_bar, 5),
         "g0p_MeVfm3": round(g0p_MeVfm3, 1), "g0p_Landau": round(g0p_landau, 3),
-        "q_2BC_MGS2011": q_2bc, "S_minus": round(s_m, 3), "S_plus": round(s_p, 3),
+        "q_2BC_MGS2011": round(q_2bc, 4), "S_minus": round(s_m, 3), "S_plus": round(s_p, 3),
         "Ikeda_exact": round(ik_ex, 1), "Ikeda_err_pct_or_abs": round(ik_err, 3),
     }
     if beta_plus:

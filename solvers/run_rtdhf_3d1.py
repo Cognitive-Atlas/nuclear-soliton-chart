@@ -3,8 +3,8 @@
 CLI: Run real-time (3+1)D unitary relativistic TDHF for isoscalar giant resonances (IS0 GMR, IS2 GQR).
 
 Examples:
-    python solvers/run_rtdhf_3d1.py --nucleus 40Ca --mode IS2
-    python solvers/run_rtdhf_3d1.py --A 16 --Z 8 --mode IS0,IS2 --kernel E4_DBHF
+    python solvers/run_rtdhf_3d1.py --nucleus 40Ca --mode IS2 --kernel BTIR_280_v4
+    python solvers/run_rtdhf_3d1.py --A 16 --Z 8 --mode IS0,IS2 --kernel BTIR_280_v4
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def main() -> None:
     p.add_argument("--A", type=int, default=None)
     p.add_argument("--Z", type=int, default=None)
     p.add_argument("--mode", type=str, default="IS0,IS2", help="Comma-separated modes: IS0, IS2")
-    p.add_argument("--kernel", type=str, default="V3_PhiSol_unified", choices=available_kernels())
+    p.add_argument("--kernel", type=str, default="BTIR_280_v4", choices=available_kernels())
     p.add_argument("--n-steps", type=int, default=320, help="Number of RK2 time steps (dt=0.65 fm/c)")
     p.add_argument("--json-out", type=str, default=None)
     args = p.parse_args()

@@ -4,10 +4,16 @@
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)](LICENSE)
 
-Open, **zero-nuclear-fit** reference solvers, numerical datasets, and SHA-256 verification suite for emergent finite-nucleus structure ($A = 2$--$310$), 2D/3D density profiles, odd--odd & odd-$A$ spectroscopy, Gamow--Teller / $\beta$-decay rates, 2D/octupole fission barriers, 3D `AMP-GCM` clustering, deformed periodic orbits, and unitary `(3+1)D` relativistic TDHF dynamics derived from **one single unified microscopic soliton kernel (`V3_PhiSol_unified`)** anchored solely to $\Lambda_{\mathrm{QCD}}$.
+Open, **zero-nuclear-fit** reference solvers, numerical datasets, and SHA-256 verification suite for emergent finite-nucleus structure ($A = 2$--$310$), 2D/3D density profiles, odd--odd & odd-$A$ spectroscopy, Gamow--Teller / $\beta$-decay rates, 2D/3D triaxial fission barriers, 3D `AMP-GCM` clustering, deformed periodic orbits, unitary `(3+1)D` relativistic TDHF dynamics, and supranuclear neutron-star EOS derived from **one single unified field-driven microscopic soliton kernel (`BTIR_280_v4`, $d_{\mathrm{QMC}} = 0$, symmetric finite-range $(g_V, g_S, g_\tau)$, zero PDG imports; preserving prior `BTIR_280_v3`, `V3_PhiSol_unified`, & `v2.0` baselines)** anchored solely to $\Lambda_{\mathrm{QCD}}$.
 
 > **Companion open-solver & open-data repository** for the Emergence Programme nuclear series (Emergence Papers X--XII: [`hal-05900993`](https://hal.science/hal-05900993), [`hal-05900994`](https://hal.science/hal-05900994), [`hal-05897175`](https://hal.science/hal-05897175)).
-> **Release v3.1 (Complete 706-Nucleus 100% IAEA/AME2020 Chart + Beyond-Mean-Field EDF RPA/PVC, 3D Triaxial Fission & Alias-Free Hoyle on Locked `V3_PhiSol_unified`)** — Builds strictly on the unchanged `v3.0` locked zero-fit kernel (zero parameter changes!) by extending the exact-2D chart to **100% of all 663 experimentally measured IAEA/AME2020 even--even nuclei (`706` nuclei, `63/63` even-$Z$ elements, `3,530` finite 2D arrays)** and adding 7-magic EDF-consistent RPA/PVC, 3D parity-blocked triaxial fission ($N_{\max}=10\to 12$), and alias-free `Euler` $=8^3$ $N_{\max}=8$ Hoyle convergence. Originally Replaces the archival 3-point `v2.0` Pareto split (`E4_DBHF` / `SC1_v5` / `M3_YM_Proca`, preserved in `data/archival_v2/` for reproducibility) with **one single zero-fit microscopic closure** built directly from the native $K_{\max}=14$ purely fermionic soliton $\Phi_{\mathrm{sol}}(362)$ ($g_A = 1.1633$, HLS vector coupling $g_{\mathrm{BWZ}} = e(4\pi^2)/\sqrt{2} = 5.4482$, Guichon QMC polarizability $d_{\mathrm{QMC}} = 0.118\;\mathrm{fm}$, Bouyssy Dirac--Fierz Fock exchange $\eta_V = 0.654$, and internally derived $3N_{2\pi}$ LECs, with **zero external KSRF/$\chi$EFT imports** and **zero nuclear fits**).
+>
+> **Release v4.2.0 (Unified `BTIR_280_v4` + Full Clean-Room `v4` Solvers — Two-Layer Architecture, Symmetric Finite-Range $(g_V, g_S, g_\tau)$, Layer-1 HK Wigner--Seitz $n_{1/2}^{\mathrm{HK}} = 0.239\;\mathrm{fm}^{-3}$, Pure-Micro Causal Exact-$\Sigma_S$ TOV & Full 706-Nucleus Chart)** —
+> - **Live clean-room `BTIR_280_v4` solvers (`solvers/`)**: All reference CLIs (`run_eos_benchmark.py`, `run_nucleus_2d.py`, `run_pnrpa.py`, `run_rtdhf_3d1.py`) now default directly to **`BTIR_280_v4`**, implementing symmetric finite-range $(g_V, g_S, g_\tau)$ field couplings (`U_V4_GTAU_VAR = 1.87e-10`), exact isospin-resolved nonlocal chiral $3N_{2\pi}$ Fock (`solvers/chiral_3n_fock.py`), separated-LDA 6-core Nambu--Gor'kov/Eliashberg surface-phonon pairing, exact 2-body $\langle\hat{T}_{\mathrm{CM}}\rangle$, 4-component Inglis--Belyaev $\mathcal{I}_{\mathrm{IB}}$ / $E_{\mathrm{rot}}^{\mathrm{IB}}$, and exact $\Delta$-hole Lorentz--Lorenz `pn-RPA` screening — reproducing the archived 706-nucleus `v4` chart bit-for-bit (`16O`, `48Ca`, etc.) while keeping all preserved `BTIR_280_v3`, `V3_PhiSol_unified`, and `v2.0` kernels selectable and verified (`16/16` suites in `python scripts/verify_dataset.py`).
+> - **Complete 706 even--even chart (`652/706 < 10^{-4}`, `706/706 < 5.75e-4`, $\max\rho_p = 0.0983\;\mathrm{fm}^{-3}$, `3,530` finite 2D arrays)**: **$\mathrm{RMSE}(B_{\mathrm{tot}}) = 6.68\;\mathrm{MeV}$** (**$6.23\;\mathrm{MeV}$** w/ $E_{\mathrm{rot}}^{\mathrm{IB}}$), $\mathrm{RMSE}(B/A) = 114.0\;\mathrm{keV}/A$ ($96.1$ rot; **$140 \le A < 220$: $36.8\;\mathrm{keV}/A$ [bias $-2.2$], $r_{\mathrm{ch}} = 0.0221\;\mathrm{fm}$**; **$A \ge 220$: $22.5\;\mathrm{keV}/A$ [bias $-1.7$]**), **$\mathrm{RMSE}(r_{\mathrm{ch}}) = 0.0406\;\mathrm{fm}$** ($0.0244\;\mathrm{fm}$ on $A \ge 140$), $S_{2n} = 1.988\;\mathrm{MeV}$, $91.1\%/74.9\%$ open-shell pairing ($S_{v1}$ Pearson $r = +0.9815, \mathrm{MAE} = 7.96\%$), $^{208}\mathrm{Pb}$ $\mu$-atom **$-0.54\%$ ($5746.83\;\mathrm{keV}$)** & $\Delta r_{np} = +0.2558\;\mathrm{fm}$ ($0.38\sigma$ PREX-2), exact Dirac $r_{\mathrm{ch}}^{\mathrm{rSO}}$ ($^{48}\mathrm{Ca}-^{40}\mathrm{Ca} = +0.0056\;\mathrm{fm}$).
+> - **Spectroscopy, 3D Fission & Pure-Micro Causal TOV**: 116 odd-$A$ ($153.6\;\mathrm{keV}/A$), 24 odd--odd ($193.6\;\mathrm{keV}/A$), blind $\Delta$-hole `ph-RPA` **$8/8$ exact GS** ($g_0' = 0.689$), `pn-RPA` $^{208}\mathrm{Pb}$ GTR $18.89\;\mathrm{MeV}$, 7-magic PVC/IVD ($^{48}\mathrm{Ca}$ $\alpha_D = 2.04\;\mathrm{fm}^3$, $^{100}\mathrm{Sn}$ $B(\mathrm{GT}^+) = 6.93/6.20$), 3D $^{12}\mathrm{C}$ $0_2^+ = +7.29\;\mathrm{MeV}$, 3D $^{240}\mathrm{Pu}$ fission $10.59 \to +7.56\;\mathrm{MeV}$ ($-3.03\;\mathrm{MeV}$ at $\gamma = 11.9^\circ$), Layer-1 HK WS $n_{1/2}^{\mathrm{HK}} = 0.239\;\mathrm{fm}^{-3}$ (Dual-Bloch $47.5 \to 507.8\;\mathrm{MeV}$), and pure-micro exact-$\Sigma_S$ Maxwell TOV ($R_{1.4} = 12.21\;\mathrm{km}, \Lambda_{1.4} = 457.8, R_{2.08} = 12.10\;\mathrm{km}, M_{\max} = 2.350\,M_\odot$ at $\rho_{\mathrm{caus}} = 0.831\;\mathrm{fm}^{-3}$).
+>
+> **Preserved Historical Baselines (`v4.0` `BTIR_280_v3`, `v3.1`/`v3.0` `V3_PhiSol_unified`, `v2.0` `data/archival_v2/`)**: Every prior release dataset, 2D density archive, locked kernel, and solver path remains intact and verified by `python scripts/verify_dataset.py` (`16/16` suites).
 
 ---
 
@@ -16,38 +22,41 @@ Open, **zero-nuclear-fit** reference solvers, numerical datasets, and SHA-256 ve
 Requirements: Python 3.10+ with `numpy`, `scipy`, and `sympy`.
 
 ```bash
-# 1. Verify full SHA-256 manifest + v3.0 datasets + live solver self-tests (~20 s)
+# 1. Verify full SHA-256 manifest + v4.2/v4.0/v3.1/v3.0 datasets + live BTIR_280_v4 & V3 solvers (~30 s)
 python scripts/verify_dataset.py
 
-# 2. Compare infinite-matter EOS and 1D 208Pb across canonical V3_PhiSol_unified + archival v2.0 kernels
+# 2. Compare infinite-matter EOS and 1D spherical 208Pb across all 7 locked zero-fit kernels
 python solvers/run_eos_benchmark.py
 
-# 3. Compute ANY even-even nucleus (Z, N) in exact 2D axial deformed Dirac-HFB (canonical V3_PhiSol_unified default)
-python solvers/run_nucleus_2d.py --Z 82 --N 126 --kernel V3_PhiSol_unified --seeds 0.0
-python solvers/run_nucleus_2d.py --Z 70 --N 102 --kernel V3_PhiSol_unified --seeds 0.0,0.30,-0.30
+# 3. Compute ANY even-even nucleus (Z, N) in exact 2D axial deformed Dirac-HFB (canonical BTIR_280_v4 default)
+python solvers/run_nucleus_2d.py --Z 8  --N 8   --kernel BTIR_280_v4 --seeds 0.0
+python solvers/run_nucleus_2d.py --Z 20 --N 28  --kernel BTIR_280_v4 --seeds 0.0
+python solvers/run_nucleus_2d.py --Z 70 --N 102 --kernel BTIR_280_v4 --seeds 0.0,0.30,-0.30
 
-# 4. Run zero-double-counting charge-exchange pn-RPA (emergent g'_0 = 0.664 + native MGS 2BC)
-python solvers/run_pnrpa.py --nucleus all --kernel V3_PhiSol_unified
+# 4. Run zero-fit charge-exchange pn-RPA (v4 OTW+Fock+Delta-hole screening + chiral 2BC)
+python solvers/run_pnrpa.py --nucleus all --kernel BTIR_280_v4
 
 # 5. Run real-time (3+1)D unitary relativistic TDHF (exact RK2, unitarity < 1e-10)
-python solvers/run_rtdhf_3d1.py --nucleus 40Ca --mode IS2 --kernel V3_PhiSol_unified
+python solvers/run_rtdhf_3d1.py --nucleus 40Ca --mode IS2 --kernel BTIR_280_v4
 
-# 6. Load and inspect the v3.0 nuclear chart and RTDHF highlights
+# 6. Load and inspect the canonical BTIR_280_v4 nuclear chart, 2D densities, RPA & TOV highlights
 python scripts/example_load_and_inspect.py
 ```
 
 ---
 
-## Canonical Physics Architecture (`V3_PhiSol_unified`, Zero Nuclear Fits)
+## Canonical Physics Architecture (`BTIR_280_v4`, Zero Nuclear Fits)
 
-All primary `v3.0` solvers and datasets run strictly on **`V3_PhiSol_unified`** (`V3B_Q3b_NativeAllK`) with **zero adjusted nuclear parameters** and **zero external KSRF or $\chi$EFT imports**:
+All primary `v4.2.0` solvers and datasets run strictly on **`BTIR_280_v4`** with **zero adjusted nuclear parameters** and **zero PDG/NO2B imports**, anchored exclusively to $\Lambda_{\mathrm{QCD}}$ (plus explicit $m_\pi$):
 
-- **Few-body & nuclear matter ($B = 1$--$3$, SNM)**:
-  - $E_d = -2.752\;\mathrm{MeV}$, $a_s = -17.72\;\mathrm{fm}$ ($^1S_0$ $1$--$200\;\mathrm{MeV}$ PWA93 MAE $2.21^\circ$, $^3P_2 = 0.39^\circ$, $^1D_2 = 0.83^\circ$), exact $S_3$-antisymmetric coupled $^3\mathrm{H}(2B) = -8.285\;\mathrm{MeV}$ ($-0.197\;\mathrm{MeV}$ vs. exp.).
-  - Nuclear saturation inside the empirical box: $\rho_{\mathrm{sat}} = 0.1500\;\mathrm{fm}^{-3}$, $E_{\mathrm{sat}}/A = -15.56\;\mathrm{MeV}$, $K_\infty = 228.1\;\mathrm{MeV}$, $S(0.16) = 34.41\;\mathrm{MeV}$, $L(0.16) = 73.8\;\mathrm{MeV}$, $M^*_{\mathrm{SNM}}/M_N = 0.7704$, self-derived GMB $^1S_0$ dome $\Delta_{\max} = 1.276\;\mathrm{MeV}$.
-- **Full finite-nucleus chart ($A = 4$--$310$, exact 2D cylindrical $\nabla\rho + \mathbf{J}_q$, $\mathrm{U0} = 1.92\times 10^{-15}$)**:
-  - **Complete 706 even--even nuclei** (`63/63` even-$Z$, `100%` of all `663` measured IAEA/AME2020 nuclei + `15` evaluated SHE up to $^{294}\mathrm{Og}$ + `28` drip-line/$N=184$ predictions; `3,530` 2D arrays): **$\mathrm{RMSE}(B/A) = 174.9\;\mathrm{keV}/A$** (`n=669` $A\ge 12$, tightening to **$74.3$--$82.3\;\mathrm{keV}/A$** across $60\le A<220$; $\mathrm{RMSE}(B_{\mathrm{tot}}) = 14.3\;\mathrm{MeV}$, $14.0\;\mathrm{MeV}$ strictly measured), **$\mathrm{RMSE}(r_{\mathrm{ch}}) = 0.0705\;\mathrm{fm}$** across all `350` $A\ge 12$ measured charge radii (**$0.0389\;\mathrm{fm}$** on $60\le A<140$), $\mathrm{RMSE}(S_{2n}/S_{2p})=2.188/2.460\;\mathrm{MeV}$ (canonical `168`-nucleus subset retained identically at `282.1 keV/A`, `0.0720 fm`), $^{208}\mathrm{Pb}$ $r_{\mathrm{ch}} = 5.536\;\mathrm{fm}$ ($+0.63\%$, $\Delta r_{np} = +0.198\;\mathrm{fm}$, $\Delta_{2n} = 4.848\;\mathrm{MeV}$ vs. $4.98$, $\mu\text{-}^{208}\mathrm{Pb} = 5738.53\;\mathrm{keV}$ [$-0.68\%$]), exact $^{60}\mathrm{Ca}$ neutron drip line ($S_{2n}: +8.544 \to -3.022\;\mathrm{MeV}$), $B(E2)$ median ratio $0.948$ ($n=33$).
-  - **116 odd-$A$** ($\mathrm{RMSE}(B/A) = 210.1\;\mathrm{keV}/A$, $^{17}\mathrm{O}$ $5/2^+$ healed) & **24 odd--odd** nuclei; **18 covariant TV rotors** (median boost $+9.51\%$); **alias-free `Euler` $=8^3$ $N_{\max}=8$ dilated $^{12}\mathrm{C}$ Hoyle at $0_2^+$** ($+10.26$--$10.83\;\mathrm{MeV}$, $r_{\mathrm{ch}} = 3.31$--$3.33\;\mathrm{fm}$, $M(E0) = 5.43$--$5.67\;\mathrm{fm}^2$ vs. $5.4 \pm 0.2$); **7-magic EDF RPA/PVC (`U_EWSR`=1.0000)**: $^{208}\mathrm{Pb}(3_1^-)=2.671\;\mathrm{MeV}$ ($+2.1\%$), $\nu 1j_{15/2}$ $Z=0.482$, $^{100}\mathrm{Sn}$ $B(\mathrm{GT}^+)\xrightarrow{+\text{PVC}} 8.38/6.93$; **3D parity-blocked triaxial fission** ($^{240}\mathrm{Pu}$ $N_{\max}=12$: $+6.25\to +5.67\;\mathrm{MeV}$; axially rigid $^{298}\mathrm{Fl}$ $+2\pi$-box); **$8/8$ blind `ph-RPA` GS** ($g_0' = 0.664$, blind-7 MAE $117.4\;\mathrm{keV}$); chiral-2BC `pn-RPA` ($^{100}\mathrm{Sn}$ $12.73 \to 9.55$); unitary `(3+1)D` IS/IVD RTDHF ($^{40}\mathrm{Ca}$ ISGQR $17.88$/$17.81\;\mathrm{MeV}$, $^{208}\mathrm{Pb}$ IVGDR $G = 12.99$ / cent. $13.33\;\mathrm{MeV}$, PDR $9.2\%$); **7 deformed cavities** (22 orbits, phase harmony $\le 2.47\times 10^{-16}$).
+- **Single-Lagrangian Soliton Closure ($B = 1$--$4$ & Nuclear Matter)**:
+  - Self-consistent purely fermionic soliton at $\mu_{\mathrm{IR}} = 280\;\mathrm{MeV}$: $M_N^{\mathrm{sol}} = 940.98\;\mathrm{MeV}$, $g_A = 1.220$, chiral Ward scalar coupling $g_S^{\mathrm{Ward}} = 9.7446$, $m_\sigma = 732.24\;\mathrm{MeV}$, running 4D HLS vector coupling $g_V^{\mathrm{HLS}} = 5.912$, $m_\rho^{\mathrm{HLS}} = 777.62\;\mathrm{MeV}$, $e_{\mathrm{Sk}} = 8.3608$, $\kappa_v^{(D_2)} = 4.131$, $\Delta_{N\Delta} = 209.4\;\mathrm{MeV}$, $\sigma_{\pi N} = 34.65\;\mathrm{MeV}$, **$d_{\mathrm{QMC}} = 0$** (enforced by sea concavity), exact $1/\pi$ $c_1$ $2\pi$ exchange, melted $E_4^*$, 3-soliton OTW repulsion, and Jastrow-correlated Fock exchange.
+  - Infinite-matter saturation (`BTIR_280_v4` / exact-$\Sigma_S$ `BTIR_280_v4b`): $\rho_{\mathrm{sat}} = 0.1544 / 0.1518\;\mathrm{fm}^{-3}$, $E_{\mathrm{sat}}/A = -16.52 / -16.17\;\mathrm{MeV}$, $K_\infty = 283.6 / 275.9\;\mathrm{MeV}$, $S_{\mathrm{sat}} = 32.57 / 32.66\;\mathrm{MeV}$, $L_{\mathrm{sat}} = 56.8 / 59.3\;\mathrm{MeV}$.
+  - Few-body ($B = 2$--$4$): 9-channel $NN$ phase-shift MAE $3.50^\circ / 4.78^\circ$, $N_q = 20$ $^3\mathrm{H}$ ($-5.297\;\mathrm{MeV}$ bare / $-8.900\;\mathrm{MeV}$ SRG $2.5$), $^4\mathrm{He}$ ($-35.744\;\mathrm{MeV}$).
+- **Symmetric Finite-Range Field Couplings & Exact 2D/3D Finite-Nucleus Chart ($A = 4$--$310$)**:
+  - Field-driven densities $\rho_V = [K_V * \rho_0]/J_0^V$, $\rho_S = [K_S * \rho_0]/J_0^S$ and symmetric finite-range isovector coupling $V_\tau = g_\tau(\rho_V)[g_\tau(\rho_V)\rho_1 * V_\tau^{\mathrm{fin}}]$ guaranteeing unconditional UV Landau stability $1 + F'_0(q) \ge 1$ (`U_V4_GTAU_EOS < 1e-11`, `U_V4_GTAU_VAR = 1.87e-10`), exact isospin-resolved nonlocal chiral $3N_{2\pi}$ Fock ($B_{3N}^q(\tau_q - \tau_q^{\mathrm{TF}})$, asymmetric SO, tensor), Bouyssy $\sigma$-Fock SO, exact 2-body $\langle\hat{T}_{\mathrm{CM}}\rangle$, and separated-LDA 6-core Nambu--Gor'kov/Eliashberg surface-phonon pairing.
+  - **Complete 706 even--even nuclei** (`63/63` even-$Z$, `100%` of all `663` measured IAEA/AME2020 nuclei + `15` evaluated SHE + `28` drip-line/$N=184$ predictions; `3,530` finite 2D density arrays): **$\mathrm{RMSE}(B_{\mathrm{tot}}) = 6.68\;\mathrm{MeV}$** (`6.23 MeV` w/ $E_{\mathrm{rot}}^{\mathrm{IB}}$), $\mathrm{RMSE}(B/A) = 114.0\;\mathrm{keV}/A$ (`96.1` rot; **$36.8\;\mathrm{keV}/A$** on $140 \le A < 220$ and **$22.5\;\mathrm{keV}/A$** on $A \ge 220$), **$\mathrm{RMSE}(r_{\mathrm{ch}}) = 0.0406\;\mathrm{fm}$** (`0.0244 fm` on $A \ge 140$), $\mathrm{RMSE}(S_{2n}) = 1.988\;\mathrm{MeV}$, sharp $^{60}\mathrm{Ca}$ drip, $^{208}\mathrm{Pb}$ $\mu$-atom **$-0.54\%$ ($5746.83\;\mathrm{keV}$)** & $\Delta r_{np} = +0.2558\;\mathrm{fm}$.
+  - **Spectroscopy, BMF & Supranuclear EOS**: `116` odd-$A$ (`153.6 keV/A` on $A \ge 12$), `24` odd--odd (`193.6 keV/A`), blind $\Delta$-hole `ph-RPA` (`8/8` GS, $g'_0 = 0.689$), `pn-RPA` ($^{208}\mathrm{Pb}$ GTR $18.89\;\mathrm{MeV}$), 7-magic PVC/IVD ($^{48}\mathrm{Ca}$ $\alpha_D = 2.04\;\mathrm{fm}^3$), 3D $^{12}\mathrm{C}$ $0_2^+ = +7.29\;\mathrm{MeV}$, 3D triaxial $^{240}\mathrm{Pu}$ fission ($10.59 \to +7.56\;\mathrm{MeV}$ at $\gamma = 11.9^\circ$), Layer-1 HK Wigner--Seitz skyrmion-to-half-skyrmion transition at $n_{1/2}^{\mathrm{HK}} = 0.239\;\mathrm{fm}^{-3}$, and pure-microscopic causal exact-$\Sigma_S$ Maxwell TOV ($R_{1.4} = 12.21\;\mathrm{km}$, $\Lambda_{1.4} = 457.8$, $R_{2.08} = 12.10\;\mathrm{km}$, $M_{\max} = 2.350\,M_\odot$ at $\rho_{\mathrm{caus}} = 0.831\;\mathrm{fm}^{-3}$).
 
 ---
 
@@ -55,30 +64,35 @@ All primary `v3.0` solvers and datasets run strictly on **`V3_PhiSol_unified`** 
 
 | Directory / File | Contents & Role |
 |:---|:---|
-| `data/kernels/V3_PhiSol_unified_kernel.npz` | Canonical v3.0 locked kernel (`39` arrays: QMC+Fierz splines, self-derived GMB dome, $f_{3N}^{\mathrm{so}}=0.5481$, $\kappa_v^\rho=0$ zero-double-counting flag) |
-| `data/kernels/v3_4arm_closure_and_b2_tables.json` | 4-arm zero-fit sensitivity closure (`V3A..V3D`), `QMC-KG` vs. `strict_nd4` audit, and `U1/U3` unit checks |
-| `data/kernels/{E4_DBHF,SC1_v5,M3_YM_Proca}_kernel.npz` | Archival `v2.0` locked kernels retained for full backwards-compatibility |
-| `solvers/{kernel_io,dirac_hfb_2d,dirac_sph_pnrpa,rtdhf_3d1,rotational_ib_2d,cranking_tv_2d}.py` | Clean-room Python solvers (`MIT`, pure NumPy/SciPy/SymPy) defaulting to `V3_PhiSol_unified` |
+| `data/kernels/BTIR_280_v4_locked_kernel.npz` & `BTIR_280_v4b_exactSigS_kernel.npz` | **v4.2 Canonical locked kernels (`34` arrays each)**: Ward $g_S = 9.7446$, running HLS $g_V^{\mathrm{HLS}} = 5.912$, $\kappa_v^{(D_2)} = 4.131$, $d_{\mathrm{QMC}} = 0$, symmetric finite-range $(g_V, g_S, g_\tau)$ + exact-$\Sigma_S$ companion |
+| `data/kernels/soliton_fpi_formfactor_BTIR280.json` & `b2_9ch_phases_BTIR280_v4.json` | Exact hedgehog soliton $F_{\pi NN}^{\mathrm{sol}}(q)$ form factor (for $\Delta$-hole screening) & 9-channel $NN$ scattering phases |
+| `data/even_even/chart_706_full_AME2020_BTIR280_v4.{csv,json}` & `densities_2d_706ee_BTIR280_v4.npz` | **v4.2 Complete 706-ee unified `v4` chart (`3,530` finite 2D arrays)**: `RMSE(B_tot)=6.68 MeV` (`6.23` rot), `RMSE(B/A)=114.0/96.1 keV/A` (`22.5` for $A\ge 220$), `r_ch=0.0406 fm` |
+| `data/odd_nuclei/oddA_oddOdd_pvc_ivd_rSO_BTIR280_v4.json`, `oddA_116nuc_BTIR280_v4.csv`, `oddOdd_24nuc_BTIR280_v4.csv` | **v4.2 Odd nuclei, $\mu$-atom, PVC/IVD & exact Dirac $r_{\mathrm{ch}}^{\mathrm{rSO}}$**: `116` odd-$A$ (`153.6 keV/A`), `24` odd--odd (`193.6 keV/A`), $\mu$-$^{208}\mathrm{Pb}$ `5746.83 keV` (`-0.54%`) |
+| `data/pairing_soler/rpa_delta_hole_and_Sv1_BTIR280_v4.json` | **v4.2 RPA, $\Delta$-hole & $S_{v1}$ suite**: 7-core RPA+Eliashberg ($S_{v1}$ $r=+0.9815$, `MAE=7.96%`), blind `8/8` `ph-RPA` ($g'_0=0.689$), `pn-RPA` |
+| `data/fission_clusters/c12_hoyle_and_3d_fission_BTIR280_v4.json` | **v4.2 3D BMF suite**: $^{12}\mathrm{C}$ `3D AMP-GCM` ($0_2^+=+7.29\;\mathrm{MeV}$) & 3D triaxial fission ($^{240}\mathrm{Pu}$ `+7.56 MeV` at $\gamma=11.9^\circ$) |
+| `data/fock_so/{chiral_3n_isospin_tables_BTIR280,gtau_symmetric_field_audit_BTIR280_v4,exactSigS_dbhf_band_BTIR280_v4}.json` | **v4.2 Fock, $g_\tau$ & $\Sigma_S$ suite**: self-contained chiral $3N_{2\pi}$ Pauli tables, `U_V4_GTAU_VAR=1.87e-10` audit, & exact-$\Sigma_S$ DBHF band |
+| `data/eos_tov/{fewbody_and_highrho_exactSigS_tov,native_HK_WS_dualbloch}_BTIR280_v4.json` | **v4.2 Few-body, Layer-1 HK WS & TOV**: $^3\mathrm{H}/^4\mathrm{He}$, Layer-1 HK $n_{1/2}^{\mathrm{HK}}=0.239\;\mathrm{fm}^{-3}$, & causal Maxwell TOV ($R_{1.4}=12.21\;\mathrm{km}$, $\Lambda_{1.4}=457.8$, $M_{\max}=2.350\,M_\odot$) |
+| `solvers/{kernel_io,chiral_3n_fock,dirac_hfb_2d,dirac_sph_pnrpa,rtdhf_3d1,rotational_ib_2d,cranking_tv_2d}.py` | Clean-room Python solvers (`MIT`, pure NumPy/SciPy/SymPy) defaulting to **`BTIR_280_v4`** with full backwards-compatibility across all 7 kernels |
 | `solvers/run_*.py` | CLI entrypoints (`run_eos_benchmark.py`, `run_nucleus_2d.py`, `run_pnrpa.py`, `run_rtdhf_3d1.py`) |
-| `data/even_even/chart_706_full_AME2020_V3_PhiSol_unified.{csv,json}` & `densities_2d_706ee_V3_PhiSol_unified.npz` | **v3.1 Complete 706-ee chart (`100%` AME2020, `63/63` even-$Z$, `3,530` finite 2D arrays)**: `RMSE(B/A)=174.9 keV/A` (`74`--`82` mid-heavy), `r_ch=0.0705 fm` (`n=350`), `S_2n/S_2p=2.19/2.46 MeV` |
-| `data/even_even/chart_168_V3_PhiSol_unified.{csv,json}` | Canonical `v3.0` 168-ee (+2 boundary) subset (`RMSE(B/A)=282.1 keV/A`, `r_ch=0.0720 fm`, 14 $\alpha$-WKB channels) |
-| `data/even_even/densities_2d_168ee_V3_PhiSol_unified.npz` | Complete 2D axial density archive (`850` finite arrays, zero NaN/Inf) |
-| `data/even_even/rotational_spectra_168_V3_vs_ENSDF.csv` & `cranking_TV_18rotors_V3.json` | Full rotational spectra ($B(E2)$ median `0.948`) & 18 covariant Thouless--Valatin rotors ($+9.51\%$) |
-| `data/odd_nuclei/` | **116 odd-$A$** (`210.1 keV/A`), **24 odd--odd** ENSDF benchmarks, multi-orbital SCF, Arima--Horie ($g_0'=0.664$), and 3D $^{9}\mathrm{Be}/^{13}\mathrm{C}$ orbitals |
-| `data/tier1_chart_58nuc_V3_2d_exact.{csv,json}` & `tier1_densities_2d_V3.npz` | Tier-1 58-nucleus subset (`RMSE(B/A)=312.6 keV/A`, `RMSE(r_ch)=0.0566 fm`, `232` 2D arrays) |
-| `data/tier2_spectroscopy_pnrpa_beta_V3.json` | 8 blind odd--odd `ph-RPA` multiplets (`8/8` GS, `117.4 keV` blind-7) & 6-nucleus chiral-2BC `pn-RPA` |
-| `data/tier3_rtdhf_3d1_fission_V3.json` & `data/rtdhf_3d1/isovector_pdr_7nuc_V3.json` | Unitary `(3+1)D` IS-RTDHF ($^{12}\mathrm{C},^{16}\mathrm{O},^{40}\mathrm{Ca}$), IVD/PDR RTDHF (`7` nuclei + $^{48}\mathrm{Ca}$ $N_{\max}=7$), & exact 2D fission |
-| `data/fission_clusters/{edf_rpa_pvc_7magic,triaxial_3d_fission_gamma,c12_hoyle_euler8_Nmax8}_V3.json` | **v3.1 BMF suite**: 7-magic EDF RPA/PVC (`U_EWSR`=1.0000), 3D triaxial fission ($N_{\max}=10\to 12$, $^{298}\mathrm{Fl}$ $+2\pi$ stiff, $^{166}\mathrm{Er}/^{192}\mathrm{Os}$ $\gamma$-paths), alias-free $8^3$ $N_{\max}=8$ Hoyle |
-| `data/fission_clusters/pu240_octupole_and_12C_hoyle_V3.json` | $^{240}\mathrm{Pu}/^{298}\mathrm{Fl}$ octupole fission & `v3.0` $^{12}\mathrm{C}$ Hoyle (`M(E0)=5.21 fm^2`; $^{20}\mathrm{Ne}$ MR-EDF pole explicitly excluded) |
-| `data/orbits_debroglie/cavities_7nuc_V3.json` | 7 self-consistent 2D Dirac cavities (`22` orbits $p=2,3$) & de Broglie phase harmony ($\le 2.47\times 10^{-16}$) on $\Phi_{\mathrm{sol}}(362)$ |
-| `data/original_predictions.json` | **10 quantitative falsifiable predictions (`P1`--`P10`)** on canonical `V3_PhiSol_unified` (Release v3.1) |
-| `data/archival_v2/` | Preserved `v2.0` (`E4_DBHF` / `SC1_v5` / `M3_YM_Proca`) pre-unification archives (`21` files) |
+| `scripts/{verify_dataset,example_load_and_inspect}.py` | 16-suite SHA-256 + live `BTIR_280_v4`/`V3`/`v2` solver verifier & quick inspection script |
+| `data/original_predictions.json` | **11 quantitative falsifiable predictions (`P1`--`P11`)** spanning canonical `BTIR_280_v4` and preserved `v4.0`/`v3.1` baselines |
+| `data/kernels/BTIR_280_locked_kernel.npz` & `data/*/*_BTIR280*.{csv,json,npz}` | Preserved `v4.0` (`BTIR_280_v3`) unified baseline (`15` files, `3,530` 2D arrays, `RMSE(B/A)=106.2 keV/A`) |
+| `data/kernels/V3_PhiSol_unified_kernel.npz` & `data/*/*_V3*.{csv,json,npz}` | Preserved `v3.1`/`v3.0` (`V3_PhiSol_unified`) baseline (`3,530` + `850` + `232` 2D arrays, RTDHF, cavities, BMF) |
+| `data/archival_v2/` & `data/kernels/{E4_DBHF,SC1_v5,M3_YM_Proca}_kernel.npz` | Preserved `v2.0` pre-unification archives (`24` files) |
+
+---
 
 ## Epistemic Transparency & Open Frontiers
 
-Every dataset and solver explicitly discloses both achieved precision and remaining physical boundaries:
-- **Propagator prescription & surface-tension anatomy (`QMC-KG` vs. $+2\pi$-box & `strict_nd4`)**: Canonical finite-nucleus closure uses the local Klein--Gordon QMC propagator (`QMC-KG`, $b_w = 0.524\;\mathrm{fm}$, true liquid-drop $a_S^{\mathrm{LDM}} = 14.71\;\mathrm{MeV}$ [$9.47\;\mathrm{MeV}$ in the 3-nucleus CM-shifted proxy], clearing $4/5$ thresholds). Promoting the ab initio $N\Delta$ $2\pi$-box (`dv16`, $C_{2\pi} = +64.7\;\mathrm{MeV\cdot fm}^5$) to finite range raises $a_S^{\mathrm{LDM}}$ to $18.38\;\mathrm{MeV}$ and restores a double-humped $^{298}\mathrm{Fl}$ fission barrier ($+4.4/+10.6\;\mathrm{MeV}$), while `strict_nd4` ($b_w = 1.087\;\mathrm{fm}$) reaches $a_S^{\mathrm{LDM}} = 22.41\;\mathrm{MeV}$ ($16.10\;\mathrm{MeV}$ proxy, $3/5$ thresholds). Independently, exact finite-$q^2$ 4D Bethe--Salpeter matching confirms $g_V^{\mathrm{BS},NN} = 5.4136$ ($-0.64\%$ vs. $g_{\mathrm{BWZ}} = 5.4482$, strictly independent of $G_V$ conventions).
-- **Proven zero-fit ceiling & open frontiers**: Relativistic Hugenholtz--Van Hove / Coester spin--orbit ceiling at $M^*(0.16) = 0.770$ ($V_0 - S_0 \approx 370$ vs. $588\;\mathrm{MeV}$ at $M^* = 0.65$) and 4-field $B=1$ binding threshold ($M_q \gtrsim 430\;\mathrm{MeV}$); orbital-selective $T = 3/2$ $3N$ repulsion for $^{26}\mathrm{O}$ ($+5.21\;\mathrm{MeV}$); beyond-mean-field continuum/$2p$--$2h$ correlations ($^{12}\mathrm{C}(0_2^+)$ $+11.65 \to 7.65\;\mathrm{MeV}$, $^{100}\mathrm{Sn}$ GT); isospin-resolved `pp` CI; and triaxial $\gamma$.
+Every dataset and solver explicitly distinguishes **Layer-1 pure-emergence derivations** (heat-kernel Wigner--Seitz skyrmion crystal, exact soliton form factors, covariant Dirac--Soler surface-clock pairing) from **Layer-2 tractable finite-nucleus chart solvers** (2D/3D relativistic Hartree--Fock--Bogoliubov with zero nuclear fit parameters), and discloses remaining open frontiers:
+
+- **Resolved in `BTIR_280_v4`**: Actinide volume overbinding of `v3` ($-94.3\;\mathrm{keV}/A$) is eliminated ($A \ge 220$: $22.5\;\mathrm{keV}/A$, bias $-1.7\;\mathrm{keV}/A$); the zero-range isovector UV instability is eliminated by symmetric finite-range $g_\tau$ ($1 + F'_0(q) \ge 1$ everywhere); and the supranuclear half-skyrmion transition density is derived directly in Layer-1 ($n_{1/2}^{\mathrm{HK}} = 0.239\;\mathrm{fm}^{-3}$) with causal exact-$\Sigma_S$ TOV ($R_{1.4} = 12.21\;\mathrm{km}$, $M_{\max} = 2.350\,M_\odot$).
+- **Open frontiers explicitly disclosed**:
+  1. **Light-nucleus mean-field limit ($12 \le A < 60$)**: residual overbinding/spread in light nuclei where axial mean-field misses $4\alpha$/cluster correlations and beyond-mean-field configuration mixing.
+  2. **2D shape competition & transitional nuclei**: oblate/prolate energy differences of $\sim 0.5$--$1.5\;\mathrm{MeV}$ in soft transitional rotors remain sensitive to triaxial $\gamma$-degree of freedom and full 3D GCM projection.
+  3. **Drip-line & shell-closure fine structure**: neutron-rich $^{26}\mathrm{O}$ binding and $^{56,78}\mathrm{Ni}$ single-particle ordering sensitivity to orbital-selective $T = 3/2$ $3N$ repulsion and continuum coupling.
+  4. **Direct nucleus-by-nucleus RPA+Eliashberg vs. 6-core propagation**: the 706-nucleus chart propagates the exact 6-core `v4` RPA+Eliashberg law ($S_{v1}$ validated to $r = +0.9815, \mathrm{MAE} = 7.96\%$); progressive nucleus-by-nucleus direct local `v4` RPA+Eliashberg and full-3D high-$Q$ fission runs beyond fixed $N_{\max} = 10$ are hosted here as ongoing open benchmarks.
+  5. **1D spherical `pn-RPA` core comparison**: the archived `rpa_delta_hole_and_Sv1_BTIR280_v4.json` `pn-RPA` table (`208Pb` GTR `18.42 / 18.89 MeV`) used the pre-$g_\tau$ 1D spherical core, whereas the live `BTIR_280_v4` CLI uses the full symmetric-$g_\tau$ 1D spherical core (`208Pb` $g'_0 = 0.692$, GTR `16.45 / 16.69 MeV`; $^{100}\mathrm{Sn}$ $B(\mathrm{GT}^+) = 12.58 \to 10.34$ identical to $0.01$).
 
 ## License
 

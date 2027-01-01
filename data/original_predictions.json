@@ -1,11 +1,14 @@
 {
   "meta": {
-    "release": "v3.1",
-    "kernel": "V3_PhiSol_unified (V3B_Q3b_NativeAllK)",
+    "release": "v4.2.0",
+    "kernel": "BTIR_280_v4 (symmetric finite-range g_V, g_S, g_tau; d_QMC=0; zero PDG imports)",
     "zero_fit_parameters": true,
     "zero_external_ksrf_chieft_imports": true,
-    "n_predictions": 10,
-    "propagator_disclosure": "QMC-KG (b_w=0.524 fm, true a_S^LDM=14.71 MeV [9.47 MeV CM-shifted proxy], 4/5 Gate); finite-range N-Delta 2pi-box C5_dv16 (a_S^LDM=18.38 MeV, double-humped axially rigid 298Fl barrier); strict_nd4 double convolution (b_w=1.087 fm, a_S^LDM=22.41 MeV, 3/5 Gate)."
+    "n_predictions": 11,
+    "propagator_disclosure": "QMC-KG (b_w=0.524 fm, true a_S^LDM=14.71 MeV [9.47 MeV CM-shifted proxy], 4/5 Gate); finite-range N-Delta 2pi-box C5_dv16 (a_S^LDM=18.38 MeV, double-humped axially rigid 298Fl barrier); strict_nd4 double convolution (b_w=1.087 fm, a_S^LDM=22.41 MeV, 3/5 Gate).",
+    "canonical_v4_kernel": "BTIR_280 v3 (M_N^sol=940.98 MeV, g_A=1.220, g_S=10.1172, g_V^HLS=5.912, d_QMC=0 enforced by sea concavity, exact 2-body <T_CM>, zero PDG/NO2B imports, augmented parameter-free by surface-phonon Eliashberg pairing, nonlocal chiral 3N_2pi Fock, and Bouyssy sigma-Fock SO)",
+    "canonical_v4_1_kernel": "BTIR_280 v4 (M_N^sol=940.98 MeV, g_A=1.220, Ward g_S=9.7446, 4D running Pi_VV^T(q^2), 1/pi c_1 2pi, E_4*, 3-sol OTW, kappa_v^(D2)=4.131, Jastrow Fock, d_QMC=0 enforced by sea concavity, exact 2-body <T_CM>, symmetric finite-range (g_V, g_S, g_tau) guaranteeing 1+F'_0(q)>=1, separated-LDA 6-core surface-phonon Eliashberg pairing, nonlocal chiral 3N_2pi Fock, Bouyssy sigma-Fock SO)",
+    "preserved_v3_kernel": "V3_PhiSol_unified (V3B_Q3b_NativeAllK)"
   },
   "predictions": [
     {
@@ -18,9 +21,19 @@
         "60Ca_skin_fm": 0.488,
         "70Ca_skin_fm": 0.617,
         "176Sn_skin_fm": 0.641,
-        "176Sn_central_proton_bubble_ratio": 0.722
+        "176Sn_central_proton_bubble_ratio": 0.722,
+        "BTIR280_v3_60Ca_S2n_58_60_62_64_MeV": [
+          9.88,
+          -0.89,
+          -0.3
+        ],
+        "BTIR280_v4_60Ca_S2n_58_60_62_64_MeV": [
+          7.49,
+          -2.61,
+          -2.53
+        ]
       },
-      "caveat": "26O remains bound (+5.21 MeV) pending orbital-selective T=3/2 3N monopole repulsion."
+      "caveat": "In v4.1.0 (BTIR_280 v4), 60Ca neutron drip is sharp and monotonic (+7.49 -> -2.61 -> -2.53 MeV); 26O remains bound (+3.92 MeV)."
     },
     {
       "id": "P2_N184_Charge_FormFactor_Diffraction_Zeros",
@@ -75,7 +88,22 @@
           4.4,
           10.6
         ],
-        "298Fl_3D_C5_2pi_dE_triax_MeV": 0.0
+        "298Fl_3D_C5_2pi_dE_triax_MeV": 0.0,
+        "BTIR280_v3_240Pu_seq_3D_Q5400_gamma9p1_MeV": 7.97,
+        "BTIR280_v3_240Pu_seq_3D_Delta_n_p_MeV": [
+          [
+            0.26,
+            0.32
+          ],
+          [
+            0.51,
+            0.56
+          ]
+        ],
+        "BTIR280_v4_240Pu_3D_BA_ax_MeV": 10.59,
+        "BTIR280_v4_240Pu_3D_BA_triax_MeV": 7.56,
+        "BTIR280_v4_240Pu_3D_dE_triax_MeV": -3.03,
+        "BTIR280_v4_298Fl_3D_BA_stiff_MeV": 2.77
       },
       "caveat": "Bracketed between QMC-KG (a_S^LDM=14.71 MeV, 2D +2.14 MeV) and +2pi-box (a_S^LDM=18.38 MeV, 2D +4.4/+10.6 MeV, 3D axially rigid 0.00 MeV)."
     },
@@ -91,7 +119,16 @@
         "mu_208Pb_QMC_KG_keV": 5738.53,
         "mu_208Pb_QMC_KG_rel_pct": -0.68,
         "mu_208Pb_strict_nd4_keV": 5697.79,
-        "mu_208Pb_strict_nd4_rel_pct": -1.39
+        "mu_208Pb_strict_nd4_rel_pct": -1.39,
+        "BTIR280_v3_208Pb_r_ch_sol_fm": 5.5756,
+        "BTIR280_v3_mu_208Pb_keV": 5711.43,
+        "BTIR280_v3_mu_208Pb_rel_pct": -1.15,
+        "BTIR280_v3_208Pb_1D_SO_1i_MeV": 4.97,
+        "BTIR280_v4_208Pb_r_ch_sol_fm": 5.5356,
+        "BTIR280_v4_208Pb_Delta_r_np_fm": 0.2558,
+        "BTIR280_v4_mu_208Pb_keV": 5746.83,
+        "BTIR280_v4_mu_208Pb_rel_pct": -0.54,
+        "BTIR280_v4_208Pb_1D_SO_1i_MeV": 4.993
       },
       "caveat": "Bracketed cleanly between QMC-KG (-0.68%) and strict_nd4 (-1.39%)."
     },
@@ -105,7 +142,10 @@
         "all8_mean_MAE_keV": 145.7,
         "208Bi_5p4p_MAE_keV": 30.5,
         "132Sb_MAE_keV": 51.5,
-        "208Bi_h9f5_MAE_keV": 91.7
+        "208Bi_h9f5_MAE_keV": 91.7,
+        "BTIR280_v4_DeltaHole_g0p_208Pb": 0.689,
+        "BTIR280_v4_gs_exact_hits": "8/8",
+        "BTIR280_v4_blind7_mean_MAE_keV": 662.0
       },
       "caveat": "Zero external KSRF rho addition; reflects +/-7% UV/IR g_V scheme band."
     },
@@ -125,7 +165,12 @@
         "78Ni_T12_2BC_ms": 44.6,
         "100Sn_ZpZn_PureEDF": 0.8772,
         "100Sn_BGT_2BC_surf_plus_PVC": 8.38,
-        "100Sn_BGT_2BC_rho0_plus_PVC": 6.93
+        "100Sn_BGT_2BC_rho0_plus_PVC": 6.93,
+        "BTIR280_v4_208Pb_GTR_MeV": 18.89,
+        "BTIR280_v4_100Sn_BGT_2BC_plus_PVC": [
+          6.93,
+          6.2
+        ]
       },
       "caveat": "Single-phonon PVC (Z_p*Z_n=0.8772 PureEDF, 0.9010 DirRearr) closes 100Sn to 8.38 (surf) / 6.93 (rho0)."
     },
@@ -156,6 +201,11 @@
         "12C_Nmax8_Eul8_M_E0_fm2_eps1e3_1e2": [
           5.43,
           5.67
+        ],
+        "BTIR280_v4_12C_Nmax8_Eul8_02p_compact_Ex_MeV": 7.286,
+        "BTIR280_v4_12C_03p_dilated_Ex_MeV": [
+          10.23,
+          10.34
         ]
       },
       "caveat": "Euler=8^3 removes 5^3/6^3 angular aliasing from Linear_180; +2.6 MeV above 7.654 MeV awaits 3alpha continuum coupling."
@@ -174,7 +224,9 @@
         "208Pb_IVGDR_G_MeV": 12.99,
         "208Pb_IVGDR_cent_MeV": 13.33,
         "208Pb_alpha_D_fm3": 21.626,
-        "208Pb_PDR_m1_pct": 9.16
+        "208Pb_PDR_m1_pct": 9.16,
+        "BTIR280_v4_48Ca_alpha_D_fm3": 2.043,
+        "BTIR280_v4_208Pb_alpha_D_fm3": 15.69
       },
       "caveat": "208Pb GDR centroid 13.33 MeV within -0.7% of exp. 13.43 MeV; unitarity <= 1.03e-11."
     },
@@ -216,6 +268,50 @@
         "n_unmeasured_drip_and_SHE_nuclei": 28
       },
       "caveat": "Complete 706-nucleus (100% IAEA/AME2020) table and 3,530 2D density arrays shipped in data/even_even/chart_706_full_AME2020_V3_PhiSol_unified.{csv,json,npz}."
+    },
+    {
+      "id": "P11_BTIR280_v4_Unified_Chart_SurfaceClock_Pairing_and_HalfSkyrmion_Maxwell_EOS",
+      "observable": "Locked single-Lagrangian BTIR_280 v4 (symmetric finite-range g_V, g_S, g_tau; d_QMC=0; zero PDG imports) unified 706-nucleus chart, surface-clock Eliashberg pairing, Layer-1 HK Wigner-Seitz transition, and pure-microscopic causal Maxwell neutron-star EOS (preserving v4.0 BTIR_280 v3 baseline)",
+      "facility": "LIGO-Virgo-KAGRA / NICER / FRIB / RIKEN / FAIR",
+      "prediction": {
+        "chart_706ee_converged": "697/706",
+        "chart_706ee_RMSE_BA_Age12_keV_A": 106.2,
+        "chart_706ee_RMSE_BA_rot_keV_A": 89.3,
+        "chart_706ee_RMSE_BA_60_to_220_keV_A": 53.7,
+        "chart_706ee_RMSE_Btot_MeV": 10.33,
+        "chart_706ee_RMSE_rch_fm": 0.0595,
+        "rare_earth_I_IB_over_I_exp": 1.305,
+        "surface_clock_3d1_gap_boost": 4.6,
+        "surface_clock_schur_rel_err": 0.0132,
+        "halfskyrmion_n12_fm3": 0.28,
+        "halfskyrmion_Lambda_1p4_U2_U4": [
+          555.7,
+          514.2
+        ],
+        "halfskyrmion_R_1p4_km_U2_U4": [
+          12.487,
+          12.375
+        ],
+        "halfskyrmion_M_max_Msun_U2_U4": [
+          2.2853,
+          2.2594
+        ],
+        "BTIR280_v4_chart_706ee_converged_1e4": "652/706",
+        "BTIR280_v4_chart_706ee_RMSE_Btot_MeV": 6.68,
+        "BTIR280_v4_chart_706ee_RMSE_Btot_rot_MeV": 6.23,
+        "BTIR280_v4_chart_706ee_RMSE_BA_Age12_keV_A": 114.0,
+        "BTIR280_v4_chart_706ee_RMSE_BA_140_to_220_keV_A": 36.8,
+        "BTIR280_v4_chart_706ee_RMSE_BA_Age220_keV_A": 22.5,
+        "BTIR280_v4_chart_706ee_RMSE_rch_fm": 0.0406,
+        "BTIR280_v4_Sv1_Pearson_r": 0.9815,
+        "BTIR280_v4_HK_WS_n12_fm3": 0.239,
+        "BTIR280_v4_TOV_HS_n024_R_1p4_km": 12.21,
+        "BTIR280_v4_TOV_HS_n024_Lambda_1p4": 457.8,
+        "BTIR280_v4_TOV_HS_n024_R_2p08_km": 12.1,
+        "BTIR280_v4_TOV_HS_n024_M_max_causal_Msun": 2.35,
+        "BTIR280_v4_TOV_HS_n024_rho_caus_fm3": 0.8313
+      },
+      "caveat": "Honest open frontiers disclosed for BTIR_280 v4: remaining light-nucleus overbinding for 12<=A<60 (where N_sh=12/mean-field misses 4-alpha clustering), 2D oblate/prolate shape competition in transitional nuclei, 56/78Ni shell-inversion sensitivity, bound 26O, and fixed-N_max=10 high-Q triaxial fission truncation (actinide volume overbinding of v3 was eliminated in v4: A>=220 reaches 22.5 keV/A, bias -1.7 keV/A)."
     }
   ]
 }

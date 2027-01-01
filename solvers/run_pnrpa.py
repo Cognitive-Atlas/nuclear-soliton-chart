@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 CLI: Run zero-fit charge-exchange pn-RPA (Gamow-Teller Resonances & beta-decay half-lives)
-with KSRF rho-exchange (kappa_v = 2.448) and parameter-free MGS(2011) chiral 2BC quenching.
+on canonical `BTIR_280_v4` (OTW + Fock + exact Delta-hole Lorentz-Lorenz screening + chiral 2BC)
+or preserved `V3_PhiSol_unified` / archival `v2.0` kernels.
 
 Examples:
-    python solvers/run_pnrpa.py --nucleus 208Pb --kernel E4_DBHF
-    python solvers/run_pnrpa.py --nucleus 100Sn --kernel E4_DBHF
-    python solvers/run_pnrpa.py --nucleus all   --kernel E4_DBHF
+    python solvers/run_pnrpa.py --nucleus 208Pb --kernel BTIR_280_v4
+    python solvers/run_pnrpa.py --nucleus 100Sn --kernel BTIR_280_v4
+    python solvers/run_pnrpa.py --nucleus all   --kernel BTIR_280_v4
 """
 from __future__ import annotations
 
@@ -27,8 +28,9 @@ from solvers.dirac_sph_pnrpa import PRESET_PNRPA_NUCLEI, chiral_2bc_quenching_mg
 def main() -> None:
     p = argparse.ArgumentParser(description="Zero-fit charge-exchange pn-RPA (GTR & beta decay).")
     p.add_argument("--nucleus", type=str, default="208Pb", choices=list(PRESET_PNRPA_NUCLEI.keys()) + ["all"])
-    p.add_argument("--kernel", type=str, default="V3_PhiSol_unified", choices=available_kernels())
+    p.add_argument("--kernel", type=str, default="BTIR_280_v4", choices=available_kernels())
     p.add_argument("--rho-2bc", type=float, default=0.11, help="Reference nuclear density [fm^-3] for MGS(2011) 2BC quenching")
+    p.add_argument("--no-delta-hole", action="store_true", help="Disable Delta-hole Lorentz-Lorenz screening (BTIR_280 kernels)")
     p.add_argument("--json-out", type=str, default=None)
     args = p.parse_args()
 
@@ -41,7 +43,7 @@ def main() -> None:
     out = {}
     for nm in targets:
         A, Z, on, op, q_b, b_plus = PRESET_PNRPA_NUCLEI[nm]
-        r = run_pnrpa(kern, A, Z, on, op, Q_beta_exp=q_b, beta_plus=b_plus, rho_2bc=args.rho_2bc)
+        r = run_pnrpa(kern, A, Z, on, op, Q_beta_exp=q_b, beta_plus=b_plus, rho_2bc=args.rho_2bc, use_delta_hole=(not args.no_delta_hole))
         out[nm] = r
         if b_plus:
             print(f"  [{nm:5s} beta+/EC] g0'={r['g0p_Landau']:.3f} | B(GT+) peak bare={r['BGT_plus_peak_bare']:.2f} -> 2BC={r['BGT_plus_peak_2BC']:.2f} | Ikeda={r['Ikeda_err_pct_or_abs']:+.2f}")

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-title: "nuclear-soliton-chart: Single Unified Zero-Fit Microscopic Soliton Reference Solvers and Full Nuclear Chart (Release v3.1)"
-message: "If you use these open solvers, the unified V3_PhiSol_unified kernel, or nuclear chart datasets, please cite this repository and the companion HAL preprints."
+title: "nuclear-soliton-chart: Single Unified Zero-Fit Microscopic Soliton Reference Solvers and Full Nuclear Chart (Release v4.2.0 — Unified BTIR_280 v4 + Clean-Room Solvers)"
+message: "If you use these open solvers, the unified BTIR_280 v4 (or preserved BTIR_280 v3 / V3_PhiSol_unified) kernel, or nuclear chart datasets, please cite this repository and the companion HAL preprints."
 type: dataset
-version: "3.1.0"
-date-released: "2026-12-26"
+version: "4.2.0"
+date-released: "2027-01-01"
 repository-code: "https://github.com/Cognitive-Atlas/nuclear-soliton-chart"
 license: MIT
 authors:
@@ -15,30 +15,32 @@ keywords:
   - nuclear structure
   - topological solitons
   - chiral quark-soliton model
-  - quark-meson coupling
   - relativistic Hartree-Fock-Bogoliubov
   - hidden local symmetry
+  - chiral three-nucleon forces
+  - Eliashberg pairing
   - charge-exchange RPA
   - time-dependent Hartree-Fock
   - superheavy nuclei
+  - neutron star equation of state
   - zero-fit ab initio nuclear physics
 references:
   - type: article
-    title: "Multi-Baryon Emergence from Topological Solitons: From Atiyah-Hitchin Moduli to NN Scattering and Few-Body Binding"
+    title: "Multi-Baryon Solitons: Atiyah-Hitchin Moduli, Nucleon-Nucleon Dynamics, and Dense Nuclear Matter"
     authors:
       - family-names: "Déchery"
         given-names: "Fabien"
     year: 2026
     url: "https://hal.science/hal-05900993"
   - type: article
-    title: "Nuclear Shell Structure from Topological Solitons: Relativistic Mean-Field Folding, Spin-Orbit Emergence, and Magic Closures"
+    title: "Global Nuclear Structure from a Single-Scale Chiral-Soliton Interaction"
     authors:
       - family-names: "Déchery"
         given-names: "Fabien"
     year: 2026
     url: "https://hal.science/hal-05900994"
   - type: article
-    title: "From Yang-Mills Vacuum Topology to the Unified Atom: Two Regimes of Self-Trapping, Magnetized Chiral Generations, and Relativistic Scale Decoupling"
+    title: "Point-Like Leptons and Solitonic Atomic Spectra from Four-Dimensional Yang-Mills Topology"
     authors:
       - family-names: "Déchery"
         given-names: "Fabien"
